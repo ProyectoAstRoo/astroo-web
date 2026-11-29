@@ -471,6 +471,28 @@
         "constelacion": "Cygnus",
         "constelacionEs": "Cisne"
       }
+    },
+    {
+      "objeto": "M5",
+      "nombre": "Cúmulo globular M5",
+      "titulo": "M5 — Cúmulo globular",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M005_S50_23-05-2025_75m_final_web.jpg",
+      "alt": "Fotografía de M5, cúmulo globular NGC 5904 en la constelación de Serpens, realizada con Seestar S50",
+      "telescopio": "Seestar S50",
+      "exposicion": "63 min",
+      "fechas": "23 de mayo de 2025",
+      "lugar": "Villarcayo",
+      "notas": "Cúmulo globular Messier 5 (NGC 5904). Tiempo de integración indicado: 63 minutos.",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 229.6384167,
+        "dec": 2.0810278,
+        "raTexto": "15h 18m 33.22s",
+        "decTexto": "+02° 04′ 51.7″",
+        "constelacion": "Serpens",
+        "constelacionEs": "Serpiente"
+      }
     }
   ]
 }
