@@ -515,6 +515,28 @@
         "constelacion": "Ophiuchus",
         "constelacionEs": "Ofiuco"
       }
+    },
+    {
+      "objeto": "M11",
+      "nombre": "Cúmulo del Pato Salvaje",
+      "titulo": "M11 — Cúmulo del Pato Salvaje",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M011_S50_16-07-2025_30m_final_web.jpg",
+      "alt": "Fotografía de M11, el Cúmulo del Pato Salvaje (NGC 6705), realizada con Seestar S50 en la constelación del Escudo",
+      "telescopio": "Seestar S50",
+      "exposicion": "30 min",
+      "fechas": "16 de julio de 2025",
+      "lugar": "Villarcayo",
+      "notas": "Cúmulo abierto Messier 11 (NGC 6705), conocido como Cúmulo del Pato Salvaje. Tiempo de integración: 30 minutos.",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 282.765833,
+        "dec": -6.271944,
+        "raTexto": "18h 51m 03.8s",
+        "decTexto": "−06° 16′ 19″",
+        "constelacion": "Scutum",
+        "constelacionEs": "Escudo"
+      }
     }
   ]
 }
