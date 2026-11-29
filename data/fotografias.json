@@ -493,6 +493,28 @@
         "constelacion": "Serpens",
         "constelacionEs": "Serpiente"
       }
+    },
+    {
+      "objeto": "M10",
+      "nombre": "Cúmulo globular M10",
+      "titulo": "M10 — Cúmulo globular",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M010_S50_08-06-2026_100m_final_web.jpg",
+      "alt": "Fotografía de M10, cúmulo globular NGC 6254 en la constelación de Ofiuco, realizada con Seestar S50",
+      "telescopio": "Seestar S50",
+      "exposicion": "105 min",
+      "fechas": "8 de junio de 2026",
+      "lugar": "Villarcayo",
+      "notas": "Cúmulo globular Messier 10 (NGC 6254). Tiempo de integración: 105 minutos.",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 254.28746,
+        "dec": -4.10031,
+        "raTexto": "16h 57m 08.99s",
+        "decTexto": "−04° 06′ 01.1″",
+        "constelacion": "Ophiuchus",
+        "constelacionEs": "Ofiuco"
+      }
     }
   ]
 }
