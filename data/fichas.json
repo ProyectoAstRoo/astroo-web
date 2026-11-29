@@ -1775,6 +1775,87 @@
         "nasa": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf",
         "aanda": "https://www.aanda.org/"
       }
+    },
+    {
+      "id": "M10",
+      "aliases": [
+        "M 10",
+        "Messier 10",
+        "NGC 6254",
+        "GCl 44",
+        "Cúmulo globular M10",
+        "Globular Cluster M10"
+      ],
+      "nombre": "Cúmulo globular M10",
+      "catalogo": "Messier",
+      "tipo": "Cúmulo globular (clase de concentración VII)",
+      "constelacion": "Ophiuchus (Ofiuco)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "16h 57m 08.99s",
+        "declinacion": "−04° 06′ 01.1″",
+        "ascension_recta_grados": 254.28746,
+        "declinacion_grados": -4.10031
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 4.4 kpc",
+          "detalle": "Valor aproximado, equivalente a unos 14 300 años luz; las estimaciones pueden variar según el método y los datos adoptados."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 14 300 años luz",
+          "detalle": "Conversión aproximada de 4.4 kpc."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "≈ 6.6 mag",
+          "detalle": "Magnitud integrada aproximada; los valores publicados presentan pequeñas diferencias entre catálogos."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 20′",
+          "detalle": "Extensión angular aproximada del cúmulo; el valor depende del límite superficial adoptado."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 6254",
+          "detalle": "Designación alternativa del mismo cúmulo globular."
+        }
+      ],
+      "estructura": "M10 (NGC 6254) es un cúmulo globular de la Vía Láctea situado en la constelación de Ofiuco. Está formado por una población numerosa de estrellas antiguas ligadas gravitacionalmente y distribuidas en una estructura aproximadamente esférica. Su concentración central es relativamente poco compacta, correspondiente a la clase VII de la clasificación de concentración de Shapley–Sawyer.",
+      "fisica": "Como en otros cúmulos globulares, la población estelar de M10 es antigua y presenta una metalicidad inferior a la solar. La gravedad colectiva mantiene el sistema ligado, mientras que las interacciones entre estrellas y la relajación dinámica contribuyen a modificar su distribución interna a lo largo del tiempo. Su población incluye estrellas evolucionadas, cuya fotometría permite estudiar las etapas avanzadas de la evolución estelar.",
+      "entorno": "M10 se encuentra proyectado sobre la constelación de Ofiuco, en una región próxima al plano de la Vía Láctea. Está situado en el halo galáctico y se observa en un campo rico en estrellas de la propia Galaxia. También aparece catalogado como NGC 6254 y GCl 44.",
+      "interes": "M10 permite estudiar la estructura y evolución dinámica de los cúmulos globulares, así como las propiedades de poblaciones estelares antiguas. La comparación de sus estrellas en diagramas color-magnitud ayuda a investigar la evolución de estrellas de baja masa y las fases de gigante roja y rama horizontal.",
+      "observacion": "M10 presenta una magnitud integrada cercana a 6.6 y una extensión angular de alrededor de 20 minutos de arco. Bajo cielos oscuros puede localizarse con prismáticos como una concentración difusa. Con telescopios se aprecia una región central brillante y, con suficiente abertura y resolución, pueden distinguirse estrellas individuales, especialmente hacia las zonas externas. En fotografía conviene controlar la intensidad del núcleo sin perder las estrellas periféricas más débiles.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "105 min",
+        "fechas": "8 de junio de 2026",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Datos de captura facilitados por el autor."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 10 (NGC 6254)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+10",
+          "nota": "Identificación, designaciones, coordenadas y datos astrométricos y fotométricos recopilados."
+        },
+        {
+          "autores": "Harris, W. E. (1996; actualización 2010)",
+          "titulo": "A Catalog of Parameters for Globular Clusters in the Milky Way",
+          "publicacion": "McMaster University",
+          "url": "https://www.physics.mcmaster.ca/~harris/mwgc.dat",
+          "nota": "Catálogo de parámetros de cúmulos globulares galácticos, incluidas distancia, magnitud y concentración."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+10",
+        "harris": "https://www.physics.mcmaster.ca/~harris/mwgc.dat"
+      }
     }
   ]
 }
