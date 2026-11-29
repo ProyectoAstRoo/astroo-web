@@ -1856,6 +1856,98 @@
         "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+10",
         "harris": "https://www.physics.mcmaster.ca/~harris/mwgc.dat"
       }
+    },
+    {
+      "id": "M11",
+      "aliases": [
+        "M 11",
+        "Messier 11",
+        "NGC 6705",
+        "Cúmulo del Pato Salvaje",
+        "Wild Duck Cluster",
+        "Collinder 391",
+        "Melotte 213"
+      ],
+      "nombre": "Cúmulo del Pato Salvaje",
+      "catalogo": "Messier",
+      "tipo": "Cúmulo abierto rico y compacto",
+      "constelacion": "Scutum (Escudo)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "18h 51m 03.8s",
+        "declinacion": "−06° 16′ 19″",
+        "ascension_recta_grados": 282.765833,
+        "declinacion_grados": -6.271944
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 1.9 kpc",
+          "detalle": "Distancia aproximada equivalente a unos 6 200 años luz, según la ficha de Messier 11 de NASA."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 6 200 años luz",
+          "detalle": "Valor aproximado divulgado por NASA para el cúmulo."
+        },
+        {
+          "nombre": "Edad",
+          "valor": "≈ 220 millones de años",
+          "detalle": "Estimación basada en las estrellas más brillantes de la secuencia principal; el valor depende de los modelos y datos empleados."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "≈ 5.8–6.3 mag",
+          "detalle": "Las fuentes consultadas ofrecen valores ligeramente distintos: SIMBAD recopila V ≈ 5.8, mientras que NASA indica 6.3."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 9′–14′",
+          "detalle": "La extensión depende del catálogo y del criterio utilizado para delimitar las estrellas miembros y el contorno del cúmulo."
+        },
+        {
+          "nombre": "Número de estrellas",
+          "valor": "Más de 2 900",
+          "detalle": "NASA describe M11 como un cúmulo muy poblado que contiene más de 2 900 estrellas."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 6705",
+          "detalle": "Designación alternativa del mismo cúmulo abierto."
+        }
+      ],
+      "estructura": "M11 (NGC 6705), conocido como el Cúmulo del Pato Salvaje, es uno de los cúmulos abiertos más ricos y compactos del cielo. Se encuentra en la constelación del Escudo y contiene una población numerosa de estrellas relativamente jóvenes, ligadas gravitacionalmente. La disposición aparente de sus estrellas más brillantes recuerda una formación de aves en vuelo; de ahí procede su nombre popular.",
+      "fisica": "Con una edad estimada de unos 220 millones de años, M11 permite estudiar una población estelar mucho más joven que la de los cúmulos globulares. Sus estrellas se formaron a partir de una misma nube molecular y comparten una historia evolutiva común, aunque las interacciones gravitatorias con otras estrellas y con el potencial galáctico pueden dispersar progresivamente el cúmulo. El análisis de su secuencia principal y de sus estrellas evolucionadas permite contrastar modelos de evolución estelar y de dinámica de cúmulos abiertos.",
+      "entorno": "M11 se proyecta en la constelación del Escudo, en una región rica en campos estelares de la Vía Láctea. Se encuentra a unos 6 200 años luz del Sistema Solar y está catalogado también como NGC 6705, Collinder 391 y Melotte 213.",
+      "interes": "M11 destaca por su elevada densidad estelar para un cúmulo abierto y por ser uno de los más ricos y compactos del catálogo Messier. Su población de estrellas ofrece un laboratorio para estudiar la evolución de cúmulos abiertos, la distribución de masas estelares y la transición entre las fases de secuencia principal y evolución posterior.",
+      "observacion": "M11 aparece como una concentración compacta y brillante en la constelación del Escudo. Con prismáticos puede distinguirse como una pequeña mancha nebulosa; con telescopios se resuelve en numerosas estrellas, cuyo conjunto recuerda una bandada de patos. En fotografía conviene equilibrar la exposición para conservar el color y la definición de las estrellas más brillantes sin saturar en exceso el núcleo del cúmulo.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "30 min",
+        "fechas": "16 de julio de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Datos de captura facilitados por el autor."
+      },
+      "referencias": [
+        {
+          "autores": "NASA / ESA",
+          "titulo": "Messier 11 (The Wild Duck Cluster)",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-11/",
+          "nota": "Descripción del cúmulo, distancia aproximada, magnitud aparente, constelación y estimación de edad."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: Messier 11 (NGC 6705)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Messier+11",
+          "nota": "Identificación, designaciones, coordenadas ICRS/J2000 y datos fotométricos recopilados."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-11/",
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Messier+11"
+      }
     }
   ]
 }
