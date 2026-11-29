@@ -1674,6 +1674,107 @@
         "nasa_apod": "https://science.nasa.gov/image-article/apod-2025-september-19-the-ngc-6914-complex/",
         "vdB_context": "https://www.perseus.gr/Astro-DSO-NGC-6914.htm"
       }
+    },
+    {
+      "id": "M5",
+      "aliases": [
+        "M 5",
+        "Messier 5",
+        "NGC 5904",
+        "GCl 34",
+        "Cúmulo globular M5",
+        "Globular Cluster M5"
+      ],
+      "nombre": "Cúmulo globular M5",
+      "catalogo": "Messier",
+      "tipo": "Cúmulo globular (clase de concentración V)",
+      "constelacion": "Serpens (Serpiente)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "15h 18m 33.22s",
+        "declinacion": "+02° 04′ 51.7″",
+        "ascension_recta_grados": 229.6384167,
+        "declinacion_grados": 2.0810278,
+        "longitud_galactica": "l = 3.85873°",
+        "latitud_galactica": "b = +46.79637°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 7.79 kpc",
+          "detalle": "Estimación recopilada por SIMBAD a partir de la literatura: 7.79 kpc, con incertidumbres asimétricas de −0.61 y +0.47 kpc."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 25 400 años luz",
+          "detalle": "Conversión aproximada de 7.79 kpc. Otras fuentes divulgativas y compilaciones ofrecen valores cercanos a 24 500 años luz."
+        },
+        {
+          "nombre": "Magnitud aparente visual V",
+          "valor": "5.95 mag",
+          "detalle": "Valor fotométrico recopilado por SIMBAD; puede variar ligeramente entre catálogos y según la banda fotométrica."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "17.4′",
+          "detalle": "Diámetro angular recopilado por SIMBAD. La extensión aparente depende del límite superficial utilizado."
+        },
+        {
+          "nombre": "Velocidad radial heliocéntrica",
+          "valor": "+53.8 ± 0.2 km s⁻¹",
+          "detalle": "Valor espectroscópico recopilado por SIMBAD; el signo positivo indica alejamiento en la convención habitual."
+        },
+        {
+          "nombre": "Abundancia de hierro",
+          "valor": "[Fe/H] ≈ −1.26",
+          "detalle": "Medición publicada en la literatura reciente y recogida por SIMBAD; indica una metalicidad inferior a la solar."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 5904",
+          "detalle": "Designación alternativa del mismo cúmulo globular."
+        }
+      ],
+      "estructura": "M5 (NGC 5904) es un cúmulo globular de la Vía Láctea situado en la constelación de Serpens. Está formado por una población muy numerosa de estrellas antiguas que permanecen ligadas gravitacionalmente y se distribuyen en una estructura aproximadamente esférica. Su concentración central es intermedia —clase V en la clasificación de Shapley–Sawyer— y presenta un núcleo luminoso rodeado por una región externa más extendida.",
+      "fisica": "Las estrellas de M5 constituyen una población estelar antigua y pobre en metales, característica de los cúmulos globulares del halo galáctico. La gravedad colectiva mantiene ligado el sistema, mientras que las interacciones estelares y la relajación dinámica modifican lentamente su distribución interna. El cúmulo contiene estrellas evolucionadas y variables; su estudio fotométrico y espectroscópico permite investigar la evolución estelar, la composición química y la dinámica de poblaciones antiguas.",
+      "entorno": "M5 se proyecta sobre la constelación de Serpens, en una dirección de latitud galáctica relativamente alta. Se encuentra en el halo de la Vía Láctea, lejos del plano galáctico y de las regiones de mayor concentración de polvo interestelar. Está catalogado también como NGC 5904 y GCl 34.",
+      "interes": "M5 es uno de los cúmulos globulares brillantes y conocidos del cielo boreal. Su población estelar, su contenido de estrellas variables y su estructura interna lo convierten en un laboratorio para estudiar sistemas estelares antiguos. Las observaciones de sus estrellas permiten construir diagramas color-magnitud, analizar la evolución de estrellas de baja masa y estudiar la dinámica de cúmulos ligados gravitacionalmente.",
+      "observacion": "M5 tiene una magnitud visual integrada cercana a 6 y un diámetro angular de unos 17 minutos de arco. Bajo cielos oscuros puede localizarse con prismáticos como una pequeña concentración difusa; con telescopios se aprecia su núcleo brillante y, con suficiente abertura y resolución, se distinguen estrellas individuales en las regiones externas. Para fotografía conviene equilibrar la exposición del núcleo, que puede saturarse con facilidad, con la captura de las estrellas periféricas más débiles.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "63 min",
+        "fechas": "23 de mayo de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Tiempo de integración facilitado por el autor."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 5 (NGC 5904)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+5",
+          "nota": "Identificadores, coordenadas ICRS/J2000, coordenadas galácticas, tamaño angular, fotometría, velocidad radial y medidas recopiladas de distancia y metalicidad."
+        },
+        {
+          "autores": "NASA",
+          "titulo": "Astrophotography Guide — Table 4: Catalog of Messier Objects",
+          "publicacion": "NASA",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf",
+          "nota": "Datos de catálogo para M5: tipo de objeto, constelación, coordenadas aproximadas, magnitud, tamaño angular y distancia."
+        },
+        {
+          "autores": "Wang, W. et al. (2024)",
+          "titulo": "A&A, 691, A227",
+          "publicacion": "Astronomy & Astrophysics",
+          "url": "https://www.aanda.org/",
+          "nota": "Referencia bibliográfica de una determinación reciente de abundancia de hierro para estrellas de M5, recogida por SIMBAD."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+5",
+        "nasa": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf",
+        "aanda": "https://www.aanda.org/"
+      }
     }
   ]
 }
