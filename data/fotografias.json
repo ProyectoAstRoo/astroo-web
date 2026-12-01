@@ -2,28 +2,6 @@
   "version": 1,
   "fotografias": [
     {
-      "objeto": "NGC 6939/6946",
-      "nombre": "Cúmulo abierto NGC 6939 y Galaxia de los Fuegos Artificiales",
-      "titulo": "NGC 6939 y NGC 6946 — Cúmulo abierto y Galaxia de los Fuegos Artificiales",
-      "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC6939.6946_S50_01-08-2026_248m_final_V2.jpg",
-      "alt": "Fotografía conjunta del cúmulo abierto NGC 6939 y la galaxia espiral NGC 6946, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "248 min",
-      "fechas": "1 de agosto de 2026",
-      "lugar": "Ribas de la Valduerna",
-      "notas": "Encuadre conjunto del cúmulo abierto NGC 6939 y la galaxia espiral NGC 6946 (Galaxia de los Fuegos Artificiales). Tiempo de integración: 248 minutos.",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 308.317567,
-        "dec": 60.403367,
-        "raTexto": "20h 33m 16.2s",
-        "decTexto": "+60° 24′ 12″",
-        "constelacion": "Cepheus",
-        "constelacionEs": "Cefeo"
-      }
-    },
-    {
       "objeto": "M33",
       "nombre": "Galaxia del Triángulo",
       "titulo": "M33 — Galaxia del Triángulo",
@@ -64,8 +42,7 @@
         "decTexto": "+57° 30′ 00″",
         "constelacion": "Cepheus",
         "constelacionEs": "Cefeo"
-      },
-      "lugar": "Villarcayo"
+      }
     },
     {
       "objeto": "Vía Láctea",
@@ -77,8 +54,8 @@
       "exposicion": "30 minutos",
       "sesiones": "1 sesión",
       "fechas": "14 de septiembre de 2026",
-      "publicada": true,
-      "lugar": "Ribas de la Valduerna"
+	  "lugar": "Ribas de la Valduerna",
+      "publicada": true
     },
     {
       "objeto": "NGC 7000",
@@ -470,72 +447,6 @@
         "decTexto": "+42° 18′ 00″",
         "constelacion": "Cygnus",
         "constelacionEs": "Cisne"
-      }
-    },
-    {
-      "objeto": "M5",
-      "nombre": "Cúmulo globular M5",
-      "titulo": "M5 — Cúmulo globular",
-      "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M005_S50_23-05-2025_75m_final_web.jpg",
-      "alt": "Fotografía de M5, cúmulo globular NGC 5904 en la constelación de Serpens, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "63 min",
-      "fechas": "23 de mayo de 2025",
-      "lugar": "Villarcayo",
-      "notas": "Cúmulo globular Messier 5 (NGC 5904). Tiempo de integración indicado: 63 minutos.",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 229.6384167,
-        "dec": 2.0810278,
-        "raTexto": "15h 18m 33.22s",
-        "decTexto": "+02° 04′ 51.7″",
-        "constelacion": "Serpens",
-        "constelacionEs": "Serpiente"
-      }
-    },
-    {
-      "objeto": "M10",
-      "nombre": "Cúmulo globular M10",
-      "titulo": "M10 — Cúmulo globular",
-      "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M010_S50_08-06-2026_100m_final_web.jpg",
-      "alt": "Fotografía de M10, cúmulo globular NGC 6254 en la constelación de Ofiuco, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "105 min",
-      "fechas": "8 de junio de 2026",
-      "lugar": "Villarcayo",
-      "notas": "Cúmulo globular Messier 10 (NGC 6254). Tiempo de integración: 105 minutos.",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 254.28746,
-        "dec": -4.10031,
-        "raTexto": "16h 57m 08.99s",
-        "decTexto": "−04° 06′ 01.1″",
-        "constelacion": "Ophiuchus",
-        "constelacionEs": "Ofiuco"
-      }
-    },
-    {
-      "objeto": "M11",
-      "nombre": "Cúmulo del Pato Salvaje",
-      "titulo": "M11 — Cúmulo del Pato Salvaje",
-      "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M011_S50_16-07-2025_30m_final_web.jpg",
-      "alt": "Fotografía de M11, el Cúmulo del Pato Salvaje (NGC 6705), realizada con Seestar S50 en la constelación del Escudo",
-      "telescopio": "Seestar S50",
-      "exposicion": "30 min",
-      "fechas": "16 de julio de 2025",
-      "lugar": "Villarcayo",
-      "notas": "Cúmulo abierto Messier 11 (NGC 6705), conocido como Cúmulo del Pato Salvaje. Tiempo de integración: 30 minutos.",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 282.765833,
-        "dec": -6.271944,
-        "raTexto": "18h 51m 03.8s",
-        "decTexto": "−06° 16′ 19″",
-        "constelacion": "Scutum",
-        "constelacionEs": "Escudo"
       }
     }
   ]
