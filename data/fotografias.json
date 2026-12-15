@@ -2,6 +2,28 @@
   "version": 1,
   "fotografias": [
     {
+      "objeto": "M42",
+      "nombre": "Nebulosa de Orión",
+      "titulo": "M42 — Nebulosa de Orión",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M042_S50P_10-12-2026_128m_LP_final.jpg",
+      "alt": "Fotografía de M42, la Nebulosa de Orión, realizada con Seestar S50 Pro y filtro Dual Band desde Villarcayo",
+      "telescopio": "Seestar S50 Pro",
+      "exposicion": "128 min",
+      "fechas": "10 de diciembre de 2026",
+      "lugar": "Villarcayo",
+      "notas": "Filtro Dual Band",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 83.822167,
+        "dec": -5.390986,
+        "raTexto": "05h 35m 17.32s",
+        "decTexto": "−05° 23′ 27.55″",
+        "constelacion": "Orion",
+        "constelacionEs": "Orión"
+      }
+    },
+    {
       "objeto": "NGC 6939/6946",
       "nombre": "Cúmulo abierto NGC 6939 y Galaxia de los Fuegos Artificiales",
       "titulo": "NGC 6939 y NGC 6946 — Cúmulo abierto y Galaxia de los Fuegos Artificiales",
