@@ -2,6 +2,111 @@
   "version": 1,
   "fichas": [
     {
+      "id": "M42",
+      "aliases": [
+        "M 42",
+        "Messier 42",
+        "NGC 1976",
+        "Nebulosa de Orión",
+        "Gran Nebulosa de Orión",
+        "Orion Nebula",
+        "Great Orion Nebula"
+      ],
+      "nombre": "M42 — Nebulosa de Orión",
+      "catalogo": "Messier",
+      "tipo": "Región H II y nebulosa de emisión con componentes de reflexión, integrada en el complejo de nubes moleculares de Orión.",
+      "constelacion": "Orion (Orión)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición de referencia del centro de la nebulosa",
+        "ascension_recta": "05h 35m 17.32s",
+        "declinacion": "−05° 23′ 27.55″",
+        "ascension_recta_grados": 83.822167,
+        "declinacion_grados": -5.390986
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 1 400–1 500 años luz (≈ 430–460 pc)",
+          "detalle": "Las fuentes institucionales consultadas ofrecen valores próximos, pero no idénticos. Se expresa como intervalo aproximado para evitar presentar una cifra única como definitiva."
+        },
+        {
+          "nombre": "Tamaño angular aparente",
+          "valor": "≈ 65′ × 60′",
+          "detalle": "Extensión angular aproximada de la región brillante principal; el tamaño depende del umbral de emisión y de si se incluyen las nebulosidades periféricas."
+        },
+        {
+          "nombre": "Designación NGC",
+          "valor": "NGC 1976",
+          "detalle": "Identificación de catálogo de la nebulosa principal de Orión."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Región H II / nebulosa de emisión y reflexión",
+          "detalle": "El gas, principalmente hidrógeno, está ionizado por la radiación ultravioleta de estrellas jóvenes y masivas. El polvo también dispersa la luz estelar y contribuye a las componentes de reflexión."
+        },
+        {
+          "nombre": "Cúmulo central",
+          "valor": "Cúmulo del Trapecio (θ¹ Orionis)",
+          "detalle": "Agrupación de estrellas jóvenes y calientes situada en la región central; sus estrellas más masivas dominan la ionización y la estructura del gas."
+        },
+        {
+          "nombre": "Magnitud aparente integrada",
+          "valor": "≈ 4.0 mag",
+          "detalle": "Valor orientativo de catálogo. La nebulosa es visible a simple vista desde cielos oscuros, aunque su aspecto visual depende mucho de la transparencia y la contaminación lumínica."
+        }
+      ],
+      "estructura": "M42 es la parte más brillante de una extensa región de formación estelar situada en el complejo molecular de Orión. Su apariencia está dominada por gas ionizado, polvo y estructuras de distinta densidad. La radiación ultravioleta de las estrellas jóvenes del cúmulo del Trapecio excava una cavidad en el material circundante y produce frentes de ionización, filamentos y superficies de gas brillante. En el campo también se encuentra M43, una región de emisión relacionada visualmente con la nebulosa principal.",
+      "fisica": "La intensa radiación ultravioleta de las estrellas masivas del Trapecio ioniza el hidrógeno del gas circundante. Cuando los protones y electrones se recombinan, el material emite líneas de emisión, entre ellas Hα. La interacción entre radiación, vientos estelares y nubes moleculares modifica el medio interestelar, comprime algunas zonas y dispersa otras. En las regiones más densas se observan discos protoplanetarios y objetos estelares muy jóvenes, lo que convierte a M42 en un laboratorio cercano para estudiar las primeras etapas de la evolución estelar y planetaria.",
+      "entorno": "La nebulosa se encuentra en la constelación de Orión, dentro del gran complejo de nubes moleculares de Orión. Forma parte de una región mucho más extensa que incluye otras nebulosas, filamentos de gas y poblaciones de estrellas jóvenes. Su proximidad relativa permite estudiar con detalle procesos de formación estelar que, en galaxias más lejanas, solo pueden analizarse de forma integrada.",
+      "interes": "M42 es uno de los laboratorios fundamentales de la astrofísica de formación estelar. Su cercanía permite resolver estrellas individuales, estudiar la acción de la radiación de estrellas masivas sobre el gas, investigar discos protoplanetarios y analizar cómo la retroalimentación estelar transforma las nubes donde nacen nuevas estrellas. Las observaciones en distintas longitudes de onda revelan componentes que la imagen óptica por sí sola no muestra.",
+      "observacion": "Es una de las nebulosas más brillantes y accesibles del cielo boreal. Se localiza en la espada de Orión, al sur del cinturón. En fotografía astronómica presenta un rango dinámico muy amplio: la zona central es extremadamente brillante y las regiones exteriores son mucho más débiles. Conviene controlar la exposición y el procesado para conservar el detalle del núcleo sin perder las estructuras periféricas. Los filtros de banda dual favorecen el contraste de las emisiones nebulares, especialmente las asociadas al hidrógeno y al oxígeno ionizados, aunque modifican la representación cromática respecto a una captura de banda ancha.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "128 min",
+        "sesiones": "No especificado",
+        "fechas": "10 de diciembre de 2026",
+        "lugar": "Villarcayo",
+        "filtro": "Dual Band",
+        "nota": "Fotografía de M42 realizada por AstRoo con Seestar S50 Pro y filtro Dual Band. Tiempo total de integración: 128 minutos."
+      },
+      "referencias": [
+        {
+          "autores": "NASA / ESA / Hubble Space Telescope Orion Treasury Project",
+          "titulo": "Messier 42 (The Orion Nebula)",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+          "nota": "Descripción del objeto, distancia aproximada, cúmulo del Trapecio y procesos de formación estelar."
+        },
+        {
+          "autores": "European Southern Observatory (ESO)",
+          "titulo": "VISTA's infrared view of the Orion Nebula",
+          "publicacion": "ESO, imagen eso1006a",
+          "url": "https://www.eso.org/public/images/eso1006a/",
+          "nota": "Clasificación como región H II y región de formación estelar; coordenadas y distancia aproximada."
+        },
+        {
+          "autores": "NASA / ESA",
+          "titulo": "Hubble's sharpest view of the Orion Nebula",
+          "publicacion": "ESA/Hubble, heic0601a",
+          "url": "https://esahubble.org/images/heic0601a/",
+          "nota": "Panorama de la nebulosa, población estelar joven y observaciones multibanda."
+        },
+        {
+          "autores": "NASA Science",
+          "titulo": "Location of the Orion Nebula Details",
+          "publicacion": "NASA Science",
+          "url": "https://science.nasa.gov/asset/hubble/location-of-the-orion-nebula-details/",
+          "nota": "Coordenadas de referencia y distancia aproximada de 1 500 años luz."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa_messier42": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+        "eso_vista": "https://www.eso.org/public/images/eso1006a/",
+        "esa_hubble": "https://esahubble.org/images/heic0601a/",
+        "nasa_coordenadas": "https://science.nasa.gov/asset/hubble/location-of-the-orion-nebula-details/"
+      }
+    },
+    {
       "id": "NGC 6939/6946",
       "aliases": [
         "NGC 6939",
