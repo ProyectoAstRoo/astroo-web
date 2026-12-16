@@ -2053,6 +2053,115 @@
         "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-11/",
         "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Messier+11"
       }
+    },
+    {
+      "id": "IC 410",
+      "aliases": [
+        "IC410",
+        "IC 410",
+        "Sh2-236",
+        "S 236",
+        "Nebulosa de los Renacuajos",
+        "Nebulosa del Renacuajo",
+        "Tadpole Nebula",
+        "NGC 1893"
+      ],
+      "nombre": "IC 410 — Nebulosa de los Renacuajos",
+      "catalogo": "IC",
+      "tipo": "Región H II y nebulosa de emisión asociada al cúmulo abierto joven NGC 1893. Contiene dos estructuras densas de gas y polvo conocidas como los Renacuajos (Sim 129 y Sim 130).",
+      "constelacion": "Auriga (Auriga / Cochero)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición aproximada de referencia de IC 410",
+        "ascension_recta": "05h 22m 44.1s",
+        "declinacion": "+33° 24′ 43″"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 10 000–12 000 años luz (≈ 3.1–3.7 kpc)",
+          "detalle": "Las fuentes divulgativas consultadas ofrecen estimaciones próximas, pero no idénticas. NASA/APOD utiliza aproximadamente 10 000 años luz en publicaciones recientes y alrededor de 12 000 años luz en otras anteriores; se expresa como intervalo orientativo."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Región H II / nebulosa de emisión",
+          "detalle": "Nube de gas interestelar ionizado por la radiación ultravioleta de estrellas jóvenes y masivas del cúmulo NGC 1893."
+        },
+        {
+          "nombre": "Cúmulo asociado",
+          "valor": "NGC 1893",
+          "detalle": "Cúmulo abierto joven inmerso en la nebulosa. Sus estrellas calientes son la principal fuente de energía que excita e ioniza el gas de IC 410."
+        },
+        {
+          "nombre": "Edad aproximada de NGC 1893",
+          "valor": "≈ 4 millones de años",
+          "detalle": "Edad joven indicada por NASA/APOD para el cúmulo; el valor debe entenderse como aproximado."
+        },
+        {
+          "nombre": "Extensión de la nebulosa",
+          "valor": "Del orden de 100 años luz",
+          "detalle": "Estimación aproximada de la extensión física del complejo nebular; el tamaño aparente depende de qué regiones débiles se incluyan."
+        },
+        {
+          "nombre": "Los Renacuajos",
+          "valor": "Sim 129 y Sim 130; ≈ 10 años luz de longitud cada uno",
+          "detalle": "Estructuras alargadas y densas de gas y polvo. Sus cabezas presentan bordes brillantes ionizados y sus colas se extienden alejándose de la región central del cúmulo."
+        },
+        {
+          "nombre": "Otros identificadores",
+          "valor": "Sh2-236 / S 236",
+          "detalle": "Designación incluida en los catálogos de regiones H II."
+        }
+      ],
+      "estructura": "IC 410 es una extensa nebulosa de emisión situada en Auriga y asociada al cúmulo abierto joven NGC 1893. El cúmulo aparece inmerso en una región de gas y polvo parcialmente oscurecida por material interestelar en primer plano. En una zona de la nebulosa destacan dos condensaciones alargadas, Sim 129 y Sim 130, conocidas popularmente como los Renacuajos por su silueta: una cabeza más compacta y brillante seguida de una cola tenue que se prolonga en dirección opuesta a las estrellas centrales.",
+      "fisica": "La radiación ultravioleta de las estrellas calientes de NGC 1893 ioniza el hidrógeno de la nebulosa. La recombinación de protones y electrones produce emisión, entre ella la línea H-alfa. Los vientos estelares y la radiación de las estrellas masivas también excavan y comprimen el gas circundante. Las estructuras Sim 129 y Sim 130 están formadas por material más denso y frío; la radiación erosiona sus superficies, genera bordes ionizados y contribuye a modelar sus colas. Se han estudiado como posibles entornos de formación estelar, aunque la evidencia no es igual para ambas estructuras y no debe afirmarse que las dos estén formando estrellas de manera confirmada.",
+      "entorno": "IC 410 se encuentra en la constelación de Auriga, en una región rica en gas, polvo y objetos de formación estelar. El cúmulo NGC 1893 constituye el núcleo estelar joven asociado a la nebulosa. La radiación y los vientos de sus estrellas masivas interactúan con el medio interestelar y producen una cavidad de gas caliente y estructuras de borde brillante. En el campo amplio de Auriga aparecen otras nebulosas y cúmulos que pertenecen a distintas regiones del cielo y que no deben confundirse con IC 410.",
+      "interes": "IC 410 permite estudiar la interacción entre cúmulos jóvenes de estrellas masivas y las nubes de gas y polvo de las que se formaron. Los Renacuajos son ejemplos llamativos de estructuras densas erosionadas por radiación, útiles para investigar la evolución de glóbulos y la posible formación estelar inducida. La región también ofrece un escenario para analizar cómo los vientos estelares y la fotoionización modifican el medio interestelar a escalas de varios años luz.",
+      "observacion": "IC 410 es una nebulosa extensa y de brillo superficial relativamente bajo en Auriga. La zona de emisión que rodea NGC 1893 y las dos estructuras de los Renacuajos se benefician de cielos transparentes y de una integración prolongada. Los filtros que aíslan la emisión nebular, especialmente H-alfa y [O III], pueden aumentar el contraste frente al fondo estelar; con un filtro LP el resultado depende de la banda de transmisión concreta y de las condiciones del cielo. Para mostrar la nebulosa completa conviene utilizar un encuadre amplio, sin recortar las regiones externas más débiles.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "245 min",
+        "sesiones": "2 noches",
+        "fechas": "3 y 10 de diciembre de 2026",
+        "lugar": "Villarcayo",
+        "filtro": "LP",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50 Pro y filtro LP durante dos noches. Tiempo total de integración: 245 minutos."
+      },
+      "referencias": [
+        {
+          "autores": "NASA / Astronomy Picture of the Day",
+          "titulo": "NGC 1893 and the Tadpoles of IC 410",
+          "publicacion": "NASA Science — APOD, 2 de febrero de 2024",
+          "url": "https://science.nasa.gov/image-article/apod-2024-february-2-ngc-1893-and-the-tadpoles-of-ic-410/",
+          "nota": "Descripción de IC 410, el cúmulo NGC 1893, edad aproximada de 4 millones de años, distancia cercana a 10 000 años luz y morfología de los Renacuajos."
+        },
+        {
+          "autores": "NASA / Astronomy Picture of the Day",
+          "titulo": "The Tadpoles of IC 410",
+          "publicacion": "NASA Science — APOD, 24 de enero de 2018",
+          "url": "https://science.nasa.gov/image-article/apod-2018-january-24-the-tadpoles-of-ic-410/",
+          "nota": "Contexto de las condensaciones densas Sim 129 y Sim 130, su longitud aproximada y la interacción con la radiación y los vientos del cúmulo."
+        },
+        {
+          "autores": "Saurabh Sharma et al. (2018)",
+          "titulo": "Kinematic evidence for feedback-driven star formation in NGC 1893",
+          "publicacion": "Monthly Notices of the Royal Astronomical Society, 477, 1993",
+          "url": "https://academic.oup.com/mnras/article/477/2/1993/4942274",
+          "nota": "Estudio de la cinemática del gas ionizado y de las estructuras Sim 129 y Sim 130; analiza la retroalimentación del cúmulo y la evidencia de formación estelar."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: IC 410",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC%20410",
+          "nota": "Identificación del objeto y datos astrométricos de catálogo."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa_apod_2024": "https://science.nasa.gov/image-article/apod-2024-february-2-ngc-1893-and-the-tadpoles-of-ic-410/",
+        "nasa_apod_2018": "https://science.nasa.gov/image-article/apod-2018-january-24-the-tadpoles-of-ic-410/",
+        "estudio_ngc1893": "https://academic.oup.com/mnras/article/477/2/1993/4942274",
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC%20410"
+      }
     }
   ]
 }
