@@ -561,6 +561,21 @@
         "constelacion": "Scutum",
         "constelacionEs": "Escudo"
       }
+    },
+    {
+      "objeto": "IC 410",
+      "nombre": "Nebulosa de los Renacuajos",
+      "titulo": "IC 410 — Nebulosa de los Renacuajos",
+      "catalogo": "IC",
+      "imagen": "./assets/fotos/IC/IC0410_S50P_03-12-2026_245m_2n_final_web.jpg",
+      "alt": "Fotografía de IC 410, la Nebulosa de los Renacuajos, realizada con Seestar S50 Pro y filtro LP desde Villarcayo",
+      "telescopio": "Seestar S50 Pro",
+      "exposicion": "245 min",
+      "sesiones": "2 noches",
+      "fechas": "3 y 10 de diciembre de 2026",
+      "lugar": "Villarcayo",
+      "notas": "Filtro LP",
+      "publicada": true
     }
   ]
 }
