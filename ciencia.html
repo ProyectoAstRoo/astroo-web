@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ciencia · AstRoo</title><meta name="description" content="Biblioteca científica de AstRoo: 368 infografías de astronomía, astrofísica, el Sol, instrumentación y astrofotografía.">
+<title>Ciencia · AstRoo</title><meta name="description" content="Biblioteca científica de AstRoo: 366 infografías de astronomía, astrofísica, el Sol, instrumentación y astrofotografía.">
 <style>
 @font-face{font-family:Nasalization;src:url('assets/nasalization-rg.otf')}
 *{box-sizing:border-box}body{margin:0;background:#04122e;color:#eaf2ff;font-family:system-ui,Segoe UI,Arial,sans-serif}
@@ -21,7 +21,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}dialog img{width:100%;border-radius:
 .row .on{background:#ff8a1e;color:#04122e}footer{padding:24px 5vw;color:#8fa9d6;border-top:1px solid #1d3d73}
 </style></head><body>
 <header><img src="assets/logotipo-principal-astroo.png" alt="AstRoo"><div><h1>BIBLIOTECA <span>CIENTÍFICA</span></h1>
-<p class="sub">368 infografías de astronomía y física, ordenadas en 6 secciones y 30 bloques. Busca por título, filtra por sección o bloque y abre cada lámina en grande, en fondo oscuro o blanco.</p></div></header>
+<p class="sub">366 infografías de astronomía y física, ordenadas en 6 secciones y 30 bloques. Busca por título, filtra por sección o bloque y abre cada lámina en grande, en fondo oscuro o blanco.</p></div></header>
 <div class="controls"><input id="q" type="search" placeholder="Buscar infografía… (ej. nebulosas, Doppler, filtros)" aria-label="Buscar">
 <select id="sec" aria-label="Sección"></select><select id="blo" aria-label="Bloque"></select></div>
 <p id="count"></p><main class="grid" id="grid"></main><button id="more">Mostrar más</button>
@@ -30,7 +30,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}dialog img{width:100%;border-radius:
 <div class="row"><button id="bd" class="on">Fondo oscuro</button><button id="bb">Fondo blanco</button>
 <a id="dl" download>Descargar imagen</a><button id="close">Cerrar</button></div></dialog>
 <script src="assets/datos.js"></script><script>
-const $=id=>document.getElementById(id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SHOW_DOWNLOAD_BUTTON = false; // Cambia a true para volver a mostrar «Descargar imagen».\nconst $=id=>document.getElementById(id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');\n$('dl').hidden = !SHOW_DOWNLOAD_BUTTON;
 const secs=[...new Set(INFOGRAFIAS.map(x=>x.s))];
 $('sec').innerHTML='<option value="">Todas las secciones</option>'+secs.map(s=>`<option>${s}</option>`).join('');
 function blocks(){const s=$('sec').value,bs=[...new Set(INFOGRAFIAS.filter(x=>!s||x.s===s).map(x=>x.b))];
