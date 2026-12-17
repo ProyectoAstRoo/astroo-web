@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ciencia · AstRoo</title><meta name="description" content="Biblioteca científica de AstRoo: 368 infografías de astronomía, astrofísica, el Sol, instrumentación y astrofotografía.">
+<style>
+@font-face{font-family:Nasalization;src:url('assets/nasalization-rg.otf')}
+*{box-sizing:border-box}body{margin:0;background:#04122e;color:#eaf2ff;font-family:system-ui,Segoe UI,Arial,sans-serif}
+header{padding:22px 5vw 8px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+header img{width:210px;max-width:60vw}h1{font-family:Nasalization,sans-serif;letter-spacing:.04em;margin:0;font-size:clamp(28px,5vw,52px)}h1 span{color:#ff8a1e}
+.sub{color:#b9cdf2;max-width:760px;line-height:1.5}
+.controls{position:sticky;top:0;z-index:5;background:rgba(4,18,46,.96);padding:14px 5vw;display:flex;gap:10px;flex-wrap:wrap;border-bottom:2px solid #ff8a1e}
+input,select{padding:11px 14px;border-radius:10px;border:1px solid #2b4c86;background:#0a214d;color:#fff;font-size:16px}
+input{flex:1;min-width:220px}#count{padding:12px 5vw 0;color:#ffb36b;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding:18px 5vw 40px}
+.card{background:#0a214d;border:1px solid #1d3d73;border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:#ff8a1e}.card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#061733}
+.card div{padding:12px 14px}.card h3{margin:0 0 6px;font-size:16px;line-height:1.35}.meta{color:#9db8e6;font-size:13px}.badge{color:#04122e;background:#ff8a1e;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+#more{display:block;margin:0 auto 50px;padding:13px 30px;border:0;border-radius:99px;background:#ff8a1e;color:#04122e;font-weight:800;font-size:16px;cursor:pointer}
+dialog{border:0;border-radius:16px;background:#071a3d;color:#fff;width:min(1180px,96vw);padding:18px}
+dialog::backdrop{background:rgba(0,0,0,.82)}dialog img{width:100%;border-radius:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.row button,.row a{padding:10px 18px;border-radius:99px;border:1px solid #ff8a1e;background:transparent;color:#ffb36b;font-weight:700;text-decoration:none;cursor:pointer}
+.row .on{background:#ff8a1e;color:#04122e}footer{padding:24px 5vw;color:#8fa9d6;border-top:1px solid #1d3d73}
+</style></head><body>
+<header><img src="assets/logotipo-principal-astroo.png" alt="AstRoo"><div><h1>BIBLIOTECA <span>CIENTÍFICA</span></h1>
+<p class="sub">368 infografías de astronomía y física, ordenadas en 6 secciones y 30 bloques. Busca por título, filtra por sección o bloque y abre cada lámina en grande, en fondo oscuro o blanco.</p></div></header>
+<div class="controls"><input id="q" type="search" placeholder="Buscar infografía… (ej. nebulosas, Doppler, filtros)" aria-label="Buscar">
+<select id="sec" aria-label="Sección"></select><select id="blo" aria-label="Bloque"></select></div>
+<p id="count"></p><main class="grid" id="grid"></main><button id="more">Mostrar más</button>
+<footer>Roberto Martínez · AstRoo · www.astroo.es</footer>
+<dialog id="dlg"><h2 id="dt"></h2><p class="meta" id="dm"></p><img id="di" alt="">
+<div class="row"><button id="bd" class="on">Fondo oscuro</button><button id="bb">Fondo blanco</button>
+<a id="dl" download>Descargar imagen</a><button id="close">Cerrar</button></div></dialog>
+<script src="assets/datos.js"></script><script>
+const $=id=>document.getElementById(id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const secs=[...new Set(INFOGRAFIAS.map(x=>x.s))];
+$('sec').innerHTML='<option value="">Todas las secciones</option>'+secs.map(s=>`<option>${s}</option>`).join('');
+function blocks(){const s=$('sec').value,bs=[...new Set(INFOGRAFIAS.filter(x=>!s||x.s===s).map(x=>x.b))];
+$('blo').innerHTML='<option value="">Todos los bloques</option>'+bs.map(b=>`<option>${b}</option>`).join('')}
+let shown=60,cur=null;
+function filtered(){const q=norm($('q').value),s=$('sec').value,b=$('blo').value;
+return INFOGRAFIAS.filter(x=>(!s||x.s===s)&&(!b||x.b===b)&&(!q||norm(x.t+' '+x.b+' '+x.s).includes(q)))}
+function render(){const f=filtered();$('count').textContent=f.length+' infografías';
+$('grid').innerHTML=f.slice(0,shown).map(x=>`<article class="card" data-n="${x.n}" tabindex="0">
+<img loading="lazy" src="${x.mini}" alt="${x.alt}"><div><h3>${x.t}</h3>
+<p class="meta"><span class="badge">${x.s}</span> ${x.b}</p></div></article>`).join('')||'<p>Sin resultados. Prueba con otra palabra.</p>';
+$('more').style.display=f.length>shown?'block':'none';
+document.querySelectorAll('.card').forEach(c=>{c.onclick=()=>open(+c.dataset.n);c.onkeydown=e=>{if(e.key==='Enter')open(+c.dataset.n)}})}
+function setImg(white){$('di').src=white?cur.blanco:cur.img;$('dl').href=$('di').src;
+$('bd').classList.toggle('on',!white);$('bb').classList.toggle('on',white)}
+function open(n){cur=INFOGRAFIAS.find(x=>x.n===n);$('dt').textContent=cur.t;
+$('dm').textContent=cur.s+' · '+cur.b;$('di').alt=cur.alt;$('bb').disabled=!cur.blanco;
+$('bb').textContent=cur.blanco?'Fondo blanco':'Sin versión blanca';setImg(false);$('dlg').showModal()}
+$('bd').onclick=()=>setImg(false);$('bb').onclick=()=>cur.blanco&&setImg(true);
+$('close').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+['q','blo'].forEach(id=>$(id).oninput=()=>{shown=60;render()});
+$('sec').onchange=()=>{blocks();shown=60;render()};$('more').onclick=()=>{shown+=60;render()};
+blocks();render();
+</script></body></html>
