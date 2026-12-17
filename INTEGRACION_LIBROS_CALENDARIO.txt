@@ -1,0 +1,14 @@
+INTEGRACIÓN ASTROO — LIBROS Y CALENDARIO 2027
+
+Cambios realizados sobre la copia maestra:
+- Añadida la sección LIBROS al menú principal y a la página de inicio.
+- Incorporadas las fichas de los dos libros y sus portadas.
+- El apartado SOBRE ASTROO conserva las dos pestañas; la segunda se identifica ahora como «Sobre el autor».
+- Añadido el calendario astronómico 2027 a RECURSOS, con acceso a la página de consulta y descarga directa del PDF.
+- Los archivos del calendario y las portadas están dentro de assets/.
+
+La página principal sigue siendo index.html. Para probar localmente, abre el archivo
+con el servidor local habitual del proyecto (Abrir_AstRoo_local.bat), ya que las
+secciones dinámicas de recursos y catálogos utilizan fetch() y requieren servidor.
+
+No se han eliminado fotografías, fichas, infografías, catálogos ni otras secciones.

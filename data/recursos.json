@@ -1,5 +1,24 @@
 {
   "version": 1,
   "descripcion": "Catálogo abierto de recursos descargables de AstRoo. Las categorías se crean al añadir entradas con el campo categoria.",
-  "recursos": []
+  "recursos": [
+    {
+      "titulo": "Calendario astronómico AstRoo 2027",
+      "categoria": "Calendario astronómico",
+      "tipo": "html",
+      "descripcion": "Consulta los doce meses, las láminas del calendario y los principales eventos astronómicos de 2027. Incluye la descarga del calendario completo en PDF.",
+      "archivo": "./calendario-2027.html",
+      "publicado": true,
+      "descargable": false
+    },
+    {
+      "titulo": "Calendario astronómico AstRoo 2027 · PDF",
+      "categoria": "Calendario astronómico",
+      "tipo": "pdf",
+      "descripcion": "Descarga el calendario completo de 2027 en formato PDF.",
+      "archivo": "./assets/recursos/otros/calendario-astroo-2027.pdf",
+      "publicado": true,
+      "descargable": true
+    }
+  ]
 }
