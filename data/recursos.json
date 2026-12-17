@@ -1,3 +1,4 @@
+
 {
   "version": 1,
   "descripcion": "Catálogo abierto de recursos descargables de AstRoo. Las categorías se crean al añadir entradas con el campo categoria.",
@@ -26,6 +27,24 @@
       "tipo": "pdf",
       "descripcion": "Descarga el calendario completo de 2027 en formato PDF.",
       "archivo": "./assets/recursos/otros/calendario-astroo-2027.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "Plantilla Atlas Personal · Vertical V4",
+      "categoria": "Plantillas y material descargable",
+      "tipo": "pdf",
+      "descripcion": "Plantilla vacía en formato vertical para crear tu propio atlas personal de astrofotografía. PDF rellenable.",
+      "archivo": "./assets/recursos/plantillas/ficha-atlas-personal-foto-vertical-rellenable-v4.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "Plantilla Atlas Personal · Horizontal V4",
+      "categoria": "Plantillas y material descargable",
+      "tipo": "pdf",
+      "descripcion": "Plantilla vacía en formato horizontal para crear tu propio atlas personal de astrofotografía. PDF rellenable.",
+      "archivo": "./assets/recursos/plantillas/ficha-atlas-personal-foto-horizontal-rellenable-v4.pdf",
       "publicado": true,
       "descargable": true
     }
