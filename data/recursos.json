@@ -1,4 +1,3 @@
-
 {
   "version": 1,
   "descripcion": "Catálogo abierto de recursos descargables de AstRoo. Las categorías se crean al añadir entradas con el campo categoria.",
@@ -47,6 +46,15 @@
       "archivo": "./assets/recursos/plantillas/ficha-atlas-personal-foto-horizontal-rellenable-v4.pdf",
       "publicado": true,
       "descargable": true
+    },
+    {
+      "titulo": "AstRoo · Climatología astronómica",
+      "categoria": "Herramientas astronómicas",
+      "tipo": "html",
+      "descripcion": "Consulta la previsión para tus sesiones de observación y astrofotografía: nubosidad por capas, temperatura, humedad, rocío, viento, lluvia y fase lunar. Incluye búsqueda de localidades y acceso al seeing de Meteoblue.",
+      "archivo": "./climatologia.html",
+      "publicado": true,
+      "descargable": false
     }
   ]
 }
