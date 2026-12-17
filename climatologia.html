@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climatología · ¿Merece la pena sacar el Seestar? · AstRoo</title>
+<meta name="description" content="Previsión para observar y fotografiar el cielo: nubosidad por capas, temperatura, viento, humedad, rocío y Luna, en tu ubicación o en Villarcayo.">
+<style>
+@font-face{font-family:Nasalization;src:url(./assets/Nasalization-Rg.otf)}
+*{box-sizing:border-box}body{margin:0;background:#030a18;color:#f5f8ff;font-family:system-ui,sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:auto;padding:24px}header img{width:300px;max-width:70%}
+h1,h2{font-family:Nasalization,sans-serif}h1{font-size:clamp(2rem,6vw,3.6rem);margin:.3em 0}
+.sub{color:#ffcd8c;font-size:1.15rem}
+.btn{display:inline-block;background:#f57c00;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;margin:8px 8px 8px 0;border:0;cursor:pointer;font-size:1rem}
+.btn.alt{background:transparent;border:2px solid #f57c00;color:#ffb300}
+.card{background:#04142e;border:1px solid #f57c00;border-radius:18px;padding:22px;margin:22px 0}
+#lugar{font-family:Nasalization,sans-serif;font-size:1.5rem;color:#50d2ff;margin:.2em 0}
+#estado{color:#becde6}
+.buscador{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.buscador input{flex:1;min-width:220px;padding:12px 16px;border-radius:999px;border:2px solid #28508c;background:#030a18;color:#f5f8ff;font-size:1rem}
+#resultados{list-style:none;margin:0;padding:0}
+#resultados li{padding:10px 14px;border:1px solid #28508c;border-radius:12px;margin:6px 0;cursor:pointer;background:#030a18}
+#resultados li:hover{border-color:#f57c00}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td,th{padding:8px;border-bottom:1px solid #28508c;text-align:left;white-space:nowrap}
+th{color:#ffb300}
+.tabla{overflow-x:auto}
+.barra{display:inline-block;width:70px;height:10px;background:#0a2a55;border-radius:5px;vertical-align:middle;overflow:hidden}
+.barra i{display:block;height:100%;background:#50d2ff}
+.barra.nube i{background:#b8c7de}
+.aviso-rocio{color:#ffcd8c;font-weight:700}
+.veredicto{font-size:1.25rem}
+.veredicto strong{color:#ffb300}
+footer{color:#becde6;padding:30px 0}a{color:#50d2ff}
+.luna{font-size:2.2rem;line-height:1}
+</style></head><body><div class="wrap">
+<header><img src="./assets/astRoo-logo.png" alt="AstRoo">
+<h1>Climatología</h1>
+<p class="sub">¿Merece la pena sacar el Seestar esta noche?</p>
+<p id="lugar">Villarcayo</p>
+<p id="estado">Buscando tu ubicación… si no das permiso, se queda Villarcayo.</p>
+<button class="btn" id="btn-ubicacion" type="button">Usar mi ubicación</button>
+<a class="btn alt" id="btn-meteoblue" href="#" target="_blank" rel="noopener">Seeing astronómico en Meteoblue</a>
+<div class="buscador">
+<input id="busqueda" type="search" placeholder="Buscar otro lugar: León, Burgos, Tromsø…" aria-label="Buscar lugar">
+<button class="btn alt" id="btn-buscar" type="button">Buscar</button>
+</div>
+<ul id="resultados"></ul>
+</header>
+
+<section class="card">
+<h2>Esta noche</h2>
+<p class="veredicto" id="veredicto">Cargando previsión…</p>
+<p id="sol-luna"></p>
+</section>
+
+<section class="card">
+<h2>Próximas 48 horas</h2>
+<div class="tabla"><table>
+<thead><tr><th>Hora</th><th>Nubes</th><th>Bajas / Medias / Altas</th><th>Temp.</th><th>Humedad</th><th>Punto de rocío</th><th>Viento</th><th>Lluvia</th></tr></thead>
+<tbody id="horas"><tr><td colspan="8">Cargando…</td></tr></tbody>
+</table></div>
+<p>Si la temperatura se acerca al punto de rocío (diferencia de 2&nbsp;°C o menos), avisa la tabla: toca cinta calefactora o parasol, que la lente se empaña.</p>
+</section>
+
+<section class="card">
+<h2>Próximos 7 días</h2>
+<div class="tabla"><table>
+<thead><tr><th>Día</th><th>Nubes (media)</th><th>Máx. / Mín.</th><th>Viento máx.</th><th>Lluvia</th><th>Amanecer</th><th>Atardecer</th></tr></thead>
+<tbody id="dias"><tr><td colspan="7">Cargando…</td></tr></tbody>
+</table></div>
+</section>
+
+<footer>
+<p><a href="index.html">← Volver a AstRoo</a></p>
+<p>Datos meteorológicos de <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). El seeing detallado se consulta en Meteoblue con el botón de arriba. La ubicación solo se usa en tu navegador para pedir la previsión; no se guarda en ningún servidor de AstRoo.</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var VILLARCAYO = { nombre: "Villarcayo", detalle: "Burgos, España", lat: 42.93845, lon: -3.5733, elev: 599, tz: "Europe/Madrid" };
+var lugarActual = VILLARCAYO;
+
+function $(id){ return document.getElementById(id); }
+function redondea(x){ return (x === null || x === undefined) ? "—" : Math.round(x); }
+function horaDe(iso){ return iso ? iso.slice(11,16) : "—"; }
+function diaDe(iso){
+  var d = new Date(iso + "T12:00:00");
+  return d.toLocaleDateString("es-ES", { weekday:"short", day:"numeric", month:"short" });
+}
+function barra(pct, clase){
+  var p = Math.max(0, Math.min(100, pct || 0));
+  return '<span class="barra ' + (clase||"") + '"><i style="width:' + p + '%"></i></span> ' + redondea(pct) + ' %';
+}
+
+/* Luna: edad y fracción iluminada desde una luna nueva conocida */
+function luna(fecha){
+  var sinodico = 29.53058867;
+  var nueva = Date.UTC(2000, 0, 6, 18, 14) / 86400000;
+  var edad = ((fecha.getTime() / 86400000 - nueva) % sinodico + sinodico) % sinodico;
+  var ilum = (1 - Math.cos(2 * Math.PI * edad / sinodico)) / 2;
+  var nombres = ["Luna nueva","Creciente","Cuarto creciente","Gibosa creciente","Luna llena","Gibosa menguante","Cuarto menguante","Menguante"];
+  var idx = Math.floor(((edad / sinodico) * 8) + 0.5) % 8;
+  var iconos = ["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
+  return { edad: edad, ilum: Math.round(ilum * 100), nombre: nombres[idx], icono: iconos[idx] };
+}
+
+function enlaceMeteoblue(l){
+  var tz = encodeURIComponent(l.tz || "Europe/Madrid");
+  var elev = Math.round(l.elev || 0);
+  var latDir = l.lat >= 0 ? "N" : "S";
+  var lonDir = l.lon >= 0 ? "E" : "W";
+  return "https://www.meteoblue.com/es/tiempo/outdoorsports/seeing/" +
+    Math.abs(l.lat).toFixed(3) + latDir + Math.abs(l.lon).toFixed(3) + lonDir + elev + "_" + tz;
+}
+
+function cargar(l){
+  lugarActual = l;
+  $("lugar").textContent = l.nombre + (l.detalle ? " · " + l.detalle : "");
+  $("btn-meteoblue").href = enlaceMeteoblue(l);
+  $("veredicto").textContent = "Cargando previsión de " + l.nombre + "…";
+  var url = "https://api.open-meteo.com/v1/forecast?latitude=" + l.lat + "&longitude=" + l.lon +
+    "&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,wind_gusts_10m,precipitation_probability" +
+    "&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,cloud_cover_mean" +
+    "&timezone=auto&forecast_days=7";
+  fetch(url).then(function(r){
+    if(!r.ok) throw new Error("Open-Meteo " + r.status);
+    return r.json();
+  }).then(function(d){
+    if(!l.tz && d.timezone) { l.tz = d.timezone; $("btn-meteoblue").href = enlaceMeteoblue(l); }
+    if(!l.elev && d.elevation) { l.elev = d.elevation; $("btn-meteoblue").href = enlaceMeteoblue(l); }
+    pintar(d);
+  }).catch(function(){
+    $("veredicto").textContent = "No se ha podido cargar la previsión. Comprueba tu conexión y recarga la página.";
+    $("horas").innerHTML = '<tr><td colspan="8">Sin datos.</td></tr>';
+    $("dias").innerHTML = '<tr><td colspan="7">Sin datos.</td></tr>';
+  });
+}
+
+function pintar(d){
+  var h = d.hourly, ahora = new Date();
+  /* índice de la hora actual en la zona del lugar */
+  var inicio = 0;
+  for (var i = 0; i < h.time.length; i++){
+    if (new Date(h.time[i]) >= new Date(ahora.getTime() - 3600000)) { inicio = i; break; }
+  }
+  var filas = "";
+  for (var j = inicio; j < Math.min(inicio + 48, h.time.length); j++){
+    var temp = h.temperature_2m[j], rocio = h.dew_point_2m[j];
+    var peligro = (temp !== null && rocio !== null && temp - rocio <= 2);
+    filas += "<tr><td>" + diaDe(h.time[j].slice(0,10)) + " " + horaDe(h.time[j]) + "</td>" +
+      "<td>" + barra(h.cloud_cover[j], "nube") + "</td>" +
+      "<td>" + redondea(h.cloud_cover_low[j]) + " / " + redondea(h.cloud_cover_mid[j]) + " / " + redondea(h.cloud_cover_high[j]) + " %</td>" +
+      "<td>" + redondea(temp) + " °C</td>" +
+      "<td>" + redondea(h.relative_humidity_2m[j]) + " %</td>" +
+      "<td" + (peligro ? ' class="aviso-rocio"' : "") + ">" + redondea(rocio) + " °C" + (peligro ? " ⚠ rocío" : "") + "</td>" +
+      "<td>" + redondea(h.wind_speed_10m[j]) + " km/h (rachas " + redondea(h.wind_gusts_10m[j]) + ")</td>" +
+      "<td>" + redondea(h.precipitation_probability[j]) + " %</td></tr>";
+  }
+  $("horas").innerHTML = filas;
+
+  var dd = d.daily, filasDias = "";
+  for (var k = 0; k < dd.time.length; k++){
+    filasDias += "<tr><td>" + diaDe(dd.time[k]) + "</td>" +
+      "<td>" + barra(dd.cloud_cover_mean[k], "nube") + "</td>" +
+      "<td>" + redondea(dd.temperature_2m_max[k]) + " / " + redondea(dd.temperature_2m_min[k]) + " °C</td>" +
+      "<td>" + redondea(dd.wind_speed_10m_max[k]) + " km/h</td>" +
+      "<td>" + redondea(dd.precipitation_probability_max[k]) + " %</td>" +
+      "<td>" + horaDe(dd.sunrise[k]) + "</td><td>" + horaDe(dd.sunset[k]) + "</td></tr>";
+  }
+  $("dias").innerHTML = filasDias;
+
+  /* Veredicto de esta noche: horas entre el atardecer de hoy y el amanecer de mañana */
+  var atardecer = new Date(dd.sunset[0]), amanecer = new Date(dd.sunrise[1] || dd.sunrise[0]);
+  if (ahora > amanecer) { atardecer = new Date(dd.sunset[1]); amanecer = new Date(dd.sunrise[2]); }
+  var nubes = [], viento = 0, rocioNoche = false;
+  for (var m = 0; m < h.time.length; m++){
+    var t = new Date(h.time[m]);
+    if (t >= atardecer && t <= amanecer){
+      nubes.push(h.cloud_cover[m]);
+      viento = Math.max(viento, h.wind_gusts_10m[m] || 0);
+      if (h.temperature_2m[m] - h.dew_point_2m[m] <= 2) rocioNoche = true;
+    }
+  }
+  var media = nubes.length ? nubes.reduce(function(a,b){return a+b;},0) / nubes.length : null;
+  var texto;
+  if (media === null) texto = "Sin datos de esta noche.";
+  else if (media <= 20) texto = "Noche despejada: saca el Seestar.";
+  else if (media <= 50) texto = "Noche a ratos: nubes y claros, puede merecer la pena.";
+  else if (media <= 80) texto = "Noche muy nublada: mejor dejarlo para otra.";
+  else texto = "Cubierto: esta noche no hay cielo.";
+  var L = luna(new Date());
+  $("veredicto").innerHTML = "<strong>" + texto + "</strong>" +
+    (media !== null ? " Nubosidad media de la noche: " + Math.round(media) + " %. Rachas máximas: " + Math.round(viento) + " km/h." : "") +
+    (rocioNoche ? ' <span class="aviso-rocio">Ojo al rocío en la lente.</span>' : "");
+  $("sol-luna").innerHTML = '<span class="luna">' + L.icono + "</span> " + L.nombre +
+    ", iluminada aprox. al " + L.ilum + " % (edad " + L.edad.toFixed(1).replace(".", ",") + " días)." +
+    " Atardecer " + horaDe(dd.sunset[0]) + ", amanecer " + horaDe(dd.sunrise[1] || dd.sunrise[0]) +
+    " (hora local de " + lugarActual.nombre + ").";
+}
+
+/* Geolocalización con permiso; si no, Villarcayo */
+function usarMiUbicacion(manual){
+  if (!navigator.geolocation){
+    $("estado").textContent = "Tu navegador no ofrece ubicación: se queda Villarcayo. Puedes buscar otro lugar abajo.";
+    if (!manual) cargar(VILLARCAYO);
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat = pos.coords.latitude, lon = pos.coords.longitude;
+    $("estado").textContent = "Ubicación recibida. Cargando tu previsión…";
+    fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat + "&longitude=" + lon + "&localityLanguage=es")
+      .then(function(r){ return r.json(); })
+      .then(function(g){
+        var nombre = g.city || g.locality || "Tu ubicación";
+        var detalle = [g.principalSubdivision, g.countryName].filter(Boolean).join(", ");
+        cargar({ nombre: nombre, detalle: detalle, lat: lat, lon: lon });
+        $("estado").textContent = "Mostrando el tiempo de donde estás. Busca otro lugar si quieres cambiar.";
+      })
+      .catch(function(){
+        cargar({ nombre: "Tu ubicación", detalle: lat.toFixed(3) + ", " + lon.toFixed(3), lat: lat, lon: lon });
+        $("estado").textContent = "Mostrando el tiempo de donde estás.";
+      });
+  }, function(){
+    $("estado").textContent = "Sin permiso de ubicación: se queda Villarcayo. Puedes buscar otro lugar abajo o pulsar «Usar mi ubicación».";
+    if (!manual) cargar(VILLARCAYO);
+  }, { timeout: 8000, maximumAge: 600000 });
+}
+
+/* Buscador de lugares */
+function buscar(){
+  var q = $("busqueda").value.trim();
+  if (q.length < 2) return;
+  $("resultados").innerHTML = "<li>Buscando…</li>";
+  fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=6&language=es&format=json")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var res = d.results || [];
+      if (!res.length){ $("resultados").innerHTML = "<li>Sin resultados para «" + q + "».</li>"; return; }
+      $("resultados").innerHTML = "";
+      res.forEach(function(g){
+        var li = document.createElement("li");
+        var detalle = [g.admin2, g.admin1, g.country].filter(Boolean).join(", ");
+        li.textContent = g.name + (detalle ? " · " + detalle : "");
+        li.addEventListener("click", function(){
+          $("resultados").innerHTML = "";
+          $("estado").textContent = "Mostrando " + g.name + ". Pulsa «Usar mi ubicación» para volver a donde estás.";
+          cargar({ nombre: g.name, detalle: detalle, lat: g.latitude, lon: g.longitude, elev: g.elevation, tz: g.timezone });
+        });
+        $("resultados").appendChild(li);
+      });
+    })
+    .catch(function(){ $("resultados").innerHTML = "<li>No se ha podido buscar. Comprueba tu conexión.</li>"; });
+}
+
+$("btn-ubicacion").addEventListener("click", function(){ usarMiUbicacion(true); });
+$("btn-buscar").addEventListener("click", buscar);
+$("busqueda").addEventListener("keydown", function(e){ if (e.key === "Enter") buscar(); });
+
+/* Al abrir: pide ubicación; si no hay permiso, Villarcayo */
+usarMiUbicacion(false);
+</script>
+</body></html>
