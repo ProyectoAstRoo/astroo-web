@@ -30,7 +30,7 @@ dialog::backdrop{background:rgba(0,0,0,.82)}dialog img{width:100%;border-radius:
 <div class="row"><button id="bd" class="on">Fondo oscuro</button><button id="bb">Fondo blanco</button>
 <a id="dl" download>Descargar imagen</a><button id="close">Cerrar</button></div></dialog>
 <script src="assets/datos.js"></script><script>
-const $=id=>document.getElementById(id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SHOW_DOWNLOAD_BUTTON = false; // Cambia a true para volver a mostrar «Descargar imagen».\nconst $=id=>document.getElementById(id),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');\n$('dl').hidden = !SHOW_DOWNLOAD_BUTTON;
 const secs=[...new Set(INFOGRAFIAS.map(x=>x.s))];
 $('sec').innerHTML='<option value="">Todas las secciones</option>'+secs.map(s=>`<option>${s}</option>`).join('');
 function blocks(){const s=$('sec').value,bs=[...new Set(INFOGRAFIAS.filter(x=>!s||x.s===s).map(x=>x.b))];
