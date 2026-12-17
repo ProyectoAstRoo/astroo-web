@@ -3,6 +3,15 @@
   "descripcion": "Catálogo abierto de recursos descargables de AstRoo. Las categorías se crean al añadir entradas con el campo categoria.",
   "recursos": [
     {
+      "titulo": "Atlas de constelaciones AstRoo",
+      "categoria": "Mapas astronómicos",
+      "tipo": "html",
+      "descripcion": "Explora 61 constelaciones del hemisferio norte con buscador por nombre en español o latín, filtro por estación, mapas con fondo oscuro o blanco y fichas PDF descargables. Incluye un índice general en PDF.",
+      "archivo": "./atlas-constelaciones.html",
+      "publicado": true,
+      "descargable": false
+    },
+    {
       "titulo": "Calendario astronómico AstRoo 2027",
       "categoria": "Calendario astronómico",
       "tipo": "html",
