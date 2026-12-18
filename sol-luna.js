@@ -1,7 +1,7 @@
 /* AstRoo — Sol y Luna para la portada.
    Calcula en el navegador: fase lunar dibujada, salida/puesta del Sol
    y salida/puesta de la Luna. Sin claves ni servicios externos.
-   Por defecto usa Villarcayo; el botón permite usar la ubicación del visitante. */
+   Intenta usar automáticamente la ubicación del visitante; Villarcayo es el respaldo si no hay permiso. */
 (function () {
   'use strict';
   var RAD = Math.PI / 180;
@@ -237,23 +237,28 @@
     if (date && window.__astrooDate) date.textContent = window.__astrooDate.toLocaleDateString(en ? 'en-GB' : 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   };
 
+  function requestVisitorLocation(button) {
+    var en = document.documentElement.lang === 'en';
+    if (!navigator.geolocation) return;
+    if (button) button.textContent = en ? 'Finding location…' : 'Buscando ubicación…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      render(pos.coords.latitude, pos.coords.longitude, document.documentElement.lang === 'en' ? 'My location' : 'Mi ubicación');
+      if (button) button.textContent = document.documentElement.lang === 'en' ? 'Use my location' : 'Usar mi ubicación';
+    }, function () {
+      /* Si el visitante deniega el permiso o no hay señal, se conserva Villarcayo. */
+      if (button) button.textContent = document.documentElement.lang === 'en' ? 'Use my location' : 'Usar mi ubicación';
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  }
+
   function init() {
     if (!document.getElementById('astroo-sol-luna')) return;
+    /* Respaldo inmediato para que la tarjeta nunca aparezca vacía. */
     render(42.94, -3.57, 'Villarcayo');
     window.updateAstrooSolLunaLanguage(document.documentElement.lang || 'es');
     var button = document.getElementById('astroo-sol-luna-ubicacion');
-    if (button) {
-      button.addEventListener('click', function () {
-        if (!navigator.geolocation) return;
-        button.textContent = document.documentElement.lang === 'en' ? 'Finding location…' : 'Buscando ubicación…';
-        navigator.geolocation.getCurrentPosition(function (pos) {
-          render(pos.coords.latitude, pos.coords.longitude, document.documentElement.lang === 'en' ? 'My location' : 'Mi ubicación');
-          button.textContent = document.documentElement.lang === 'en' ? 'Use my location' : 'Usar mi ubicación';
-        }, function () {
-          button.textContent = document.documentElement.lang === 'en' ? 'Use my location' : 'Usar mi ubicación';
-        }, { timeout: 8000 });
-      });
-    }
+    /* Solicita automáticamente permiso al visitante al entrar en la página. */
+    requestVisitorLocation(button);
+    if (button) button.addEventListener('click', function () { requestVisitorLocation(button); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
