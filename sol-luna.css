@@ -1,8 +1,10 @@
 /* AstRoo — tarjeta Sol y Luna para la portada. Reutiliza la tipografía global de index.html. */
 .astroo-sol-luna {
   box-sizing: border-box;
-  max-width: 760px;
-  margin: 28px auto;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
   padding: 22px 24px;
   color: #eef4ff;
   background: linear-gradient(145deg, rgba(7, 22, 48, .96), rgba(13, 42, 82, .94));
@@ -36,14 +38,14 @@
 }
 .astroo-sol-luna-cuerpo {
   display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 24px;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 16px;
   align-items: center;
 }
 .astroo-luna-bloque { text-align: center; }
 .astroo-luna-dibujo {
-  width: 132px;
-  height: 132px;
+  width: 108px;
+  height: 108px;
   margin: 0 auto 8px;
   filter: drop-shadow(0 0 18px rgba(190, 215, 255, .28));
 }
@@ -57,10 +59,10 @@
 .astroo-horas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 9px;
 }
 .astroo-hora {
-  padding: 14px 16px;
+  padding: 11px 12px;
   background: rgba(255, 255, 255, .065);
   border: 1px solid rgba(255, 255, 255, .12);
   border-radius: 15px;
@@ -68,7 +70,7 @@
 .astroo-hora small {
   display: block;
   color: #b9cbe4;
-  font-size: .82rem;
+  font-size: .70rem;
   letter-spacing: .04em;
   text-transform: uppercase;
 }
@@ -77,7 +79,7 @@
   margin-top: 4px;
   color: #fff;
   font-family: 'NasalizationOTF', Arial, sans-serif;
-  font-size: clamp(1.55rem, 4vw, 2.15rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
   font-weight: 400;
   line-height: 1.05;
 }
@@ -101,12 +103,84 @@
   font: inherit;
 }
 .astroo-sol-luna button:hover { background: rgba(255, 145, 0, .2); }
+@media (max-width: 900px) {
+  .astroo-info-grid { grid-template-columns: 1fr; }
+  .astroo-sol-luna { height: auto; }
+}
 @media (max-width: 620px) {
-  .astroo-sol-luna { margin: 18px 12px; padding: 18px; }
+  .astroo-sol-luna { padding: 18px; }
   .astroo-sol-luna-cabecera { display: block; }
   .astroo-sol-luna-meta { margin-top: 5px; text-align: left; }
-  .astroo-sol-luna-cuerpo { grid-template-columns: 1fr; gap: 18px; }
+  .astroo-sol-luna-cuerpo { grid-template-columns: 1fr; gap: 14px; }
   .astroo-luna-dibujo { width: 118px; height: 118px; }
   .astroo-horas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .astroo-hora { padding: 12px; }
+  .astroo-sol-luna-pie { align-items: flex-start; flex-direction: column; }
+}
+
+/* Portada: tarjetas gemelas de Climatología y Sol-Luna */
+.astroo-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  margin-top: 28px;
+  margin-bottom: 30px;
+}
+.climate-feature {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 100%;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  color: #eef4ff;
+  border: 1px solid rgba(105, 184, 242, .48);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(13, 35, 63, .98), rgba(11, 27, 49, .96));
+  box-shadow: 0 18px 45px rgba(0, 0, 0, .24);
+}
+.climate-feature-content { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.climate-feature-icon {
+  width: 76px; height: 76px; flex: 0 0 76px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  color: #8bcafa;
+  background: rgba(84, 169, 239, .13);
+  font-size: 42px;
+  box-shadow: 0 0 28px rgba(84, 169, 239, .10);
+}
+.climate-feature-kicker {
+  display: block; margin-bottom: 9px;
+  color: #82c5f5; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+}
+.climate-feature h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font: 400 clamp(1.25rem, 2.5vw, 1.7rem)/1.25 'NasalizationOTF', Arial, sans-serif;
+}
+.climate-feature p { margin: 0; color: #b9cbe4; font: 13px/1.7 Arial, Helvetica, sans-serif; }
+.climate-feature-link {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid rgba(105, 184, 242, .55);
+  border-radius: 999px;
+  color: #c9e6ff;
+  background: rgba(84, 169, 239, .09);
+  font-size: 12px; font-weight: 700;
+  transition: .2s;
+}
+.climate-feature-link:hover { background: rgba(84, 169, 239, .18); border-color: #82c5f5; transform: translateY(-2px); }
+@media (max-width: 900px) {
+  .astroo-info-grid { grid-template-columns: 1fr; max-width: 760px; }
+  .climate-feature { min-height: 300px; }
+}
+@media (max-width: 620px) {
+  .astroo-info-grid { gap: 16px; margin-top: 20px; }
+  .climate-feature { min-height: 270px; padding: 20px; }
+  .climate-feature-icon { width: 62px; height: 62px; flex-basis: 62px; font-size: 34px; }
+  .astroo-sol-luna { padding: 20px; }
 }
