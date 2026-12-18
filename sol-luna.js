@@ -4,6 +4,8 @@
    Intenta usar automáticamente la ubicación del visitante; Villarcayo es el respaldo si no hay permiso. */
 (function () {
   'use strict';
+  var currentPlaceText = 'Villarcayo';
+  var currentPlaceIsVisitor = false;
   var RAD = Math.PI / 180;
   var DAY_MS = 86400000;
   var J1970 = 2440588;
@@ -168,11 +170,13 @@
     return date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
   }
 
-  function render(lat, lng, place) {
+  function render(lat, lng, place, isVisitorLocation) {
+    currentPlaceText = place || 'Villarcayo';
+    currentPlaceIsVisitor = !!isVisitorLocation;
     var now = new Date();
     window.__astrooDate = now;
     var placeEl = document.getElementById('astroo-sol-luna-lugar');
-    if (placeEl) placeEl.dataset.userLocation = place === 'Mi ubicación' || place === 'My location' ? 'true' : 'false';
+    if (placeEl) placeEl.dataset.userLocation = currentPlaceIsVisitor ? 'true' : 'false';
     var sun = sunTimes(now, lat, lng);
     var moon = moonTimes(now, lat, lng);
     var illum = moonIllumination(now);
@@ -185,7 +189,7 @@
     document.getElementById('astroo-sol-pone').textContent = fmt(sun.sunset);
     document.getElementById('astroo-luna-sale').textContent = fmt(moon.moonrise);
     document.getElementById('astroo-luna-pone').textContent = fmt(moon.moonset);
-    document.getElementById('astroo-sol-luna-lugar').textContent = place;
+    document.getElementById('astroo-sol-luna-lugar').textContent = currentPlaceText;
     document.getElementById('astroo-sol-luna-fecha').textContent =
       now.toLocaleDateString(document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -231,29 +235,56 @@
     var phase = document.getElementById('astroo-luna-fase');
     if (phase && window.__astrooMoonPhase !== undefined) phase.textContent = phaseName(window.__astrooMoonPhase, en);
     var place = document.getElementById('astroo-sol-luna-lugar');
-    if (place && place.dataset.userLocation === 'true') place.textContent = en ? 'My location' : 'Mi ubicación';
-    else if (place) place.textContent = 'Villarcayo';
+    if (place) place.textContent = currentPlaceText;
     var date = document.getElementById('astroo-sol-luna-fecha');
     if (date && window.__astrooDate) date.textContent = window.__astrooDate.toLocaleDateString(en ? 'en-GB' : 'es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   };
 
   function requestVisitorLocation(button) {
     var en = document.documentElement.lang === 'en';
-    if (!navigator.geolocation) return;
+    function restoreButton() {
+      if (button) button.textContent = document.documentElement.lang === 'en' ? 'Use my location' : 'Usar mi ubicación';
+    }
+    if (!navigator.geolocation) {
+      restoreButton();
+      return;
+    }
     if (button) button.textContent = en ? 'Finding location…' : 'Buscando ubicación…';
+
     navigator.geolocation.getCurrentPosition(function (pos) {
-      render(pos.coords.latitude, pos.coords.longitude, document.documentElement.lang === 'en' ? 'My location' : 'Mi ubicación');
-      if (button) button.textContent = document.documentElement.lang === 'en' ? 'Use my location' : 'Usar mi ubicación';
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      var language = document.documentElement.lang === 'en' ? 'en' : 'es';
+      var reverseUrl = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' +
+        lat + '&longitude=' + lng + '&localityLanguage=' + language;
+
+      /* Mismo servicio y criterio de localidad que la página Climatología. */
+      fetch(reverseUrl).then(function (response) {
+        if (!response.ok) throw new Error('Reverse geocoding unavailable');
+        return response.json();
+      }).then(function (data) {
+        var locality = data.city || data.locality || data.localityInfo && data.localityInfo.administrative &&
+          data.localityInfo.administrative.length && data.localityInfo.administrative[0].name;
+        var detailParts = [data.principalSubdivision, data.countryName].filter(Boolean);
+        var place = locality || (document.documentElement.lang === 'en' ? 'My location' : 'Mi ubicación');
+        if (detailParts.length) place += ' · ' + detailParts.join(', ');
+        render(lat, lng, place, true);
+        restoreButton();
+      }).catch(function () {
+        var generic = document.documentElement.lang === 'en' ? 'My location' : 'Mi ubicación';
+        render(lat, lng, generic, true);
+        restoreButton();
+      });
     }, function () {
-      /* Si el visitante deniega el permiso o no hay señal, se conserva Villarcayo. */
-      if (button) button.textContent = document.documentElement.lang === 'en' ? 'Use my location' : 'Usar mi ubicación';
+      /* Si se deniega el permiso o falla el GPS, se conserva Villarcayo. */
+      restoreButton();
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   }
 
   function init() {
     if (!document.getElementById('astroo-sol-luna')) return;
     /* Respaldo inmediato para que la tarjeta nunca aparezca vacía. */
-    render(42.94, -3.57, 'Villarcayo');
+    render(42.94, -3.57, 'Villarcayo', false);
     window.updateAstrooSolLunaLanguage(document.documentElement.lang || 'es');
     var button = document.getElementById('astroo-sol-luna-ubicacion');
     /* Solicita automáticamente permiso al visitante al entrar en la página. */
