@@ -182,6 +182,7 @@ body.lightbox-open{overflow:hidden}
 </div></section>
 <section class="section alt" id="galeria"><div class="wrap"><div class="section-head"><div><div class="eyebrow" data-i18n="gallery_eyebrow">Selección de trabajos</div><h2 data-i18n="gallery_title">Galería AstRoo</h2></div><p data-i18n="gallery_intro">Aquí aparecerán tus fotografías finales, organizadas por tipo de objeto y enlazadas con sus fichas astronómicas.</p></div>
 <div class="gallery-type-filters" id="gallery-type-filters" aria-label="Filtrar fotografías por tipo de objeto"></div>
+<div class="gallery-type-filters" id="gallery-constellation-filters" aria-label="Filtrar fotografías por constelación"></div>
 <div class="gallerygrid" id="gallery-grid" aria-live="polite"></div>
 <div class="notice" id="gallery-status">Las fotografías publicadas se cargarán desde el catálogo AstRoo.</div>
 </div></section>
@@ -342,6 +343,7 @@ function updateCatalogSearch(){
 search.addEventListener('input',()=>{
   gallerySearchQuery=search.value.trim();
   selectedCatalog='all';
+  selectedConstellation='all';
   const isCatalogQuery=updateCatalogSearch();
   renderAstrooGallery();
 
@@ -367,6 +369,7 @@ let astrooFichaIds = new Set();
 let astrooFichasById = new Map();
 let selectedCatalog = 'all';
 let selectedObjectType = 'all';
+let selectedConstellation = 'all';
 
 function normalizeSearch(value){
   return String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
@@ -462,10 +465,45 @@ function renderGalleryTypeFilters(){
   });
 }
 
+function getPhotoConstellation(photo){
+  const id=normalizeObjectId(photo.objeto||'');
+  const ficha=astrooFichasById.get(id);
+  const raw=String(ficha?.constelacion||'').trim();
+  if(!raw)return '';
+  const spanish=raw.match(/\(([^()]*)\)/);
+  const detail=(spanish?spanish[1]:raw).split(';')[0].trim();
+  return detail.replace(/\s*\/\s*.*$/,'').trim();
+}
+function renderGalleryConstellationFilters(){
+  const container=document.getElementById('gallery-constellation-filters');
+  if(!container)return;
+  const available=astrooPhotos.filter(photo=>photo&&photo.publicada!==false&&belongsToCatalog(photo,selectedCatalog)&&matchesAstrooPhoto(photo,gallerySearchQuery));
+  const counts=new Map();
+  available.forEach(photo=>{
+    const constellation=getPhotoConstellation(photo);
+    if(constellation)counts.set(constellation,(counts.get(constellation)||0)+1);
+  });
+  const definitions=[{id:'all',label:document.documentElement.lang==='en'?'All constellations':'Todas las constelaciones',count:available.length},
+    ...Array.from(counts.entries()).sort((a,b)=>a[0].localeCompare(b[0],'es',{sensitivity:'base'})).map(([name,count])=>({id:name,label:name,count}))];
+  container.innerHTML='';
+  definitions.forEach(item=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='gallery-type-filter'+(selectedConstellation===item.id?' active':'');
+    button.setAttribute('aria-pressed',String(selectedConstellation===item.id));
+    button.append(document.createTextNode(item.label));
+    const count=document.createElement('span');count.className='count';count.textContent=String(item.count);
+    button.appendChild(count);
+    button.addEventListener('click',()=>{selectedConstellation=item.id;renderAstrooGallery();});
+    container.appendChild(button);
+  });
+}
+
 function renderAstrooGallery(){
   const grid=document.getElementById('gallery-grid');
   const status=document.getElementById('gallery-status');
   if(!grid)return;
+  renderGalleryConstellationFilters();
 
   const catalogOrder=['Messier','NGC','IC','SH','LDN-LBN','Barnard','Otros'];
   const objectNumber=photo=>{
@@ -473,7 +511,7 @@ function renderAstrooGallery(){
     return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
   };
   const photos=astrooPhotos.filter(photo=>
-    photo.publicada!==false && belongsToCatalog(photo, selectedCatalog) && matchesAstrooPhoto(photo, gallerySearchQuery) && (selectedObjectType==='all' || getPhotoTypes(photo).has(selectedObjectType))
+    photo.publicada!==false && belongsToCatalog(photo, selectedCatalog) && matchesAstrooPhoto(photo, gallerySearchQuery) && (selectedObjectType==='all' || getPhotoTypes(photo).has(selectedObjectType)) && (selectedConstellation==='all' || getPhotoConstellation(photo)===selectedConstellation)
   ).sort((a,b)=>{
     const aCatalog=catalogOrder.indexOf(a.catalogo);
     const bCatalog=catalogOrder.indexOf(b.catalogo);
@@ -558,6 +596,7 @@ function renderAstrooGallery(){
 document.querySelectorAll('.catalog[data-catalog]').forEach(card=>{
   card.addEventListener('click',()=>{
     selectedCatalog=card.dataset.catalog;
+    selectedConstellation='all';
     gallerySearchQuery='';
     if(search)search.value='';
     renderGalleryTypeFilters();
