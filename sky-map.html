@@ -66,12 +66,28 @@ function draw(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRat
  ctx.strokeStyle='rgba(121,200,223,.22)';ctx.lineWidth=1;ctx.font=(w<700?'11px':'12px')+' NasalizationOTF, Arial, sans-serif';ctx.fillStyle='#8ca9c6';const raStep=w<700?90:30;for(let ra=0;ra<360;ra+=raStep){let x=(1-ra/360)*w;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();const label=`${ra/15}h`;const tw=ctx.measureText(label).width;ctx.fillText(label,Math.max(4,Math.min(x-tw/2,w-tw-4)),h-8)}for(let dec=-60;dec<=60;dec+=30){let y=(90-dec)/180*h;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(`${dec>0?'+':''}${dec}°`,6,Math.max(14,Math.min(y-5,h-8)))}
  // Figuras de las 88 constelaciones (GeoJSON J2000); fallback al trazado local.
  ctx.strokeStyle='rgba(121,200,223,.42)';ctx.lineWidth=1.15;
+ // Evita unir con una raya larga los segmentos que cruzan el meridiano 0h.
+ function strokeRaSegment(coords,convertLon=false){
+  if(!coords||coords.length<2)return;
+  let started=false,previousX=null;
+  ctx.beginPath();
+  coords.forEach(([lon,dec])=>{
+   const ra=convertLon?(lon<0?lon+360:lon):lon;
+   const pt=xy({ra,dec},w,h);
+   if(previousX!==null&&Math.abs(pt.x-previousX)>w/2){
+    ctx.stroke();ctx.beginPath();started=false;
+   }
+   if(!started){ctx.moveTo(pt.x,pt.y);started=true}else ctx.lineTo(pt.x,pt.y);
+   previousX=pt.x;
+  });
+  ctx.stroke();
+ }
  if(fullConstellationLines?.features?.length){
-  fullConstellationLines.features.forEach(feature=>{const g=feature.geometry;if(!g)return;const lines=g.type==='LineString'?[g.coordinates]:g.coordinates;lines.forEach(seg=>{if(!seg||seg.length<2)return;ctx.beginPath();seg.forEach(([lon,dec],i)=>{const ra=lon<0?lon+360:lon;const pt=xy({ra,dec},w,h);i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y)});ctx.stroke()})});
+  fullConstellationLines.features.forEach(feature=>{const g=feature.geometry;if(!g)return;const lines=g.type==='LineString'?[g.coordinates]:g.coordinates;lines.forEach(seg=>strokeRaSegment(seg,true))});
   ctx.fillStyle='rgba(180,198,222,.62)';ctx.font='11px NasalizationOTF, Arial, sans-serif';ctx.textAlign='center';
   fullConstellationLines.features.forEach(feature=>{const g=feature.geometry;if(!g)return;const lines=g.type==='LineString'?[g.coordinates]:g.coordinates;const coords=lines.flat();if(!coords.length)return;const xs=coords.map(c=>c[0]<0?c[0]+360:c[0]);const anchor=xs[0];const ux=xs.map(x=>{let v=x;while(v-anchor>180)v-=360;while(v-anchor< -180)v+=360;return v});const ra=((ux.reduce((a,b)=>a+b,0)/ux.length)%360+360)%360;const dec=coords.reduce((a,c)=>a+c[1],0)/coords.length;const name=feature.properties?.name||feature.properties?.id||'';if(name){const pt=xy({ra,dec},w,h);ctx.fillText(String(name).toUpperCase(),pt.x,pt.y)}});ctx.textAlign='start';
  }else{
-  Object.entries(constellationLines).forEach(([name,segments])=>segments.forEach(seg=>{ctx.beginPath();seg.forEach(([ra,dec],i)=>{let p=xy({ra,dec},w,h);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke()}));
+  Object.entries(constellationLines).forEach(([name,segments])=>segments.forEach(seg=>strokeRaSegment(seg,false)));
   const labels={};visible.forEach(o=>{if(o.constellation){let k=o.constellation;if(!labels[k])labels[k]=[];labels[k].push(xy(o,w,h))}});ctx.fillStyle='rgba(180,198,222,.38)';ctx.font='11px NasalizationOTF, Arial, sans-serif';Object.entries(labels).forEach(([k,a])=>{let x=a.reduce((s,p)=>s+p.x,0)/a.length,y=a.reduce((s,p)=>s+p.y,0)/a.length;ctx.fillText(k.toUpperCase(),x+13,y-14)});
  }
  points=[];visible.forEach(o=>{let p=xy(o,w,h);points.push({...p,o});ctx.fillStyle=(TYPES[o.type]||TYPES.other).color+'22';ctx.beginPath();ctx.arc(p.x,p.y,o.id===selectedId?16:11,0,Math.PI*2);ctx.fill();if(o.id===selectedId){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,13,0,Math.PI*2);ctx.stroke()}drawSymbol(o,p.x,p.y,6)});
