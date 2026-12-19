@@ -5,7 +5,7 @@
  .wrap{padding:20px 14px 36px}
  .layout{grid-template-columns:1fr}
  .side{order:2}
- .chartbox{min-height:0;height:clamp(390px,105vw,560px)}
+ .chartbox{min-height:0;height:auto;aspect-ratio:1.55 / 1}
  canvas{height:100%;min-height:0}
  .tools{width:100%}
  .tools input{flex:1 1 100%;min-width:0}
@@ -24,7 +24,7 @@
  .wrap{padding:16px 10px 28px}
  h1{font-size:25px}
  .sub{font-size:12px}
- .chartbox{height:clamp(300px,86vw,380px)}
+ .chartbox{height:auto;aspect-ratio:1.48 / 1;min-height:0}
  .coord-readout{top:8px;bottom:auto;left:8px}
  .chart-tools .reset-view{max-width:92px;white-space:normal;line-height:1.15}
  .legend{grid-template-columns:repeat(2,minmax(0,1fr));font-size:10px}
@@ -63,7 +63,7 @@ function drawSymbol(o,x,y,size=6){const t=TYPES[o.type]||TYPES.other;ctx.save();
  ctx.restore()}
 function draw(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);let w=r.width,h=r.height;ctx.fillStyle='#081326';ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(panX,panY);ctx.scale(zoom,zoom);
  for(let i=0;i<520;i++){let x=(Math.sin(i*127.1)*43758.5453)%1,y=(Math.sin(i*269.5+2)*24634.6345)%1;x=(x+1)%1*w;y=(y+1)%1*h;ctx.fillStyle=`rgba(190,213,245,${.18+((i*17)%60)/100})`;ctx.beginPath();ctx.arc(x,y,(i%19===0)?1.25:.55,0,Math.PI*2);ctx.fill()}
- ctx.strokeStyle='rgba(121,200,223,.22)';ctx.lineWidth=1;ctx.font='12px NasalizationOTF, Arial, sans-serif';ctx.fillStyle='#8ca9c6';for(let ra=0;ra<=360;ra+=(w<600?60:30)){let x=(1-ra/360)*w;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.fillText(`${ra/15}h`,Math.max(3,Math.min(x+4,w-28)),h-10)}for(let dec=-60;dec<=60;dec+=30){let y=(90-dec)/180*h;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(`${dec>0?'+':''}${dec}°`,6,y-5)}
+ ctx.strokeStyle='rgba(121,200,223,.22)';ctx.lineWidth=1;ctx.font=(w<700?'11px':'12px')+' NasalizationOTF, Arial, sans-serif';ctx.fillStyle='#8ca9c6';const raStep=w<700?90:30;for(let ra=0;ra<360;ra+=raStep){let x=(1-ra/360)*w;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();const label=`${ra/15}h`;const tw=ctx.measureText(label).width;ctx.fillText(label,Math.max(4,Math.min(x-tw/2,w-tw-4)),h-8)}for(let dec=-60;dec<=60;dec+=30){let y=(90-dec)/180*h;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(`${dec>0?'+':''}${dec}°`,6,Math.max(14,Math.min(y-5,h-8)))}
  // Figuras de las 88 constelaciones (GeoJSON J2000); fallback al trazado local.
  ctx.strokeStyle='rgba(121,200,223,.42)';ctx.lineWidth=1.15;
  if(fullConstellationLines?.features?.length){
