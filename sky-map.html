@@ -137,16 +137,50 @@ function show(o){
 }
 function buildFilters(){const el=document.getElementById('filters');el.innerHTML=Object.entries(TYPES).map(([k,t])=>`<label class="filter"><input type="checkbox" data-type="${k}" checked><i class="swatch" style="background:${t.color};border-radius:${k==='remnant'?'50%':'2px'}"></i>${t.label}</label>`).join('');el.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{i.checked?enabled.add(i.dataset.type):enabled.delete(i.dataset.type);refresh()}));document.getElementById('legend').innerHTML=Object.entries(TYPES).map(([k,t])=>`<span class="legend-item"><i class="swatch" style="background:${t.color};border-radius:3px"></i>${t.label}</span>`).join('')+'<span>Proyección equirectangular · RA creciente hacia la izquierda</span>'}
 function refresh(){let q=document.getElementById('search').value.toLowerCase();visible=objects.filter(o=>enabled.has(o.type||'other')&&(o.id+' '+o.title+' '+o.constellation).toLowerCase().includes(q));if(document.getElementById('sort').value==='name')visible.sort((a,b)=>a.id.localeCompare(b.id,'es'));else visible.sort((a,b)=>a.ra-b.ra);document.getElementById('count').textContent=`${visible.length} objetos representados`;document.getElementById('list').innerHTML=visible.map((o,i)=>`<div class="object" data-i="${i}"><i class="symbol" style="background:${TYPES[o.type||'other'].color};border-radius:50%"></i><div class="meta"><strong>${o.id}</strong><small>${TYPES[o.type||'other'].label} · ${o.constellation||'Constelación no indicada'} · RA ${o.ra.toFixed(2)}°</small></div></div>`).join('');document.querySelectorAll('.object').forEach(el=>el.addEventListener('click',()=>show(visible[+el.dataset.i])));draw()}
-canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;isDragging=true;dragMoved=false;const p=pointerWorld(e);dragStart={x:e.clientX,y:e.clientY,panX,panY};canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId)});
+// Navegación táctil: arrastrar con un dedo y zoom pinch con dos dedos.
+const activePointers=new Map();let pinchStart=null;
+function touchDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function touchMidpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId);
+ dragMoved=false;
+ if(activePointers.size===1){isDragging=true;const r=canvas.getBoundingClientRect();dragStart={x:e.clientX,y:e.clientY,panX,panY};canvas.classList.add('dragging')}
+ else if(activePointers.size===2){
+  const pts=[...activePointers.values()],r=canvas.getBoundingClientRect(),mid=touchMidpoint(pts[0],pts[1]);
+  pinchStart={distance:Math.max(1,touchDistance(pts[0],pts[1])),zoom,panX,panY,midX:mid.x-r.left,midY:mid.y-r.top};
+  isDragging=false;dragStart=null;dragMoved=true;canvas.classList.remove('dragging');
+ }
+});
 canvas.addEventListener('pointermove',e=>{
- const p=pointerWorld(e);updateCoordinates(e);
- if(isDragging&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;if(Math.abs(dx)+Math.abs(dy)>4)dragMoved=true;if(dragMoved){panX=dragStart.panX+dx;panY=dragStart.panY+dy;clampPan();draw();return}}
- const nearest=points.map(point=>({...point,dist:Math.hypot(point.x-p.x,point.y-p.y)})).sort((a,b)=>a.dist-b.dist)[0];
+ if(activePointers.has(e.pointerId))activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ updateCoordinates(e);
+ if(activePointers.size>=2&&pinchStart){
+  const pts=[...activePointers.values()],r=canvas.getBoundingClientRect(),mid=touchMidpoint(pts[0],pts[1]);
+  const distance=touchDistance(pts[0],pts[1]),nextZoom=Math.max(1,Math.min(8,pinchStart.zoom*distance/pinchStart.distance));
+  const midX=mid.x-r.left,midY=mid.y-r.top;
+  const worldX=(pinchStart.midX-pinchStart.panX)/pinchStart.zoom,worldY=(pinchStart.midY-pinchStart.panY)/pinchStart.zoom;
+  zoom=nextZoom;panX=midX-worldX*zoom;panY=midY-worldY*zoom;clampPan();draw();dragMoved=true;return;
+ }
+ if(activePointers.size===1&&isDragging&&dragStart){
+  const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;
+  if(Math.abs(dx)+Math.abs(dy)>4)dragMoved=true;
+  if(dragMoved){panX=dragStart.panX+dx;panY=dragStart.panY+dy;clampPan();draw();return}
+ }
+ const p=pointerWorld(e),nearest=points.map(point=>({...point,dist:Math.hypot(point.x-p.x,point.y-p.y)})).sort((a,b)=>a.dist-b.dist)[0];
  const next=nearest&&nearest.dist<19/zoom?nearest.o.id:null;
  if(next!==hoveredId){hoveredId=next;canvas.title=next?objects.find(o=>o.id===next)?.title||next:'';draw()}
 });
-canvas.addEventListener('pointerup',e=>{isDragging=false;dragStart=null;canvas.classList.remove('dragging');if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId)});
-canvas.addEventListener('pointercancel',()=>{isDragging=false;dragStart=null;canvas.classList.remove('dragging')});
+function endPointer(e){
+ activePointers.delete(e.pointerId);if(canvas.hasPointerCapture?.(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+ pinchStart=null;
+ if(activePointers.size===1){const remaining=[...activePointers.values()][0];dragStart={x:remaining.x,y:remaining.y,panX,panY};isDragging=true;}
+ else{isDragging=false;dragStart=null;canvas.classList.remove('dragging')}
+ if(activePointers.size===0)canvas.classList.remove('dragging');
+}
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('pointerleave',()=>{if(!isDragging){hoveredId=null;canvas.title='';document.getElementById('coordReadout').textContent='AR — · Dec —';draw()}});
 canvas.addEventListener('click',e=>{if(dragMoved){dragMoved=false;return}const p=pointerWorld(e);const nearest=points.map(point=>({...point,dist:Math.hypot(point.x-p.x,point.y-p.y)})).sort((a,b)=>a.dist-b.dist)[0];if(nearest&&nearest.dist<18/zoom)show(nearest.o)});
 canvas.addEventListener('wheel',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top)},{passive:false});
