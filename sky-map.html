@@ -153,6 +153,10 @@ function show(o){
 }
 function buildFilters(){const el=document.getElementById('filters');el.innerHTML=Object.entries(TYPES).map(([k,t])=>`<label class="filter"><input type="checkbox" data-type="${k}" checked><i class="swatch" style="background:${t.color};border-radius:${k==='remnant'?'50%':'2px'}"></i>${t.label}</label>`).join('');el.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{i.checked?enabled.add(i.dataset.type):enabled.delete(i.dataset.type);refresh()}));document.getElementById('legend').innerHTML=Object.entries(TYPES).map(([k,t])=>`<span class="legend-item"><i class="swatch" style="background:${t.color};border-radius:3px"></i>${t.label}</span>`).join('')+'<span>Proyección equirectangular · RA creciente hacia la izquierda</span>'}
 function refresh(){let q=document.getElementById('search').value.toLowerCase();visible=objects.filter(o=>enabled.has(o.type||'other')&&(o.id+' '+o.title+' '+o.constellation).toLowerCase().includes(q));if(document.getElementById('sort').value==='name')visible.sort((a,b)=>a.id.localeCompare(b.id,'es'));else visible.sort((a,b)=>a.ra-b.ra);document.getElementById('count').textContent=`${visible.length} objetos representados`;document.getElementById('list').innerHTML=visible.map((o,i)=>`<div class="object" data-i="${i}"><i class="symbol" style="background:${TYPES[o.type||'other'].color};border-radius:50%"></i><div class="meta"><strong>${o.id}</strong><small>${TYPES[o.type||'other'].label} · ${o.constellation||'Constelación no indicada'} · RA ${o.ra.toFixed(2)}°</small></div></div>`).join('');document.querySelectorAll('.object').forEach(el=>el.addEventListener('click',()=>show(visible[+el.dataset.i])));draw()}
+// Funciones geométricas necesarias para calcular el gesto de dos dedos.
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function midpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+
 // Ratón: Pointer Events solo para escritorio. Los dedos usan Touch Events nativos.
 let mousePointerId=null,mouseStart=null;
 canvas.addEventListener('pointerdown',e=>{
