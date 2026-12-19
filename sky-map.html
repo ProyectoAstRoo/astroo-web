@@ -24,6 +24,7 @@ const constellationLines={
 'Jirafa':[],
 };
 let visible=objects.slice(),points=[],enabled=new Set(Object.keys(TYPES)),selectedId=null,hoveredId=null;
+let fullConstellationLines=null;
 let zoom=1,panX=0,panY=0,isDragging=false,dragStart=null,dragMoved=false;
 function xy(o,w,h){return {x:(1-o.ra/360)*w,y:(90-o.dec)/180*h}}
 function drawSymbol(o,x,y,size=6){const t=TYPES[o.type]||TYPES.other;ctx.save();ctx.translate(x,y);ctx.strokeStyle=t.color;ctx.fillStyle=t.color;ctx.lineWidth=1.7;
@@ -36,9 +37,16 @@ function drawSymbol(o,x,y,size=6){const t=TYPES[o.type]||TYPES.other;ctx.save();
 function draw(){const r=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=r.width*dpr;canvas.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);let w=r.width,h=r.height;ctx.fillStyle='#081326';ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(panX,panY);ctx.scale(zoom,zoom);
  for(let i=0;i<520;i++){let x=(Math.sin(i*127.1)*43758.5453)%1,y=(Math.sin(i*269.5+2)*24634.6345)%1;x=(x+1)%1*w;y=(y+1)%1*h;ctx.fillStyle=`rgba(190,213,245,${.18+((i*17)%60)/100})`;ctx.beginPath();ctx.arc(x,y,(i%19===0)?1.25:.55,0,Math.PI*2);ctx.fill()}
  ctx.strokeStyle='rgba(121,200,223,.22)';ctx.lineWidth=1;ctx.font='12px NasalizationOTF, Arial, sans-serif';ctx.fillStyle='#8ca9c6';for(let ra=0;ra<=360;ra+=30){let x=(1-ra/360)*w;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.fillText(`${ra/15}h`,Math.min(x+4,w-28),h-10)}for(let dec=-60;dec<=60;dec+=30){let y=(90-dec)/180*h;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(`${dec>0?'+':''}${dec}°`,6,y-5)}
- // Figuras de constelaciones: se dibujan como trazos de estrellas, no como límites.
- ctx.strokeStyle='rgba(121,200,223,.42)';ctx.lineWidth=1.15;Object.entries(constellationLines).forEach(([name,segments])=>segments.forEach(seg=>{ctx.beginPath();seg.forEach(([ra,dec],i)=>{let p=xy({ra,dec},w,h);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke()}));
- const labels={};visible.forEach(o=>{if(o.constellation){let k=o.constellation;if(!labels[k])labels[k]=[];labels[k].push(xy(o,w,h))}});ctx.fillStyle='rgba(180,198,222,.38)';ctx.font='11px NasalizationOTF, Arial, sans-serif';Object.entries(labels).forEach(([k,a])=>{let x=a.reduce((s,p)=>s+p.x,0)/a.length,y=a.reduce((s,p)=>s+p.y,0)/a.length;ctx.fillText(k.toUpperCase(),x+13,y-14)});
+ // Figuras de las 88 constelaciones (GeoJSON J2000); fallback al trazado local.
+ ctx.strokeStyle='rgba(121,200,223,.42)';ctx.lineWidth=1.15;
+ if(fullConstellationLines?.features?.length){
+  fullConstellationLines.features.forEach(feature=>{const g=feature.geometry;if(!g)return;const lines=g.type==='LineString'?[g.coordinates]:g.coordinates;lines.forEach(seg=>{if(!seg||seg.length<2)return;ctx.beginPath();seg.forEach(([lon,dec],i)=>{const ra=lon<0?lon+360:lon;const pt=xy({ra,dec},w,h);i?ctx.lineTo(pt.x,pt.y):ctx.moveTo(pt.x,pt.y)});ctx.stroke()})});
+  ctx.fillStyle='rgba(180,198,222,.62)';ctx.font='11px NasalizationOTF, Arial, sans-serif';ctx.textAlign='center';
+  fullConstellationLines.features.forEach(feature=>{const g=feature.geometry;if(!g)return;const lines=g.type==='LineString'?[g.coordinates]:g.coordinates;const coords=lines.flat();if(!coords.length)return;const xs=coords.map(c=>c[0]<0?c[0]+360:c[0]);const anchor=xs[0];const ux=xs.map(x=>{let v=x;while(v-anchor>180)v-=360;while(v-anchor< -180)v+=360;return v});const ra=((ux.reduce((a,b)=>a+b,0)/ux.length)%360+360)%360;const dec=coords.reduce((a,c)=>a+c[1],0)/coords.length;const name=feature.properties?.name||feature.properties?.id||'';if(name){const pt=xy({ra,dec},w,h);ctx.fillText(String(name).toUpperCase(),pt.x,pt.y)}});ctx.textAlign='start';
+ }else{
+  Object.entries(constellationLines).forEach(([name,segments])=>segments.forEach(seg=>{ctx.beginPath();seg.forEach(([ra,dec],i)=>{let p=xy({ra,dec},w,h);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y)});ctx.stroke()}));
+  const labels={};visible.forEach(o=>{if(o.constellation){let k=o.constellation;if(!labels[k])labels[k]=[];labels[k].push(xy(o,w,h))}});ctx.fillStyle='rgba(180,198,222,.38)';ctx.font='11px NasalizationOTF, Arial, sans-serif';Object.entries(labels).forEach(([k,a])=>{let x=a.reduce((s,p)=>s+p.x,0)/a.length,y=a.reduce((s,p)=>s+p.y,0)/a.length;ctx.fillText(k.toUpperCase(),x+13,y-14)});
+ }
  points=[];visible.forEach(o=>{let p=xy(o,w,h);points.push({...p,o});ctx.fillStyle=(TYPES[o.type]||TYPES.other).color+'22';ctx.beginPath();ctx.arc(p.x,p.y,o.id===selectedId?16:11,0,Math.PI*2);ctx.fill();if(o.id===selectedId){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,13,0,Math.PI*2);ctx.stroke()}drawSymbol(o,p.x,p.y,6)});
  // Vista limpia: no se dibujan nombres de forma permanente.
  // El nombre aparece únicamente al pasar el puntero por un símbolo.
@@ -119,4 +127,6 @@ document.getElementById('zoomIn').addEventListener('click',()=>setZoom(zoom*1.35
 document.getElementById('zoomOut').addEventListener('click',()=>setZoom(zoom/1.35));
 document.getElementById('resetView').addEventListener('click',resetView);
 document.getElementById('search').addEventListener('input',refresh);document.getElementById('sort').addEventListener('change',refresh);window.addEventListener('resize',draw);buildFilters();refresh();document.fonts.ready.then(draw);
+// Trazados públicos d3-celestial: 89 figuras que representan las 88 constelaciones IAU.
+fetch('https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/constellations.lines.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{if(data?.features?.length){fullConstellationLines=data;draw()}}).catch(err=>console.warn('AstRoo: se conserva el trazado local de constelaciones.',err));
 </script></body></html>
