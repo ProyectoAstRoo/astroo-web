@@ -156,6 +156,9 @@ function refresh(){let q=document.getElementById('search').value.toLowerCase();v
 // Navegación unificada con Pointer Events: ratón, móvil y tablet.
 const activePointers = new Map();
 let gesture = null;
+// Geometría básica compartida por el gesto de dos dedos.
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function midpoint(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
 
 function pointerPos(e){
   const r=canvas.getBoundingClientRect();
