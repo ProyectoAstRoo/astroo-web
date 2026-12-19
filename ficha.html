@@ -39,6 +39,68 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-s
 .sky-map-panel .sky-map-note{font-size:11px;color:var(--muted);margin:10px 0 0}
 @media(max-width:700px){.sky-map-panel .sky-map{height:340px;min-height:300px}}
 \n@media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:17px}dl.params{grid-template-columns:1fr}main{padding-top:25px}}
+
+/* AstRoo · renovación visual de fichas */
+:root{--orange:#f5a623;--panel2:#0d192a;--glow:rgba(105,184,242,.12)}
+body{background:radial-gradient(ellipse at 50% -15%,#142943 0%,#080d19 48%);background-attachment:fixed}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(8,13,25,.86)}
+.brand{font-size:22px;letter-spacing:.08em}
+main{padding-top:28px}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr);gap:24px;align-items:center;margin:16px 0 24px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,rgba(18,39,62,.94),rgba(8,15,28,.97));overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+.hero:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-120px;top:-180px;background:rgba(105,184,242,.09);filter:blur(8px);pointer-events:none}
+.hero-copy{position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,4.6vw,52px);margin:10px 0 8px}
+.hero .lead{font-size:15px;margin-bottom:16px}
+.hero-image{width:100%;height:clamp(240px,32vw,420px);max-height:none;object-fit:contain;background:#030711;border:1px solid rgba(190,215,240,.2);border-radius:14px;box-shadow:0 12px 35px rgba(0,0,0,.3)}
+.hero-image-placeholder{height:260px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);background:#050b15}
+.hero-tags{margin-top:12px}
+.tag{border-color:rgba(105,184,242,.25);background:rgba(105,184,242,.06);color:#c6d9eb}
+.hero-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.hero-fact{padding:12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+.hero-fact span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.09em}
+.hero-fact strong{display:block;color:#fff;font:14px Nasalization,Arial,sans-serif;margin-top:4px}
+.section-nav{position:sticky;top:66px;z-index:15;display:flex;gap:7px;overflow-x:auto;padding:10px;margin:0 0 22px;border:1px solid var(--line);border-radius:13px;background:rgba(8,15,27,.91);backdrop-filter:blur(12px);scrollbar-width:thin}
+.section-nav a{flex:0 0 auto;padding:7px 11px;border-radius:8px;color:#b9c9d9;font:10px Nasalization,Arial,sans-serif;letter-spacing:.035em;white-space:nowrap}
+.section-nav a:hover{background:rgba(105,184,242,.13);color:#fff}
+.panel{position:relative;margin:18px 0;padding:24px;border-radius:16px;background:linear-gradient(145deg,rgba(16,29,48,.96),rgba(9,18,32,.98));border:1px solid rgba(190,215,240,.13);box-shadow:0 12px 32px rgba(0,0,0,.12);scroll-margin-top:145px}
+.panel h2{display:flex;align-items:center;gap:11px;font-size:18px;margin-bottom:18px}
+.panel h2:before{content:"";width:3px;height:20px;border-radius:3px;background:var(--orange);box-shadow:0 0 12px rgba(245,166,35,.28)}
+.panel p{line-height:1.85}
+.grid{gap:12px;margin:14px 0}
+.params{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}
+.param{padding:16px;border-radius:12px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border-color:rgba(190,215,240,.13);min-height:88px}
+.value{font-size:17px;color:#f7fbff}
+.detail{line-height:1.55}
+.coord-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.coord-card{padding:15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.coord-card span{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.coord-card strong{display:block;font:14px Nasalization,Arial,sans-serif;color:#fff;margin-top:6px;overflow-wrap:anywhere}
+.capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.capture-item{padding:14px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025)}
+.capture-item b{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.ref{padding:16px 0;border-top:1px solid var(--line)}
+.ref a{display:inline-block;margin-top:6px;color:var(--orange);font-size:12px}
+.sky-map-panel{overflow:hidden}
+.sky-tabs{margin-bottom:16px}
+.sky-tab{border-radius:9px}
+.sky-tab[aria-selected="true"]{background:rgba(105,184,242,.17);border-color:var(--blue)}
+footer{background:rgba(5,10,19,.55)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:16px;gap:16px}
+ .hero-image{height:auto;max-height:360px;min-height:190px}
+ .hero-facts{margin-top:16px}
+ .section-nav{top:60px}
+ .coord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:18px}
+}
+@media(max-width:460px){
+ .wrap{width:min(100% - 24px,var(--max))}
+ .hero h1{font-size:29px}
+ .hero-facts,.capture-grid{grid-template-columns:1fr 1fr}
+ .coord-grid{grid-template-columns:1fr 1fr}
+ .section-nav{margin-left:-2px;margin-right:-2px}
+}
+
 </style>
 <script type="module">
 import Aladin from "https://cdn.jsdelivr.net/npm/aladin-lite@3.9.2-beta/dist/aladin.js";
@@ -70,17 +132,35 @@ async function init(){
   const refs=(ficha.referencias||[]).map(r=>`<div class="ref"><strong>${esc(r.autores)}</strong><p>${esc(r.titulo)}</p><div class="small">${esc(r.publicacion||'')}${r.doi?' · DOI: '+esc(r.doi):''}</div>${r.nota?`<p class="small">${esc(r.nota)}</p>`:''}<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a></div>`).join('');
   const capture=ficha.captura||{};
   host.innerHTML=`
-   <div class="eyebrow">${esc(ficha.catalogo||'Objeto astronómico')} · Ficha científica</div>
-   <h1>${esc(ficha.id)} — ${esc(ficha.nombre)}</h1>
-   <p class="lead">${esc(ficha.tipo)} · ${esc(ficha.constelacion)}</p>
-   ${photo?.imagen?`<img class="hero-image" src="${esc(photo.imagen)}" alt="${esc(photo.alt||ficha.nombre)}">`:''}
-   <div>${(ficha.aliases||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join('')}</div>
-   <section class="panel"><h2>Identificación y posición</h2>
-    <div class="grid">
-     <div><p><b>Ascensión recta:</b> ${esc(ficha.coordenadas?.ascension_recta)}</p><p><b>Declinación:</b> ${esc(ficha.coordenadas?.declinacion)}</p></div>
-     <div><p><b>Longitud galáctica:</b> ${esc(ficha.coordenadas?.longitud_galactica)}</p><p><b>Latitud galáctica:</b> ${esc(ficha.coordenadas?.latitud_galactica)}</p></div>
-    </div><p class="small">Sistema de coordenadas: ${esc(ficha.coordenadas?.sistema)}</p>
+   <div class="hero" id="inicio">
+    <div class="hero-copy">
+     <div class="eyebrow">${esc(ficha.catalogo||'Objeto astronómico')} · Archivo científico AstRoo</div>
+     <h1>${esc(ficha.id)} <span style="color:var(--orange)">—</span> ${esc(ficha.nombre)}</h1>
+     <p class="lead">${esc(ficha.tipo)} · ${esc(ficha.constelacion)}</p>
+     <div class="hero-tags">${(ficha.aliases||[]).map(a=>`<span class="tag">${esc(a)}</span>`).join('')}</div>
+     <div class="hero-facts">
+      <div class="hero-fact"><span>Catálogo</span><strong>${esc(ficha.catalogo||'—')}</strong></div>
+      <div class="hero-fact"><span>Constelación</span><strong>${esc(ficha.constelacion||'—')}</strong></div>
+     </div>
+    </div>
+    ${photo?.imagen?`<img class="hero-image" src="${esc(photo.imagen)}" alt="${esc(photo.alt||ficha.nombre)}">`:'<div class="hero-image-placeholder">Imagen no disponible</div>'}
+   </div>
+
+   <nav class="section-nav" aria-label="Navegación por la ficha">
+    <a href="#identificacion">Identificación</a><a href="#localizacion-cielo">Cielo</a><a href="#parametros">Parámetros</a>
+    <a href="#estructura">Estructura</a><a href="#procesos">Astrofísica</a><a href="#entorno">Entorno</a>
+    <a href="#interes">Ciencia</a><a href="#observacion">Observación</a><a href="#astrofotografia">Astrofotografía</a><a href="#bibliografia">Bibliografía</a>
+   </nav>
+
+   <section class="panel" id="identificacion"><h2>Identificación y posición</h2>
+    <div class="coord-grid">
+     <div class="coord-card"><span>Ascensión recta</span><strong>${esc(ficha.coordenadas?.ascension_recta||'—')}</strong></div>
+     <div class="coord-card"><span>Declinación</span><strong>${esc(ficha.coordenadas?.declinacion||'—')}</strong></div>
+     <div class="coord-card"><span>Longitud galáctica</span><strong>${esc(ficha.coordenadas?.longitud_galactica||'—')}</strong></div>
+     <div class="coord-card"><span>Latitud galáctica</span><strong>${esc(ficha.coordenadas?.latitud_galactica||'—')}</strong></div>
+    </div><p class="small" style="margin-top:14px">Sistema de coordenadas: ${esc(ficha.coordenadas?.sistema||'—')}</p>
    </section>
+
    <section class="panel sky-map-panel" id="localizacion-cielo">
     <h2>Localización en el cielo</h2>
     <p class="small">Sitúa el objeto en su constelación con Stellarium o explora su entorno astronómico con Aladin.</p>
@@ -97,17 +177,25 @@ async function init(){
       <p class="sky-map-note">Carta generada con Aladin Lite · CDS, Strasbourg. La retícula central indica la posición del objeto.</p>
     </div>
    </section>
-   <section class="panel"><h2>Parámetros físicos y observacionales</h2><dl class="params">${phtml}</dl></section>
-   <section class="panel"><h2>Morfología y estructura</h2><p>${esc(ficha.estructura)}</p></section>
-   <section class="panel"><h2>Procesos astrofísicos</h2><p>${esc(ficha.fisica)}</p></section>
-   <section class="panel"><h2>Entorno y evolución</h2><p>${esc(ficha.entorno)}</p></section>
-   <section class="panel"><h2>Interés científico</h2><p>${esc(ficha.interes)}</p></section>
-   <section class="panel"><h2>Observación</h2><p>${esc(ficha.observacion)}</p></section>
-   <section class="panel"><h2>Astrofotografía AstRoo</h2>
-    <div class="grid"><div><p><b>Instrumento:</b> ${esc(capture.equipo||photo?.telescopio||'—')}</p><p><b>Integración:</b> ${esc(capture.integracion||photo?.exposicion||'—')}</p><p><b>Sesiones:</b> ${esc(capture.sesiones||photo?.sesiones||'—')}</p></div>
-    <div><p><b>Fechas:</b> ${esc(capture.fechas||photo?.fechas||'—')}</p><p><b>Lugar:</b> ${esc(capture.lugar||photo?.lugar||'—')}</p></div></div><p>${esc(capture.nota||'')}</p>
+
+   <section class="panel" id="parametros"><h2>Parámetros físicos y observacionales</h2><dl class="params">${phtml}</dl></section>
+   <section class="panel" id="estructura"><h2>Morfología y estructura</h2><p>${esc(ficha.estructura)}</p></section>
+   <section class="panel" id="procesos"><h2>Procesos astrofísicos</h2><p>${esc(ficha.fisica)}</p></section>
+   <section class="panel" id="entorno"><h2>Entorno y evolución</h2><p>${esc(ficha.entorno)}</p></section>
+   <section class="panel" id="interes"><h2>Interés científico</h2><p>${esc(ficha.interes)}</p></section>
+   <section class="panel" id="observacion"><h2>Observación</h2><p>${esc(ficha.observacion)}</p></section>
+
+   <section class="panel" id="astrofotografia"><h2>Astrofotografía AstRoo</h2>
+    <div class="capture-grid">
+     <div class="capture-item"><b>Instrumento</b>${esc(capture.equipo||photo?.telescopio||'—')}</div>
+     <div class="capture-item"><b>Tiempo de integración</b>${esc(capture.integracion||photo?.exposicion||'—')}</div>
+     <div class="capture-item"><b>Sesiones</b>${esc(capture.sesiones||photo?.sesiones||'—')}</div>
+     <div class="capture-item"><b>Fechas</b>${esc(capture.fechas||photo?.fechas||'—')}</div>
+     <div class="capture-item"><b>Lugar</b>${esc(capture.lugar||photo?.lugar||'—')}</div>
+    </div><p style="margin-top:14px">${esc(capture.nota||'')}</p>
    </section>
-   <section class="panel"><h2>Referencias y bibliografía</h2>${refs}</section>
+
+   <section class="panel" id="bibliografia"><h2>Referencias y bibliografía</h2>${refs||'<p class="small">No hay referencias bibliográficas registradas para esta ficha.</p>'}</section>
    <p class="small">Los valores derivados se identifican como estimaciones. Las cifras dependen de la definición observacional, la banda fotométrica y el método de medida; consulta las referencias para su contexto.</p>
    <a class="back" href="./index.html#galeria">← Volver a la galería</a>`;
   document.title=`${ficha.id} — ${ficha.nombre} | AstRoo`;
