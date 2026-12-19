@@ -1,2 +1,9 @@
-AstRoo — prueba de tipografía Nasalization Rg OTF.
-Extrae esta carpeta completa y abre index.html. Conserva la carpeta assets junto al archivo.
+Icono R para astroo.es (pantalla principal del móvil)
+1. Sube estos archivos a la raíz del repositorio (junto a index.html): favicon.ico, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png, site.webmanifest
+2. En el <head> de index.html pega:
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#07122b">
+3. Publica, borra el acceso directo viejo del móvil y vuelve a añadir la web a pantalla principal desde Chrome. El nuevo saldrá con la R.
