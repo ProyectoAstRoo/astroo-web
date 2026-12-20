@@ -576,6 +576,20 @@
       "lugar": "Villarcayo",
       "notas": "Filtro LP",
       "publicada": true
+    },
+    {
+      "objeto": "IC 434",
+      "nombre": "Nebulosa Cabeza de Caballo",
+      "titulo": "IC 434 — Nebulosa Cabeza de Caballo",
+      "catalogo": "IC",
+      "imagen": "./assets/fotografias/IC/IC0434_S50_25_12_2025_240m_mos_final_web.jpg",
+      "alt": "Fotografía de IC 434 y la nebulosa oscura Cabeza de Caballo, realizada con Seestar S50 mediante mosaico desde Ribas de la Valduerna",
+      "telescopio": "Seestar S50",
+      "exposicion": "240 min",
+      "fechas": "25 de diciembre de 2025",
+      "lugar": "Ribas de la Valduerna",
+      "notas": "Mosaico",
+      "publicada": true
     }
   ]
 }
