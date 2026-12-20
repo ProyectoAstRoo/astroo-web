@@ -2162,6 +2162,33 @@
         "estudio_ngc1893": "https://academic.oup.com/mnras/article/477/2/1993/4942274",
         "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC%20410"
       }
+    },
+    {
+      "id": "IC 434",
+      "aliases": [
+        "IC434",
+        "IC 434",
+        "Nebulosa Cabeza de Caballo",
+        "Horsehead Nebula",
+        "Barnard 33",
+        "B 33"
+      ],
+      "nombre": "IC 434 — Nebulosa Cabeza de Caballo",
+      "catalogo": "IC",
+      "tipo": "Nebulosa de emisión; su brillo rojizo procede principalmente de la emisión H-alfa del hidrógeno ionizado. La silueta oscura de la Cabeza de Caballo corresponde a Barnard 33, una nube de gas y polvo en primer plano.",
+      "constelacion": "Orion (Orión)",
+      "estructura": "IC 434 es una región de emisión situada en la constelación de Orión, cerca de Alnitak, la estrella oriental del cinturón. Frente al fondo brillante de IC 434 se proyecta Barnard 33, una nube oscura de gas y polvo cuya forma recuerda la cabeza de un caballo. En el mismo campo se encuentra también la región de nebulosidad de la Llama (NGC 2024).",
+      "fisica": "La radiación ultravioleta de estrellas calientes de la región ioniza el hidrógeno del gas circundante. La recombinación del hidrógeno produce, entre otras, la línea H-alfa, responsable de buena parte del brillo rojizo característico. Barnard 33 absorbe y dispersa la luz del fondo, por lo que aparece como una silueta oscura.",
+      "entorno": "El complejo se encuentra en la región de formación estelar de Orión, en el entorno de la nube molecular de Orión. IC 434 aparece próxima a Alnitak y a NGC 2024, aunque son estructuras diferenciadas dentro de un campo complejo de gas, polvo y estrellas jóvenes.",
+      "interes": "El conjunto permite observar en una misma imagen la emisión de una región H II y la absorción producida por una nube molecular oscura. Es un ejemplo visual de cómo el polvo interestelar puede ocultar la luz de una nebulosa brillante situada detrás.",
+      "observacion": "La Cabeza de Caballo se distingue como una silueta oscura sobre el fondo rojizo de IC 434. La nebulosa de emisión es extensa y de brillo superficial relativamente bajo; un campo amplio y una integración prolongada ayudan a registrar el fondo nebular y el contraste de la nube oscura.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "240 min",
+        "fechas": "25 de diciembre de 2025",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía de AstRoo realizada mediante mosaico. Tiempo total de integración: 240 minutos."
+      }
     }
   ]
 }
