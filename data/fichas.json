@@ -1,602 +1,2202 @@
 {
   "version": 1,
-  "fotografias": [
+  "fichas": [
     {
-      "objeto": "M42",
-      "nombre": "Nebulosa de Orión",
-      "titulo": "M42 — Nebulosa de Orión",
+      "id": "M42",
+      "aliases": [
+        "M 42",
+        "Messier 42",
+        "NGC 1976",
+        "Nebulosa de Orión",
+        "Gran Nebulosa de Orión",
+        "Orion Nebula",
+        "Great Orion Nebula"
+      ],
+      "nombre": "M42 — Nebulosa de Orión",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M042_S50P_10-12-2026_128m_LP_final.jpg",
-      "alt": "Fotografía de M42, la Nebulosa de Orión, realizada con Seestar S50 Pro y filtro Dual Band desde Villarcayo",
-      "telescopio": "Seestar S50 Pro",
-      "exposicion": "128 min",
-      "fechas": "10 de diciembre de 2026",
-      "lugar": "Villarcayo",
-      "notas": "Filtro Dual Band",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 83.822167,
-        "dec": -5.390986,
-        "raTexto": "05h 35m 17.32s",
-        "decTexto": "−05° 23′ 27.55″",
-        "constelacion": "Orion",
-        "constelacionEs": "Orión"
-      }
-    },
-    {
-      "objeto": "NGC 6939/6946",
-      "nombre": "Cúmulo abierto NGC 6939 y Galaxia de los Fuegos Artificiales",
-      "titulo": "NGC 6939 y NGC 6946 — Cúmulo abierto y Galaxia de los Fuegos Artificiales",
-      "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC6939.6946_S50_01-08-2026_248m_final_V2.jpg",
-      "alt": "Fotografía conjunta del cúmulo abierto NGC 6939 y la galaxia espiral NGC 6946, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "248 min",
-      "fechas": "1 de agosto de 2026",
-      "lugar": "Ribas de la Valduerna",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 308.317567,
-        "dec": 60.403367,
-        "raTexto": "20h 33m 16.2s",
-        "decTexto": "+60° 24′ 12″",
-        "constelacion": "Cepheus",
-        "constelacionEs": "Cefeo"
-      }
-    },
-    {
-      "objeto": "M33",
-      "nombre": "Galaxia del Triángulo",
-      "titulo": "M33 — Galaxia del Triángulo",
-      "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M033_S50P_11-10-2026_15-10-2026_345m_2noches_final_web.jpg",
-      "alt": "Fotografía de M33, la Galaxia del Triángulo, realizada con Seestar S50 Pro",
-      "telescopio": "Seestar S50 Pro",
-      "exposicion": "345 min",
-      "sesiones": "2 noches",
-      "fechas": "11 y 15 de octubre de 2026",
-      "lugar": "Ribas de la Valduerna",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 23.4621,
-        "dec": 30.6599,
-        "raTexto": "01h 33m 51s",
-        "decTexto": "+30° 39′ 37″",
-        "constelacion": "Triangulum",
-        "constelacionEs": "Triángulo"
-      }
-    },
-    {
-      "objeto": "IC 1396",
-      "nombre": "Trompa del Elefante",
-      "titulo": "IC 1396 – Trompa del Elefante",
-      "catalogo": "IC",
-      "imagen": "./assets/fotos/IC/IC1396_S50P_13-09-2026_210m_Mos_final_web_V2.jpg",
-      "alt": "Fotografía de IC 1396, la Trompa del Elefante, realizada con Seestar S50 Pro",
-      "telescopio": "Seestar S50 Pro",
-      "exposicion": "210 min",
-      "fechas": "13 de septiembre de 2026",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 324.75,
-        "dec": 57.5,
-        "raTexto": "21h 39m 00s",
-        "decTexto": "+57° 30′ 00″",
-        "constelacion": "Cepheus",
-        "constelacionEs": "Cefeo"
+      "tipo": "Región H II y nebulosa de emisión con componentes de reflexión, integrada en el complejo de nubes moleculares de Orión.",
+      "constelacion": "Orion (Orión)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición de referencia del centro de la nebulosa",
+        "ascension_recta": "05h 35m 17.32s",
+        "declinacion": "−05° 23′ 27.55″",
+        "ascension_recta_grados": 83.822167,
+        "declinacion_grados": -5.390986
       },
-      "lugar": "Villarcayo",
-      "notas": ""
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 1 400–1 500 años luz (≈ 430–460 pc)",
+          "detalle": "Las fuentes institucionales consultadas ofrecen valores próximos, pero no idénticos. Se expresa como intervalo aproximado para evitar presentar una cifra única como definitiva."
+        },
+        {
+          "nombre": "Tamaño angular aparente",
+          "valor": "≈ 65′ × 60′",
+          "detalle": "Extensión angular aproximada de la región brillante principal; el tamaño depende del umbral de emisión y de si se incluyen las nebulosidades periféricas."
+        },
+        {
+          "nombre": "Designación NGC",
+          "valor": "NGC 1976",
+          "detalle": "Identificación de catálogo de la nebulosa principal de Orión."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Región H II / nebulosa de emisión y reflexión",
+          "detalle": "El gas, principalmente hidrógeno, está ionizado por la radiación ultravioleta de estrellas jóvenes y masivas. El polvo también dispersa la luz estelar y contribuye a las componentes de reflexión."
+        },
+        {
+          "nombre": "Cúmulo central",
+          "valor": "Cúmulo del Trapecio (θ¹ Orionis)",
+          "detalle": "Agrupación de estrellas jóvenes y calientes situada en la región central; sus estrellas más masivas dominan la ionización y la estructura del gas."
+        },
+        {
+          "nombre": "Magnitud aparente integrada",
+          "valor": "≈ 4.0 mag",
+          "detalle": "Valor orientativo de catálogo. La nebulosa es visible a simple vista desde cielos oscuros, aunque su aspecto visual depende mucho de la transparencia y la contaminación lumínica."
+        }
+      ],
+      "estructura": "M42 es la parte más brillante de una extensa región de formación estelar situada en el complejo molecular de Orión. Su apariencia está dominada por gas ionizado, polvo y estructuras de distinta densidad. La radiación ultravioleta de las estrellas jóvenes del cúmulo del Trapecio excava una cavidad en el material circundante y produce frentes de ionización, filamentos y superficies de gas brillante. En el campo también se encuentra M43, una región de emisión relacionada visualmente con la nebulosa principal.",
+      "fisica": "La intensa radiación ultravioleta de las estrellas masivas del Trapecio ioniza el hidrógeno del gas circundante. Cuando los protones y electrones se recombinan, el material emite líneas de emisión, entre ellas Hα. La interacción entre radiación, vientos estelares y nubes moleculares modifica el medio interestelar, comprime algunas zonas y dispersa otras. En las regiones más densas se observan discos protoplanetarios y objetos estelares muy jóvenes, lo que convierte a M42 en un laboratorio cercano para estudiar las primeras etapas de la evolución estelar y planetaria.",
+      "entorno": "La nebulosa se encuentra en la constelación de Orión, dentro del gran complejo de nubes moleculares de Orión. Forma parte de una región mucho más extensa que incluye otras nebulosas, filamentos de gas y poblaciones de estrellas jóvenes. Su proximidad relativa permite estudiar con detalle procesos de formación estelar que, en galaxias más lejanas, solo pueden analizarse de forma integrada.",
+      "interes": "M42 es uno de los laboratorios fundamentales de la astrofísica de formación estelar. Su cercanía permite resolver estrellas individuales, estudiar la acción de la radiación de estrellas masivas sobre el gas, investigar discos protoplanetarios y analizar cómo la retroalimentación estelar transforma las nubes donde nacen nuevas estrellas. Las observaciones en distintas longitudes de onda revelan componentes que la imagen óptica por sí sola no muestra.",
+      "observacion": "Es una de las nebulosas más brillantes y accesibles del cielo boreal. Se localiza en la espada de Orión, al sur del cinturón. En fotografía astronómica presenta un rango dinámico muy amplio: la zona central es extremadamente brillante y las regiones exteriores son mucho más débiles. Conviene controlar la exposición y el procesado para conservar el detalle del núcleo sin perder las estructuras periféricas. Los filtros de banda dual favorecen el contraste de las emisiones nebulares, especialmente las asociadas al hidrógeno y al oxígeno ionizados, aunque modifican la representación cromática respecto a una captura de banda ancha.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "128 min",
+        "sesiones": "No especificado",
+        "fechas": "10 de diciembre de 2026",
+        "lugar": "Villarcayo",
+        "filtro": "Dual Band",
+        "nota": "Fotografía de M42 realizada por AstRoo con Seestar S50 Pro y filtro Dual Band. Tiempo total de integración: 128 minutos."
+      },
+      "referencias": [
+        {
+          "autores": "NASA / ESA / Hubble Space Telescope Orion Treasury Project",
+          "titulo": "Messier 42 (The Orion Nebula)",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+          "nota": "Descripción del objeto, distancia aproximada, cúmulo del Trapecio y procesos de formación estelar."
+        },
+        {
+          "autores": "European Southern Observatory (ESO)",
+          "titulo": "VISTA's infrared view of the Orion Nebula",
+          "publicacion": "ESO, imagen eso1006a",
+          "url": "https://www.eso.org/public/images/eso1006a/",
+          "nota": "Clasificación como región H II y región de formación estelar; coordenadas y distancia aproximada."
+        },
+        {
+          "autores": "NASA / ESA",
+          "titulo": "Hubble's sharpest view of the Orion Nebula",
+          "publicacion": "ESA/Hubble, heic0601a",
+          "url": "https://esahubble.org/images/heic0601a/",
+          "nota": "Panorama de la nebulosa, población estelar joven y observaciones multibanda."
+        },
+        {
+          "autores": "NASA Science",
+          "titulo": "Location of the Orion Nebula Details",
+          "publicacion": "NASA Science",
+          "url": "https://science.nasa.gov/asset/hubble/location-of-the-orion-nebula-details/",
+          "nota": "Coordenadas de referencia y distancia aproximada de 1 500 años luz."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa_messier42": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+        "eso_vista": "https://www.eso.org/public/images/eso1006a/",
+        "esa_hubble": "https://esahubble.org/images/heic0601a/",
+        "nasa_coordenadas": "https://science.nasa.gov/asset/hubble/location-of-the-orion-nebula-details/"
+      }
     },
     {
-      "objeto": "Vía Láctea",
-      "nombre": "Zona de Sagitario",
-      "titulo": "Vía Láctea – Zona de Sagitario",
-      "catalogo": "Otros",
-      "imagen": "https://raw.githubusercontent.com/ProyectoAstRoo/astroo-web/main/assets/fotos/Via%20L%C3%A1ctea/Milky%20way%20zona%20sagitario.jpg",
-      "telescopio": "Seestar S50 Pro con gran angular",
-      "exposicion": "30 minutos",
-      "sesiones": "1 sesión",
-      "fechas": "14 de septiembre de 2026",
-      "publicada": true,
-      "lugar": "Ribas de la Valduerna",
-      "notas": ""
-    },
-    {
-      "objeto": "NGC 7000",
-      "nombre": "Nebulosa Norteamérica",
-      "titulo": "NGC 7000 — Nebulosa Norteamérica",
+      "id": "NGC 6939/6946",
+      "aliases": [
+        "NGC 6939",
+        "NGC6939",
+        "Melotte 231",
+        "NGC 6946",
+        "NGC6946",
+        "Caldwell 12",
+        "C 12",
+        "Arp 29",
+        "Galaxia de los Fuegos Artificiales",
+        "Fireworks Galaxy"
+      ],
+      "nombre": "NGC 6939 y NGC 6946 — Cúmulo abierto y Galaxia de los Fuegos Artificiales",
       "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC7000_S50P_12-09-2026_Mos_v2_web_final.jpg",
-      "alt": "Fotografía de NGC 7000, la Nebulosa Norteamérica, realizada con Seestar S50 Pro mediante mosaico",
-      "telescopio": "Seestar S50 Pro",
-      "exposicion": "175 min",
-      "fechas": "12 de septiembre de 2026",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true
+      "tipo": "Encuadre conjunto de dos objetos físicamente independientes: el cúmulo abierto NGC 6939 y la galaxia espiral de gran diseño NGC 6946.",
+      "constelacion": "Cepheus (Cefeo; NGC 6946 se encuentra próxima al límite con Cygnus)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; centro aproximado entre las posiciones catalogadas de ambos objetos",
+        "ascension_recta": "20h 33m 16.2s",
+        "declinacion": "+60° 24′ 12″",
+        "ascension_recta_grados": 308.317567,
+        "declinacion_grados": 60.403367
+      },
+      "parametros": [
+        {
+          "nombre": "Naturaleza de los objetos",
+          "valor": "Cúmulo abierto + galaxia espiral",
+          "detalle": "NGC 6939 es un cúmulo abierto de la Vía Láctea; NGC 6946 es una galaxia espiral externa. Su proximidad es únicamente aparente en el cielo."
+        },
+        {
+          "nombre": "Distancia de NGC 6939",
+          "valor": "≈ 1.82 kpc (≈ 5 940 años luz)",
+          "detalle": "Distancia recopilada por SIMBAD a partir de medidas de paralaje. La cifra depende del catálogo y del método astrométrico utilizado."
+        },
+        {
+          "nombre": "Edad de NGC 6939",
+          "valor": "≈ 1.7–2.2 mil millones de años",
+          "detalle": "Los análisis basados en Gaia y estudios de abundancias sitúan el cúmulo en la categoría de cúmulos abiertos relativamente antiguos; la edad depende del ajuste de isocronas y de la muestra de miembros."
+        },
+        {
+          "nombre": "Tamaño angular de NGC 6939",
+          "valor": "≈ 14.8′",
+          "detalle": "Diámetro angular recopilado por SIMBAD; el límite depende de la selección de miembros y del criterio fotométrico."
+        },
+        {
+          "nombre": "Distancia de NGC 6946",
+          "valor": "7.72 ± 0.32 Mpc (≈ 25.2 ± 1.0 millones de años luz)",
+          "detalle": "Distancia basada en la punta de la rama de gigantes rojas, recomendada en trabajos sobre la galaxia. En la literatura existen estimaciones anteriores más cortas."
+        },
+        {
+          "nombre": "Tipo morfológico de NGC 6946",
+          "valor": "Sc (espiral de gran diseño)",
+          "detalle": "Clasificación morfológica recopilada por SIMBAD. Presenta brazos espirales bien definidos y abundantes regiones de formación estelar."
+        },
+        {
+          "nombre": "Tamaño angular de NGC 6946",
+          "valor": "11.48′ × 10.72′",
+          "detalle": "Dimensiones ópticas recopiladas por SIMBAD; pueden variar según la banda y el límite isofotal empleado."
+        },
+        {
+          "nombre": "Actividad de supernovas",
+          "valor": "Más de diez supernovas observadas en aproximadamente un siglo",
+          "detalle": "La elevada tasa histórica de supernovas observadas contribuye al sobrenombre de Galaxia de los Fuegos Artificiales. El recuento depende del periodo y de los criterios de inclusión."
+        }
+      ],
+      "estructura": "NGC 6939 es un cúmulo abierto situado en la constelación de Cefeo, formado por estrellas que comparten un origen y un movimiento común dentro del disco de la Vía Láctea. NGC 6946, también conocida como Galaxia de los Fuegos Artificiales o Caldwell 12, es una galaxia espiral de gran diseño vista con una inclinación relativamente baja. Sus brazos contienen numerosas regiones H II y complejos de formación estelar. Aunque aparecen próximas en el mismo campo, los dos objetos no están relacionados físicamente: NGC 6939 pertenece a nuestra Galaxia y NGC 6946 se encuentra a unos 25 millones de años luz.",
+      "fisica": "En NGC 6939, el estudio de las estrellas miembros permite reconstruir la evolución dinámica y química de un cúmulo abierto antiguo, así como analizar la dispersión de sus estrellas por las fuerzas de marea del disco galáctico. En NGC 6946, la formación estelar activa produce abundantes estrellas masivas que ionizan el gas circundante y generan regiones H II brillantes. La evolución de esas estrellas masivas explica la frecuencia elevada de explosiones de supernova observadas en la galaxia.",
+      "entorno": "Ambos objetos se proyectan en la región de Cefeo. NGC 6939 se encuentra dentro de la Vía Láctea, a unos pocos miles de años luz. NGC 6946 está mucho más lejos, en el entorno extragaláctico próximo, y su posición se sitúa cerca del límite entre las constelaciones de Cefeo y el Cisne. La cercanía angular entre ambos objetos permite registrarlos en un mismo encuadre de campo amplio, pero no implica interacción ni asociación física.",
+      "interes": "El campo es especialmente interesante porque reúne dos escalas astronómicas muy diferentes: una población estelar ligada gravitacionalmente dentro de la Vía Láctea y una galaxia espiral externa con intensa formación estelar. NGC 6946 destaca por su historial de supernovas, que permite estudiar la muerte de estrellas masivas, la retroalimentación sobre el medio interestelar y el enriquecimiento químico de una galaxia.",
+      "observacion": "NGC 6939 y NGC 6946 se encuentran separados por menos de un grado en el cielo y pueden fotografiarse conjuntamente con un campo suficientemente amplio. El cúmulo abierto aparece como una concentración de estrellas resueltas, mientras que NGC 6946 muestra una estructura difusa cuyo detalle depende del tiempo de integración, la calidad del cielo y el procesado. Para distinguir los brazos y las regiones de formación estelar de la galaxia conviene acumular una integración prolongada y cuidar el contraste sin perder las estrellas del cúmulo.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "248 min",
+        "sesiones": "No especificado",
+        "fechas": "1 de agosto de 2026",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía conjunta de NGC 6939 y NGC 6946 realizada por AstRoo. La integración indicada corresponde al encuadre completo."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NGC 6939",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=NGC6939",
+          "nota": "Identificación, coordenadas ICRS/J2000, tamaño angular y datos astrométricos y de distancia recopilados."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NGC 6946",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=NGC6946",
+          "nota": "Identificación, coordenadas ICRS/J2000, tipo morfológico, tamaño angular y velocidad radial."
+        },
+        {
+          "autores": "Anand, G. S., Rizzi, L. & Tully, R. B. (2018)",
+          "titulo": "The Distance to NGC 6946",
+          "publicacion": "The Astronomical Journal; distancia mediante la punta de la rama de gigantes rojas",
+          "url": "https://ui.adsabs.harvard.edu/abs/2018AJ....156..105A/abstract",
+          "nota": "Determinación de distancia de 7.72 ± 0.32 Mpc, utilizada como referencia para NGC 6946."
+        },
+        {
+          "autores": "Bijavara Seshashayana, S. et al. (2024)",
+          "titulo": "A&A, 689, A120",
+          "publicacion": "Astronomy & Astrophysics",
+          "url": "https://www.aanda.org/articles/aa/pdf/2024/09/aa51056-24.pdf",
+          "nota": "Incluye una edad de 1.70 Gyr para NGC 6939 en el contexto de un estudio de estrellas de cúmulos abiertos."
+        },
+        {
+          "autores": "Eldridge, J. J. & Xiao, L. (2019)",
+          "titulo": "The distance, supernova rate, and supernova progenitors of NGC 6946",
+          "publicacion": "Monthly Notices of the Royal Astronomical Society, 485, L58–L61",
+          "doi": "10.1093/mnrasl/slz039",
+          "url": "https://doi.org/10.1093/mnrasl/slz039",
+          "nota": "Discute la distancia de NGC 6946 y las implicaciones de su elevada tasa de supernovas."
+        },
+        {
+          "autores": "Department of Astrophysics, University of Zurich",
+          "titulo": "Fireworks Galaxy (NGC 6946)",
+          "publicacion": "University of Zurich",
+          "url": "https://www.astro.uzh.ch/en/studies/gallery/ngc6946.html",
+          "nota": "Descripción de la galaxia espiral, su actividad de formación estelar y el elevado número de supernovas observadas."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad_ngc6939": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=NGC6939",
+        "simbad_ngc6946": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=NGC6946",
+        "distancia_ngc6946": "https://ui.adsabs.harvard.edu/abs/2018AJ....156..105A/abstract",
+        "universidad_zurich": "https://www.astro.uzh.ch/en/studies/gallery/ngc6946.html"
+      }
     },
     {
-      "objeto": "M108",
+      "id": "M33",
+      "aliases": [
+        "M 33",
+        "Messier 33",
+        "NGC 598",
+        "UGC 1117",
+        "Galaxia del Triángulo",
+        "Triangulum Galaxy"
+      ],
+      "nombre": "Galaxia del Triángulo",
+      "catalogo": "Messier",
+      "tipo": "Galaxia espiral de tipo tardío; clasificación SIMBAD SA(s)cd",
+      "constelacion": "Triangulum (Triángulo)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "01h 33m 50.897s",
+        "declinacion": "+30° 39′ 36.63″",
+        "longitud_galactica": "l = 133.6102°",
+        "latitud_galactica": "b = −31.3307°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "840 ± 11 kpc",
+          "detalle": "Módulo de distancia μ₀ = 24.622 ± 0.030 mag; determinación con Cefeidas observadas por HST."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 2.74 millones de años luz",
+          "detalle": "Conversión de 840 kpc; incertidumbre equivalente aproximada ± 0.036 millones de años luz."
+        },
+        {
+          "nombre": "Magnitud aparente integrada V",
+          "valor": "5.72 ± 0.04 mag",
+          "detalle": "Valor fotométrico recopilado por SIMBAD."
+        },
+        {
+          "nombre": "Tamaño angular óptico",
+          "valor": "60.26′ × 35.48′",
+          "detalle": "Dimensiones catalogadas; dependen del límite isofotal y de la banda."
+        },
+        {
+          "nombre": "Tamaño lineal proyectado",
+          "valor": "≈ 14.7 × 8.7 kpc",
+          "detalle": "Estimación geométrica a partir del tamaño angular anterior y d = 840 kpc; no es un diámetro físico único."
+        },
+        {
+          "nombre": "Velocidad radial heliocéntrica",
+          "valor": "−179.2 ± 1.7 km s⁻¹",
+          "detalle": "Valor compilado por SIMBAD; el signo negativo indica aproximación en esta convención."
+        },
+        {
+          "nombre": "Corrimiento al rojo espectroscópico",
+          "valor": "z = −0.000598 ± 0.000006",
+          "detalle": "Valor compilado por SIMBAD; para objetos cercanos el movimiento peculiar domina sobre la expansión cosmológica."
+        }
+      ],
+      "estructura": "M33 es una galaxia espiral de baja inclinación y tipo tardío, con brazos relativamente abiertos y sin una barra central prominente en la clasificación habitual. Su disco contiene población estelar, gas atómico y molecular, polvo y regiones de formación estelar. La clasificación de catálogo SA(s)cd indica una espiral sin barra (SA), con estructura de brazos sin anillo interior dominante (s) y tipo tardío cd.",
+      "fisica": "Su cercanía y orientación permiten resolver poblaciones estelares individuales y estudiar regiones H II, cúmulos, asociaciones OB, estrellas variables y el medio interestelar. La formación estelar no es uniforme: se concentra en estructuras espirales y complejos de gas y polvo. M33 es también un laboratorio para estudiar la relación entre el disco gaseoso, la dinámica galáctica y la evolución de galaxias espirales de masa relativamente modesta.",
+      "entorno": "M33 forma parte del Grupo Local y está asociada gravitacionalmente al entorno de M31 (Andrómeda) y la Vía Láctea. La historia orbital e interacción pasada con M31 continúa siendo objeto de investigación; no conviene presentar un encuentro cercano concreto como hecho establecido sin especificar el modelo dinámico y sus incertidumbres.",
+      "interes": "La distancia de M33 es especialmente importante para calibrar indicadores de distancia extragalácticos. El análisis de 154 Cefeidas con fotometría HST publicado por Breuval et al. (2023) obtuvo μ₀ = 24.622 ± 0.030 mag, equivalente a 840 ± 11 kpc y una precisión del 1.3%. La galaxia también permite estudiar la formación estelar resuelta y comparar la estructura de un disco espiral cercano con la Vía Láctea.",
+      "observacion": "M33 presenta un tamaño angular extenso y un brillo superficial relativamente bajo en sus regiones externas. Aunque su magnitud integrada es relativamente brillante, la detección visual y el registro de los brazos dependen mucho de la oscuridad del cielo, la transparencia, la apertura y el aumento. Para fotografía de campo amplio conviene encuadrar con margen alrededor del disco.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "345 min",
+        "sesiones": "2 noches",
+        "fechas": "11 y 15 de octubre de 2026",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía de AstRoo realizada durante dos noches. Los datos de captura proceden del catálogo fotográfico de la web."
+      },
+      "referencias": [
+        {
+          "autores": "Breuval, L. et al. (2023)",
+          "titulo": "A 1.3% distance to M33 from HST Cepheid photometry",
+          "publicacion": "The Astrophysical Journal, 951, 118",
+          "doi": "10.3847/1538-4357/acd3f4",
+          "url": "https://arxiv.org/abs/2304.00037",
+          "nota": "Determinación de distancia basada en 154 Cefeidas; μ₀ = 24.622 ± 0.030 mag."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 33",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M33",
+          "nota": "Identificadores, coordenadas, tipo morfológico, tamaño angular, fotometría y velocidad radial."
+        },
+        {
+          "autores": "NASA / ESA",
+          "titulo": "Messier 33 (The Triangulum Galaxy)",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/",
+          "nota": "Contexto general y material de observación de Hubble."
+        },
+        {
+          "autores": "Brunthaler, A. et al. (2005)",
+          "titulo": "The geometric distance and proper motion of the Triangulum Galaxy (M33)",
+          "publicacion": "Science, 307, 1440–1443",
+          "doi": "10.1126/science.1108342",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15746420/",
+          "nota": "Medida geométrica histórica mediante máseres de H₂O y VLBA; 730 ± 168 kpc."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M33",
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33/",
+        "breuval": "https://arxiv.org/abs/2304.00037"
+      }
+    },
+    {
+      "id": "IC 1396",
+      "aliases": [
+        "IC 1396A",
+        "IC1396A",
+        "Elephant Trunk Nebula",
+        "Nebulosa de la Trompa de Elefante",
+        "Trompa del Elefante",
+        "LBN 098.87+03.97",
+        "LBN 452"
+      ],
+      "nombre": "IC 1396A – Nebulosa de la Trompa de Elefante",
+      "catalogo": "IC",
+      "tipo": "Glóbulo cometario / nube molecular de borde brillante (BRC) situada en la región H II IC 1396; no debe confundirse la globulosa IC 1396A con el complejo completo IC 1396.",
+      "constelacion": "Cepheus (Cefeo)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición catalogada para IC 1396A",
+        "ascension_recta": "21h 36m 00.0s",
+        "declinacion": "+57° 24′ 00″",
+        "longitud_galactica": "l = 98.9337°",
+        "latitud_galactica": "b = +3.9381°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia del complejo IC 1396",
+          "valor": "≈ 917 pc",
+          "detalle": "Valor adoptado en un estudio reciente del complejo a partir de Gaia DR3 (Das et al. 2023), citado por el estudio Subaru/HSC. No es una medición independiente específica de la nube IC 1396A; otras determinaciones recientes sitúan el complejo en 925 ± 73 pc."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 2 990 años luz",
+          "detalle": "Conversión de 917 pc; se ofrece como valor aproximado del complejo, no como distancia geométrica individual de la globulosa."
+        },
+        {
+          "nombre": "Coordenadas ecuatoriales",
+          "valor": "21h 36m 00.0s ; +57° 24′ 00″",
+          "detalle": "Coordenadas ICRS/J2000 catalogadas por SIMBAD para IC 1396A."
+        },
+        {
+          "nombre": "Coordenadas galácticas",
+          "valor": "l = 98.9337° ; b = +3.9381°",
+          "detalle": "Coordenadas catalogadas por SIMBAD para IC 1396A."
+        },
+        {
+          "nombre": "Tamaño angular de la nube principal",
+          "valor": "≈ 5.4′",
+          "detalle": "La literatura describe una nube oscura principal de unos 5.4 minutos de arco; el tamaño depende de qué parte de la estructura cometaria se delimite."
+        },
+        {
+          "nombre": "Tamaño lineal característico",
+          "valor": "≈ 1.4 pc",
+          "detalle": "Estimación publicada para la nube principal a una distancia de unos 870 pc; no representa la extensión de toda la región H II IC 1396."
+        },
+        {
+          "nombre": "Estrella ionizante dominante del complejo",
+          "valor": "HD 206267 (sistema O6.5V)",
+          "detalle": "Sistema estelar masivo en el cúmulo Trumpler 37; su radiación ultravioleta domina la excitación de la región H II y la iluminación del borde de IC 1396A."
+        }
+      ],
+      "estructura": "IC 1396 es una extensa región H II de la asociación Cep OB2, mientras que IC 1396A es uno de sus glóbulos cometarios de borde brillante (bright-rimmed cloud, BRC). La nube presenta una cabeza densa y una cola orientada aproximadamente en sentido opuesto a la fuente de radiación ionizante. La radiación ultravioleta de HD 206267 produce una envoltura ionizada brillante en el lado expuesto y una región de fotodisociación (PDR) en la interfaz entre el gas ionizado y el material molecular. La denominación popular “Trompa de Elefante” se aplica a esta estructura de nube, no a toda la región IC 1396.",
+      "fisica": "La interacción entre la radiación ultravioleta, los vientos estelares y el gas molecular produce fotoevaporación, compresión y flujos en la superficie de la nube. La compresión de un glóbulo por la presión de la región H II puede desencadenar implosión inducida por radiación (radiation-driven implosion, RDI). En IC 1396A se han identificado objetos estelares jóvenes y gradientes espaciales/temporales compatibles con formación estelar inducida; la interpretación y la fracción atribuible al disparo deben presentarse como resultados de modelos y estudios concretos, no como causalidad demostrada para cada estrella.",
+      "entorno": "IC 1396 forma parte de la asociación Cepheus OB2 y está asociada al cúmulo joven Trumpler 37. La estrella masiva HD 206267, de tipo espectral aproximado O6.5V, es la principal fuente de fotones ionizantes. IC 1396A se encuentra en el borde de la región H II, a una distancia proyectada de varios parsecs de la estrella excitadora. El complejo contiene numerosos glóbulos y nubes de borde brillante, por lo que constituye un laboratorio para estudiar la evolución de nubes moleculares bajo retroalimentación de estrellas masivas.",
+      "interes": "IC 1396A es uno de los ejemplos clásicos para investigar la posible formación estelar inducida por radiación en nubes de borde brillante. Los estudios combinan rayos X (Chandra), infrarrojo (Spitzer), óptico y observaciones moleculares para identificar estrellas jóvenes, discos circumestelares, protoestrellas y la estructura del gas. Getman et al. (2012) identificaron una población amplia de objetos estelares jóvenes y argumentaron que la implosión inducida por radiación puede haber contribuido a la formación estelar en la nube. Estudios posteriores en [C II], [O I] y líneas moleculares permiten caracterizar la fotodisociación, el calentamiento y la cinemática de la interfaz.",
+      "observacion": "La Trompa de Elefante es especialmente llamativa en imágenes de banda estrecha Hα y en composiciones que combinan emisión óptica e infrarroja. La silueta oscura de la nube molecular contrasta con el gas ionizado del fondo, mientras que el borde orientado hacia HD 206267 aparece iluminado. Para fotografía de campo amplio conviene incluir contexto suficiente para mostrar la relación entre la globulosa y la nebulosidad circundante; para primeros planos, la estructura de la cabeza y la cola requiere buena resolución y condiciones atmosféricas estables.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "210 min",
+        "sesiones": "No especificado en el catálogo fotográfico",
+        "fechas": "13 de septiembre de 2026",
+        "lugar": "No especificado en el catálogo fotográfico",
+        "nota": "Datos de captura tomados de la entrada IC 1396 del catálogo fotográfico de AstRoo. La ficha científica se centra en IC 1396A, la globulosa conocida como Trompa de Elefante, dentro del complejo IC 1396."
+      },
+      "referencias": [
+        {
+          "autores": "Getman, K. V. et al. (2012)",
+          "titulo": "The Elephant Trunk Nebula and the Trumpler 37 cluster: contribution of triggered star formation to the total population of an HII region",
+          "publicacion": "Monthly Notices of the Royal Astronomical Society, 426, 2917–2943",
+          "doi": "10.1111/j.1365-2966.2012.21879.x",
+          "url": "https://academic.oup.com/mnras/article/426/4/2917/1014068",
+          "nota": "Estudio de población estelar joven y formación estelar posiblemente inducida en IC 1396A."
+        },
+        {
+          "autores": "Schneider, N. et al. (2024)",
+          "titulo": "Dynamics and photodissociation region properties in IC 1396A",
+          "publicacion": "Astronomy & Astrophysics, 690, A45 (2024)",
+          "url": "https://www.aanda.org/articles/aa/pdf/2024/10/aa49397-24.pdf",
+          "nota": "Análisis de la estructura dinámica y de la región de fotodisociación; contextualiza la distancia del complejo IC 1396."
+        },
+        {
+          "autores": "Das, S. et al. (2023)",
+          "titulo": "[Estudio de distancia y propiedades de IC 1396 citado por trabajos posteriores]",
+          "publicacion": "MNRAS, 520, 1390 (2023)",
+          "url": "https://ui.adsabs.harvard.edu/abs/2023MNRAS.520.1390S/abstract",
+          "nota": "SIMBAD compila para el cúmulo IC 1396 una distancia de 904.25 ± 23.60 pc atribuida a esta referencia; un estudio posterior adopta 917 pc con Gaia DR3. Se debe consultar el artículo para precisar muestra y método antes de tratarlo como distancia de IC 1396A."
+        },
+        {
+          "autores": "SIMBAD / CDS",
+          "titulo": "SIMBAD Astronomical Database: IC 1396A",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=IC+1396A",
+          "nota": "Identificación, coordenadas ICRS/J2000 y coordenadas galácticas de IC 1396A."
+        },
+        {
+          "autores": "Mackey, J. & Lim, A. J. (2010)",
+          "titulo": "Dynamical models for the formation of elephant trunks in H II regions",
+          "publicacion": "Monthly Notices of the Royal Astronomical Society, 403, 714–730",
+          "doi": "10.1111/j.1365-2966.2009.16181.x",
+          "url": "https://academic.oup.com/mnras/article/403/2/714/1181572",
+          "nota": "Modelos hidrodinámicos de formación y evolución de estructuras tipo trompa en regiones H II."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=IC+1396A",
+        "ned": "https://ned.ipac.caltech.edu/",
+        "ads": "https://ui.adsabs.harvard.edu/",
+        "vizier": "https://vizier.cds.unistra.fr/",
+        "gaia": "https://www.cosmos.esa.int/web/gaia/dr3",
+        "aanda_2024": "https://www.aanda.org/articles/aa/pdf/2024/10/aa49397-24.pdf"
+      }
+    },
+    {
+      "id": "NGC 7000",
+      "aliases": [
+        "NGC7000",
+        "Caldwell 20",
+        "C 20",
+        "Sh2-117",
+        "Sharpless 117",
+        "LBN 373",
+        "Nebulosa Norteamérica",
+        "North America Nebula"
+      ],
+      "nombre": "NGC 7000 – Nebulosa Norteamérica",
+      "catalogo": "NGC",
+      "tipo": "Región H II / nebulosa de emisión",
+      "constelacion": "Cygnus (Cisne)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; centro de referencia catalogado por SIMBAD",
+        "ascension_recta": "20h 58m 47.0s",
+        "declinacion": "+44° 19′ 48″",
+        "ascension_recta_grados": 314.695833,
+        "declinacion_grados": 44.33,
+        "longitud_galactica": "l = 85.5012°",
+        "latitud_galactica": "b = −0.9846°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "809 pc (−18 / +27 pc)",
+          "detalle": "Medición de paralaje recopilada por SIMBAD, con referencia a Zucker et al. (2020). La distancia publicada para el complejo W80/North America–Pelican depende de la selección de miembros y del método; no debe considerarse una cifra universal."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 2 640 años luz",
+          "detalle": "Conversión aproximada de 809 pc; la incertidumbre equivalente es aproximadamente −59 / +88 años luz."
+        },
+        {
+          "nombre": "Tamaño angular aparente",
+          "valor": "≈ 120′ × 100′ (≈ 2.0° × 1.7°)",
+          "detalle": "Dimensión aproximada de la nebulosa visible; el contorno depende de la banda observada y del criterio usado para delimitar la emisión."
+        },
+        {
+          "nombre": "Coordenadas ecuatoriales",
+          "valor": "20h 58m 47.0s ; +44° 19′ 48″",
+          "detalle": "Centro de referencia ICRS/J2000 indicado por SIMBAD. La nebulosa es extensa, por lo que estas coordenadas sirven como posición de referencia y no describen todo su contorno."
+        },
+        {
+          "nombre": "Coordenadas galácticas",
+          "valor": "l = 85.5012° ; b = −0.9846°",
+          "detalle": "Coordenadas galácticas J2000 derivadas de la posición de referencia de SIMBAD."
+        }
+      ],
+      "estructura": "NGC 7000 es la porción oriental, visible en luz óptica, de la extensa región H II W80. El complejo incluye también la nebulosa del Pelícano (IC 5070), situada al oeste. Ambas regiones aparecen separadas en imágenes ópticas por la nube oscura L935/LDN 935, que absorbe la luz del gas ionizado situado detrás y dibuja las formas que dieron nombre a las nebulosas. Por tanto, NGC 7000 no debe interpretarse como una nube aislada de los procesos físicos de W80.",
+      "fisica": "La emisión de la nebulosa procede del gas, principalmente hidrógeno, ionizado por radiación ultravioleta de estrellas masivas. La recombinación del hidrógeno produce, entre otras líneas, la emisión Hα característica. La región contiene gas ionizado, polvo y material molecular; la interacción entre la radiación estelar, el gas y las nubes densas genera frentes de ionización y regiones de fotodisociación. Los estudios infrarrojos y milimétricos han identificado numerosos objetos estelares jóvenes, núcleos densos y flujos moleculares, evidencia de formación estelar activa en el complejo.",
+      "entorno": "W80 se encuentra en la dirección del complejo de formación estelar de Cygnus. NGC 7000 y la nebulosa del Pelícano forman sus componentes ópticamente más conocidos, con la nube molecular oscura L935 proyectada entre ambas. La estrella 2MASS J205551.25+435224.6, clasificada como O5 V por Comerón y Pasquali (2005), es una candidata destacada a fuente ionizante dominante del complejo; trabajos posteriores también consideran otras estrellas masivas como contribuyentes. No debe atribuirse la ionización a Deneb: su papel como fuente principal no está respaldado por esos estudios.",
+      "interes": "El complejo NGC 7000/IC 5070/W80 es un laboratorio cercano para estudiar regiones H II, la interacción entre estrellas masivas y nubes moleculares, y la formación estelar en un entorno de la Vía Láctea. La distribución de objetos estelares jóvenes, los filamentos moleculares y los flujos de gas permiten investigar cómo la expansión de una región ionizada puede comprimir, dispersar o acelerar el material circundante. La distancia del complejo ha sido objeto de debate histórico; las estimaciones modernas basadas en Gaia sitúan una determinación representativa alrededor de 800 pc, aunque las muestras y subestructuras analizadas pueden producir valores distintos.",
+      "observacion": "NGC 7000 tiene una extensión angular muy grande y un brillo superficial bajo en comparación con su magnitud integrada aparente. Se aprecia mejor con cielo oscuro, baja contaminación lumínica, campo amplio y filtros adecuados para nebulosas de emisión. La forma recuerda al continente norteamericano; la zona oscura de L935 define parte de la silueta. Para fotografía conviene un encuadre amplio o un mosaico, ya que el objeto ocupa varios grados y forma parte de un complejo mayor junto a IC 5070.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "175 min",
+        "sesiones": "No especificado",
+        "fechas": "12 de septiembre de 2026",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada mediante mosaico. Datos procedentes de la entrada correspondiente del catálogo fotográfico."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NGC 7000",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NGC+7000",
+          "nota": "Identificadores, coordenadas ICRS/J2000, coordenadas galácticas y mediciones de distancia recopiladas para NGC 7000."
+        },
+        {
+          "autores": "Zucker, C. et al. (2020)",
+          "titulo": "A large catalog of accurate distances to molecular clouds from Gaia DR2",
+          "publicacion": "Astronomy & Astrophysics, 633, A51",
+          "doi": "10.1051/0004-6361/201936132",
+          "url": "https://www.aanda.org/articles/aa/full_html/2020/01/aa36132-19/aa36132-19.html",
+          "nota": "Catálogo de distancias a nubes moleculares basado en Gaia DR2; referencia asociada a la distancia de paralaje recopilada por SIMBAD."
+        },
+        {
+          "autores": "Comerón, F. & Pasquali, A. (2005)",
+          "titulo": "The ionizing star of the North America and Pelican nebulae",
+          "publicacion": "Astronomy & Astrophysics, 430, 541–548",
+          "doi": "10.1051/0004-6361:20041788",
+          "url": "https://doi.org/10.1051/0004-6361:20041788",
+          "nota": "Identifica 2MASS J205551.25+435224.6 como estrella O5 V y candidata a fuente ionizante del complejo."
+        },
+        {
+          "autores": "Rebull, L. M. et al. (2009)",
+          "titulo": "The North American and Pelican Nebulae. I. IRAC Observations",
+          "publicacion": "The Astrophysical Journal, 697, 787",
+          "doi": "10.1088/0004-637X/697/1/787",
+          "url": "https://doi.org/10.1088/0004-637X/697/1/787",
+          "nota": "Estudio infrarrojo del complejo NGC 7000/IC 5070, su población estelar joven y la estructura de W80."
+        },
+        {
+          "autores": "Bally, J. et al. (2014)",
+          "titulo": "Outflows, dusty cores, and a burst of star formation in the North America and Pelican Nebulae",
+          "publicacion": "The Astronomical Journal, 148, 120",
+          "doi": "10.1088/0004-6256/148/6/120",
+          "url": "https://doi.org/10.1088/0004-6256/148/6/120",
+          "nota": "Estudia núcleos de polvo, flujos moleculares y actividad de formación estelar en el complejo NAP."
+        },
+        {
+          "autores": "Zhang, C.-P. et al. (2020)",
+          "titulo": "Testing the star formation scaling relations in the clumps of the North American and Pelican nebulae cloud complex",
+          "publicacion": "Monthly Notices of the Royal Astronomical Society, 500, 3123",
+          "url": "https://academic.oup.com/mnras/article/500/3/3123/6015982",
+          "nota": "Contextualiza W80 y el complejo NGC 7000/IC 5070; adopta una distancia de 800 ± 40 pc basada en Gaia DR2."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NGC+7000",
+        "gaia_distance": "https://www.aanda.org/articles/aa/full_html/2020/01/aa36132-19/aa36132-19.html",
+        "ionizing_star": "https://doi.org/10.1051/0004-6361:20041788",
+        "spitzer": "https://doi.org/10.1088/0004-637X/697/1/787"
+      }
+    },
+    {
+      "id": "M108",
+      "aliases": [
+        "M 108",
+        "Messier 108",
+        "NGC 3556",
+        "Galaxia de la Tabla de Surf",
+        "Galaxia Surfboard",
+        "Surfboard Galaxy"
+      ],
       "nombre": "Galaxia de la Tabla de Surf",
-      "titulo": "M108 — Galaxia de la Tabla de Surf",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M108_S50_2noches_160m_final_web.jpg",
-      "alt": "Fotografía de M108, la Galaxia de la Tabla de Surf, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "160 min",
-      "sesiones": "2 noches",
-      "fechas": "2 y 19 de febrero de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 167.8792,
-        "dec": 55.6742,
-        "raTexto": "11h 11m 31s",
-        "decTexto": "+55° 40′ 27″",
-        "constelacion": "Ursa Major",
-        "constelacionEs": "Osa Mayor"
+      "tipo": "Galaxia espiral vista casi de canto; presenta una estructura alargada y un disco rico en regiones de polvo.",
+      "constelacion": "Ursa Major (Osa Mayor)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "11h 11m 30.967s",
+        "declinacion": "+55° 40′ 26.84″",
+        "ascension_recta_grados": 167.879029,
+        "declinacion_grados": 55.674122,
+        "longitud_galactica": "l = 148.3144°",
+        "latitud_galactica": "b = +56.2517°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 46 millones de años luz",
+          "detalle": "Valor divulgativo publicado por NASA; las estimaciones de distancia pueden variar según el método."
+        },
+        {
+          "nombre": "Magnitud aparente",
+          "valor": "≈ 10.0 mag",
+          "detalle": "Valor aproximado indicado por NASA; la detectabilidad depende del brillo superficial y de las condiciones del cielo."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "14.59′ × 3.87′",
+          "detalle": "Dimensiones ópticas catalogadas por SIMBAD; el tamaño depende del límite isofotal utilizado."
+        },
+        {
+          "nombre": "Inclinación aparente",
+          "valor": "Vista casi de canto",
+          "detalle": "La orientación casi de canto da lugar a su aspecto alargado característico."
+        },
+        {
+          "nombre": "Velocidad radial",
+          "valor": "≈ 699 km/s",
+          "detalle": "Valor heliocéntrico recopilado por SIMBAD; asociado a un corrimiento al rojo espectroscópico z ≈ 0.002334."
+        },
+        {
+          "nombre": "Clasificación morfológica",
+          "valor": "Galaxia espiral",
+          "detalle": "NASA la describe como galaxia espiral barrada; SIMBAD recoge una clasificación SA C en una referencia morfológica. Las clasificaciones dependen del estudio y de los criterios empleados."
+        }
+      ],
+      "estructura": "M108, también catalogada como NGC 3556, es una galaxia espiral observada con una inclinación elevada, casi de canto. Su disco se proyecta como una estructura muy alargada, con regiones de polvo y zonas de formación estelar distribuidas a lo largo del plano galáctico. Su aspecto visual recuerda a una tabla de surf, de donde procede su nombre popular.",
+      "fisica": "La observación de M108 casi de canto permite estudiar la distribución del polvo y del gas a través del disco galáctico. Las regiones de formación estelar y el medio interestelar contribuyen a su apariencia irregular en imágenes profundas. SIMBAD la clasifica además como un objeto con núcleo galáctico activo, aunque las propiedades nucleares deben interpretarse según la banda y el estudio utilizado.",
+      "entorno": "M108 se encuentra en la constelación de la Osa Mayor y forma parte del entorno galáctico asociado al cúmulo de galaxias de la Osa Mayor. NASA la sitúa entre los miembros grandes y brillantes de ese conjunto, dentro del supercúmulo de Virgo.",
+      "interes": "Su orientación casi de canto la convierte en un objeto interesante para estudiar la estructura vertical de los discos galácticos, la distribución del polvo y la actividad de formación estelar. Su tamaño angular relativamente amplio permite apreciar su silueta alargada en imágenes de cielo profundo.",
+      "observacion": "M108 se localiza en la Osa Mayor, muy cerca de la nebulosa planetaria M97 en el cielo. Su magnitud integrada ronda la 10, pero su brillo superficial es mucho más bajo que el de una estrella de esa magnitud: conviene utilizar cielos oscuros, buena transparencia y suficiente tiempo de integración para registrar detalles del disco y sus bandas de polvo.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "160 min",
+        "sesiones": "2 noches",
+        "fechas": "2 y 19 de febrero de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada durante dos noches."
+      },
+      "referencias": [
+        {
+          "autores": "NASA Science",
+          "titulo": "Messier 108",
+          "publicacion": "Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-108/",
+          "nota": "Distancia aproximada, magnitud aparente, constelación, tipo de objeto y descripción de la galaxia."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 108",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=M108",
+          "nota": "Coordenadas ICRS J2000, velocidad radial, corrimiento al rojo, clasificación morfológica y tamaño angular."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-108/",
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=M108"
       }
     },
     {
-      "objeto": "M1",
+      "id": "M1",
+      "aliases": [
+        "M 1",
+        "Messier 1",
+        "NGC 1952",
+        "Nebulosa del Cangrejo",
+        "Crab Nebula"
+      ],
       "nombre": "Nebulosa del Cangrejo",
-      "titulo": "M1 — Nebulosa del Cangrejo",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M001_S50_24-12-2025_150m_final_web.jpg",
-      "alt": "Fotografía de M1, la Nebulosa del Cangrejo, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "150 min",
-      "sesiones": "1 noche",
-      "fechas": "24 de diciembre de 2025",
-      "lugar": "Ribas",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 83.6325,
-        "dec": 22.0175,
-        "raTexto": "05h 34m 31.8s",
-        "decTexto": "+22° 01′ 03″",
-        "constelacion": "Taurus",
-        "constelacionEs": "Tauro"
+      "tipo": "Remanente de supernova",
+      "constelacion": "Taurus (Tauro)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "05h 34m 31.8s",
+        "declinacion": "+22° 01′ 03″",
+        "ascension_recta_grados": 83.6325,
+        "declinacion_grados": 22.0175,
+        "longitud_galactica": "l = 184.5547°",
+        "latitud_galactica": "b = −5.7833°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 6.500 años luz",
+          "detalle": "Valor de referencia divulgado por NASA; las estimaciones pueden variar según el método."
+        },
+        {
+          "nombre": "Magnitud aparente",
+          "valor": "≈ 8,4 mag",
+          "detalle": "Magnitud integrada aproximada en banda visual."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 7′ × 5′",
+          "detalle": "Tamaño angular recopilado por SIMBAD para el remanente; depende de la banda y del límite de emisión."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Remanente de supernova",
+          "detalle": "Material expulsado durante la explosión de una estrella masiva, interactuando con el medio circundante."
+        },
+        {
+          "nombre": "Año de la supernova",
+          "valor": "1054",
+          "detalle": "La explosión fue registrada por observadores históricos, entre ellos astrónomos chinos."
+        },
+        {
+          "nombre": "Objeto compacto central",
+          "valor": "Púlsar del Cangrejo",
+          "detalle": "Estrella de neutrones en rápida rotación que alimenta la nebulosa con partículas relativistas y radiación."
+        }
+      ],
+      "estructura": "La Nebulosa del Cangrejo es el remanente de una supernova: una estructura en expansión formada por material estelar expulsado y por partículas energéticas. Su morfología filamentosa se observa en distintas longitudes de onda. En el centro se encuentra el púlsar del Cangrejo, una estrella de neutrones cuyo viento relativista alimenta una nebulosa de partículas.",
+      "fisica": "La emisión de M1 procede de varios procesos físicos. Los filamentos contienen gas expulsado por la estrella progenitora y calentado por choques, mientras que la región central está dominada por la emisión sincrotrón de electrones relativistas que se mueven en el campo magnético. El púlsar central, con una rotación de unas 30 veces por segundo, suministra energía al sistema mediante su viento de partículas.",
+      "entorno": "La supernova que originó M1 fue observada en el año 1054 y descrita en registros históricos de Asia. El remanente se encuentra en la constelación de Tauro, cerca de la estrella ζ Tauri en el cielo. Su expansión y evolución continúan siendo observables, por lo que constituye un laboratorio natural para estudiar la dinámica de los remanentes de supernova.",
+      "interes": "M1 es uno de los remanentes de supernova más estudiados. Permite investigar la evolución de una explosión estelar, la aceleración de partículas hasta energías relativistas, los campos magnéticos y la interacción entre el púlsar y el material expulsado. Su emisión abarca desde ondas de radio hasta rayos gamma.",
+      "observacion": "La Nebulosa del Cangrejo se localiza en Tauro, al noroeste de ζ Tauri. Tiene un tamaño aparente de unos pocos minutos de arco y una magnitud integrada cercana a 8,4, aunque su brillo superficial es moderado. En fotografía de cielo profundo conviene utilizar una focal suficiente para resolver su estructura interna y acumular integración para mejorar la señal de los filamentos.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "150 min",
+        "sesiones": "1 noche",
+        "fechas": "24 de diciembre de 2025",
+        "lugar": "Ribas",
+        "nota": "Fotografía de AstRoo realizada durante una sesión."
+      },
+      "referencias": [
+        {
+          "autores": "NASA Science",
+          "titulo": "Messier 1 (The Crab Nebula)",
+          "publicacion": "Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/",
+          "nota": "Distancia, magnitud aparente, constelación, tipo de objeto y contexto físico del remanente y su púlsar."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: Messier 1",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=Messier+1",
+          "nota": "Identificación, coordenadas ICRS, coordenadas galácticas y tamaño angular."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/",
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=Messier+1"
       }
     },
     {
-      "objeto": "M2",
-      "nombre": "Cúmulo globular M2",
-      "titulo": "M2 — Cúmulo globular",
-      "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M002_S50_14-09-2025_30m_final_web.jpg",
-      "alt": "Fotografía de Messier 2, cúmulo globular, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "30 min",
-      "sesiones": "1 sesión",
-      "fechas": "14 de septiembre de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 323.362583,
-        "dec": -0.82325,
-        "raTexto": "21h 33m 27.02s",
-        "decTexto": "−00° 49′ 23.7″",
-        "constelacion": "Aquarius",
-        "constelacionEs": "Acuario"
-      }
-    },
-    {
-      "objeto": "NGC 7023",
+      "id": "NGC 7023",
+      "aliases": [
+        "NGC7023",
+        "Caldwell 4",
+        "C 4",
+        "Nebulosa Iris",
+        "Iris Nebula",
+        "LBN 487",
+        "VdB 139"
+      ],
       "nombre": "Nebulosa Iris",
-      "titulo": "NGC 7023 — Nebulosa Iris",
       "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC7023_S50P_1-11-2026_450m_3n_final_web.jpg",
-      "alt": "Fotografía de NGC 7023, la Nebulosa Iris, realizada con Seestar S50 Pro",
-      "telescopio": "Seestar S50 Pro",
-      "exposicion": "450 min",
-      "sesiones": "3 noches",
-      "fechas": "1, 2 y 5 de noviembre de 2026",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 315.40375,
-        "dec": 68.163333,
-        "raTexto": "21h 01m 36.9s",
-        "decTexto": "+68° 09′ 48″",
-        "constelacion": "Cepheus",
-        "constelacionEs": "Cefeo"
+      "tipo": "Nebulosa de reflexión asociada a una región de formación estelar y a un cúmulo estelar joven.",
+      "constelacion": "Cepheus (Cefeo)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "21h 01m 36.9s",
+        "declinacion": "+68° 09′ 48″",
+        "ascension_recta_grados": 315.40375,
+        "declinacion_grados": 68.163333,
+        "longitud_galactica": "l = 104.0616°",
+        "latitud_galactica": "b = +14.1926°"
+      },
+      "parametros": [
+        {
+          "nombre": "Naturaleza",
+          "valor": "Nebulosa de reflexión",
+          "detalle": "La luz visible procede principalmente de la luz de estrellas jóvenes dispersada por el polvo."
+        },
+        {
+          "nombre": "Constelación",
+          "valor": "Cefeo",
+          "detalle": "Situada en una región rica en nubes interestelares del cielo boreal."
+        },
+        {
+          "nombre": "Magnitud aparente",
+          "valor": "≈ 7,2 mag",
+          "detalle": "Valor aproximado recopilado en catálogos; la nebulosa es extensa y su brillo superficial es bajo."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 10′",
+          "detalle": "Valor aproximado; la extensión aparente depende del contraste y de la longitud de onda."
+        },
+        {
+          "nombre": "Identificadores",
+          "valor": "Caldwell 4 · VdB 139",
+          "detalle": "También se conoce como Nebulosa Iris."
+        }
+      ],
+      "estructura": "NGC 7023, conocida como Nebulosa Iris, es una nebulosa de reflexión en la constelación de Cefeo. El polvo interestelar dispersa la luz de estrellas jóvenes cercanas y produce el característico aspecto azulado en imágenes de luz visible. En torno a la región iluminada se extienden nubes de polvo más oscuras, que forman un contraste marcado con la nebulosidad brillante.",
+      "fisica": "El mecanismo dominante de la emisión óptica visible es la dispersión de la luz estelar por granos de polvo. La radiación de las estrellas jóvenes también modifica la química y la temperatura del material circundante, dando lugar a una región de fotodisociación que se estudia especialmente en el infrarrojo.",
+      "entorno": "La nebulosa se encuentra en una región de formación estelar de Cefeo. SIMBAD identifica NGC 7023 como un cúmulo abierto y recoge varios identificadores asociados, entre ellos la designación popular Iris Nebula y VdB 139. La descripción de la región depende del catálogo y del componente observado.",
+      "interes": "NGC 7023 es un laboratorio para estudiar la interacción entre radiación estelar y polvo interestelar. Su estructura permite analizar la dispersión de la luz, las propiedades de los granos de polvo y la evolución del material en regiones iluminadas por estrellas jóvenes.",
+      "observacion": "La Nebulosa Iris se localiza en Cefeo. Aunque su magnitud integrada puede parecer favorable, gran parte de su estructura es nebulosa difusa y de bajo brillo superficial. Un cielo oscuro y una integración prolongada ayudan a registrar tanto la zona azul iluminada como las nubes oscuras que la rodean.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "450 min",
+        "sesiones": "3 noches",
+        "fechas": "1, 2 y 5 de noviembre de 2026",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada durante tres noches."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NGC 7023",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NGC+7023",
+          "nota": "Coordenadas ICRS J2000, coordenadas galácticas e identificadores del objeto."
+        },
+        {
+          "autores": "OpenNGC / Mattia Verga",
+          "titulo": "OpenNGC catalogue",
+          "publicacion": "Catálogo NGC/IC, licencia CC BY-SA 4.0",
+          "url": "https://github.com/mattiaverga/OpenNGC",
+          "nota": "Datos de catálogo complementarios para identificación y clasificación."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=NGC+7023",
+        "opengc": "https://github.com/mattiaverga/OpenNGC"
       }
     },
     {
-      "objeto": "NGC 869/884",
+      "id": "NGC 869/884",
+      "aliases": [
+        "NGC 869",
+        "NGC869",
+        "NGC 884",
+        "NGC884",
+        "Caldwell 14",
+        "C 14",
+        "C14",
+        "Cúmulo Doble de Perseo",
+        "Cúmulo Doble",
+        "Double Cluster",
+        "h Persei",
+        "χ Persei",
+        "h y χ Persei",
+        "h and chi Per"
+      ],
       "nombre": "Cúmulo Doble de Perseo",
-      "titulo": "NGC 869 y NGC 884 — Cúmulo Doble de Perseo",
       "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC0869_S50P_30-10-2026_87m_final_v1_web.jpg",
-      "alt": "Fotografía del Cúmulo Doble de Perseo, NGC 869 y NGC 884, realizada con Seestar S50 Pro",
-      "telescopio": "Seestar S50 Pro",
-      "exposicion": "87 min",
-      "sesiones": "1 noche",
-      "fechas": "30 de octubre de 2026",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 35.125,
-        "dec": 57.133333,
-        "raTexto": "02h 20m 30s",
-        "decTexto": "+57° 08′ 00″",
-        "constelacion": "Perseus",
-        "constelacionEs": "Perseo"
+      "tipo": "Pareja de cúmulos abiertos jóvenes: NGC 869 (h Persei) y NGC 884 (χ Persei).",
+      "constelacion": "Perseus (Perseo)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "02h 20m 30s",
+        "declinacion": "+57° 08′ 00″",
+        "ascension_recta_grados": 35.125,
+        "declinacion_grados": 57.133333,
+        "longitud_galactica": "l ≈ 134.8226°",
+        "latitud_galactica": "b ≈ −3.6680°"
+      },
+      "parametros": [
+        {
+          "nombre": "Naturaleza",
+          "valor": "Dos cúmulos abiertos",
+          "detalle": "NGC 869 también se conoce como h Persei y NGC 884 como χ Persei."
+        },
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 7.500 años luz",
+          "detalle": "Valor aproximado para el sistema; las distancias individuales publicadas varían según el catálogo y el método."
+        },
+        {
+          "nombre": "Tamaño angular conjunto",
+          "valor": "≈ 60′ × 30′",
+          "detalle": "Extensión aproximada del campo que ocupan ambos cúmulos; depende de los límites estelares considerados."
+        },
+        {
+          "nombre": "Edad",
+          "valor": "≈ 12–14 millones de años",
+          "detalle": "Estimación aproximada para los dos cúmulos jóvenes; las edades individuales dependen del análisis."
+        },
+        {
+          "nombre": "Designación adicional",
+          "valor": "Caldwell 14",
+          "detalle": "El Cúmulo Doble aparece como un único objeto en el catálogo Caldwell."
+        }
+      ],
+      "estructura": "El Cúmulo Doble de Perseo está formado por dos concentraciones estelares abiertas y jóvenes, NGC 869 (h Persei) y NGC 884 (χ Persei). En el cielo aparecen muy próximos y sus campos estelares se contemplan conjuntamente. Ambos contienen numerosas estrellas calientes, azuladas y luminosas, junto con estrellas de otros tipos y colores que enriquecen el contraste.",
+      "fisica": "Los dos cúmulos son asociaciones estelares jóvenes cuyos miembros se formaron en una misma región general de formación estelar. Sus estrellas masivas y calientes dominan buena parte de la luminosidad visible. El estudio de sus poblaciones permite investigar la evolución temprana de cúmulos abiertos, la distribución de masas estelares y las diferencias entre dos agrupaciones cercanas en edad y espacio.",
+      "entorno": "El sistema se encuentra en la constelación de Perseo y forma parte de la región asociada a Perseus OB1. Aunque los cúmulos se proyectan muy cerca uno del otro, son dos agrupaciones diferenciadas, con centros y propiedades propias.",
+      "interes": "Es uno de los campos de cúmulos abiertos dobles más destacados del cielo boreal. Su observación conjunta permite comparar dos poblaciones estelares jóvenes en un mismo encuadre y apreciar la riqueza de estrellas de distintos brillos y colores.",
+      "observacion": "El Cúmulo Doble se localiza en Perseo, cerca de la frontera con Casiopea. Es visible a simple vista desde cielos oscuros y resulta especialmente atractivo con prismáticos o telescopios de campo amplio. Para fotografiar ambos cúmulos conviene encuadrar con un campo suficientemente generoso para incluir sus dos concentraciones y el entorno estelar.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "87 min",
+        "sesiones": "1 noche",
+        "fechas": "30 de octubre de 2026",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo del Cúmulo Doble de Perseo, NGC 869 y NGC 884."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NAME NGC 869/884",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=NAME+NGC+869%2F884",
+          "nota": "Identificación del sistema y coordenadas ICRS J2000 del centro conjunto."
+        },
+        {
+          "autores": "NOIRLab / NSF / AURA",
+          "titulo": "The Double Cluster: h and chi Persei",
+          "publicacion": "NOIRLab Image Archive",
+          "url": "https://www.astropix.org/image/noirlab/noao-hcper",
+          "nota": "Contexto observacional, identificación de NGC 869 y NGC 884 y posición del campo."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=NAME+NGC+869%2F884",
+        "noirlab": "https://www.astropix.org/image/noirlab/noao-hcper"
       }
     },
     {
-      "objeto": "SH2-115",
+      "id": "SH2-115",
+      "aliases": [
+        "Sh 2-115",
+        "Sharpless 115",
+        "LBN 357",
+        "3C 416.1"
+      ],
       "nombre": "Nebulosa de emisión SH2-115",
-      "titulo": "SH2-115 — Nebulosa de emisión",
-      "catalogo": "SH",
-      "imagen": "./assets/fotos/SH/SH2-115_S50_09-07-2026_04h20m_final_web.jpg",
-      "alt": "Fotografía de la nebulosa de emisión SH2-115 realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "260 min",
-      "sesiones": "1 noche",
-      "fechas": "9 de julio de 2026",
-      "lugar": "Ribas de la Valduerna",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 308.758333,
-        "dec": 47.04,
-        "raTexto": "20h 35m 02s",
-        "decTexto": "+47° 02′ 24″",
-        "constelacion": "Cygnus",
-        "constelacionEs": "Cisne"
+      "catalogo": "Sharpless",
+      "tipo": "Nebulosa de emisión y región H II.",
+      "constelacion": "Cygnus (Cisne)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "20h 35m 02.0s",
+        "declinacion": "+47° 02′ 24″",
+        "ascension_recta_grados": 308.758333,
+        "declinacion_grados": 47.04,
+        "longitud_galactica": "l = 85.0164°",
+        "latitud_galactica": "b = +3.9443°"
+      },
+      "parametros": [
+        {
+          "nombre": "Naturaleza",
+          "valor": "Región H II",
+          "detalle": "Nube de gas ionizado que emite radiación, catalogada como región H II en SIMBAD."
+        },
+        {
+          "nombre": "Tipo de nebulosa",
+          "valor": "Nebulosa de emisión",
+          "detalle": "Su brillo se debe principalmente a la emisión del gas ionizado."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 50′",
+          "detalle": "Diámetro aproximado recogido en catálogos de observación; el límite aparente depende de la sensibilidad y del filtro."
+        },
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 2,3–3,0 kpc",
+          "detalle": "Estimaciones publicadas no idénticas; se ofrece como intervalo orientativo, no como una distancia de precisión."
+        },
+        {
+          "nombre": "Otros identificadores",
+          "valor": "LBN 357 · 3C 416.1",
+          "detalle": "Designaciones alternativas recogidas en bases de datos astronómicas."
+        }
+      ],
+      "estructura": "SH2-115 es una región H II situada en la constelación del Cisne. Está formada por gas interestelar ionizado y se observa como una nebulosa de emisión extensa. La región se encuentra asociada al cúmulo estelar Berkeley 90, cuyas estrellas jóvenes y calientes contribuyen a ionizar el gas circundante.",
+      "fisica": "La radiación ultravioleta de estrellas masivas ioniza el hidrógeno del medio interestelar. Cuando los electrones se recombinan con los protones y el gas experimenta transiciones atómicas, se producen líneas de emisión, entre ellas H-alfa. La morfología observada refleja la distribución del gas, el polvo y las fuentes de ionización de la región.",
+      "entorno": "SH2-115 forma parte de un complejo de formación estelar en el Cisne. En la región se encuentra el cúmulo abierto Berkeley 90, asociado a estrellas de tipo O que proporcionan una fuente energética importante para la ionización de la nebulosa. En el mismo campo amplio puede aparecer la nebulosa planetaria Abell 71 (SH2-116), que es un objeto distinto.",
+      "interes": "Esta región permite estudiar la interacción entre estrellas masivas jóvenes y el medio interestelar. La combinación de emisión H-alfa, polvo y cúmulos estelares ofrece información sobre la estructura de las regiones H II y los procesos de formación estelar.",
+      "observacion": "SH2-115 se localiza en el Cisne, en una zona rica en nebulosas y campos estelares. Es un objeto extenso y de bajo brillo superficial, por lo que resulta adecuado para fotografía de cielo profundo con filtros de banda estrecha, especialmente H-alfa. Conviene distinguirla de la pequeña nebulosa planetaria Abell 71 (SH2-116), situada en sus proximidades aparentes.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "260 min",
+        "sesiones": "1 noche",
+        "fechas": "9 de julio de 2026",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía de AstRoo realizada durante una sesión."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: Sh2-115",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=Sh2-115",
+          "nota": "Tipo de objeto, coordenadas ICRS J2000, coordenadas galácticas e identificadores alternativos."
+        },
+        {
+          "autores": "The Sharpless Observing Atlas",
+          "titulo": "Sh 2-115 in Cygnus",
+          "publicacion": "Sharpless Observing Atlas",
+          "url": "https://www.astromaster.org/oggetti/sharpless_data/Sharpless_r.pdf",
+          "nota": "Tamaño angular aproximado y contexto de la región de formación estelar asociada a Berkeley 90."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=Sh2-115",
+        "sharpless_atlas": "https://www.astromaster.org/oggetti/sharpless_data/Sharpless_r.pdf"
       }
     },
     {
-      "objeto": "IC 342",
+      "id": "IC 342",
+      "aliases": [
+        "IC342",
+        "UGC 2847",
+        "LEDA 13826",
+        "Galaxia Oculta",
+        "Hidden Galaxy"
+      ],
       "nombre": "Galaxia Oculta",
-      "titulo": "IC 342 — Galaxia Oculta",
       "catalogo": "IC",
-      "imagen": "./assets/fotos/IC/IC0342_S50_25-12-2024_100m_final_web.jpg",
-      "alt": "Fotografía de IC 342, la Galaxia Oculta, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "100 min",
-      "sesiones": "1 noche",
-      "fechas": "25 de diciembre de 2024",
-      "lugar": "Ribas de la Valduerna",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 56.7021417,
-        "dec": 68.0961056,
-        "raTexto": "03h 46m 48.514s",
-        "decTexto": "+68° 05′ 45.98″",
-        "constelacion": "Camelopardalis",
-        "constelacionEs": "Jirafa"
+      "tipo": "Galaxia espiral de tipo Sc.",
+      "constelacion": "Camelopardalis (Jirafa)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "03h 46m 48.514s",
+        "declinacion": "+68° 05′ 45.98″",
+        "ascension_recta_grados": 56.7021417,
+        "declinacion_grados": 68.0961056,
+        "longitud_galactica": "l = 138.172582°",
+        "latitud_galactica": "b = +10.579855°"
+      },
+      "parametros": [
+        {
+          "nombre": "Tipo morfológico",
+          "valor": "Sc",
+          "detalle": "Clasificación morfológica recopilada por SIMBAD."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "21.88′ × 20.89′",
+          "detalle": "Dimensiones ópticas recogidas en SIMBAD; el tamaño aparente depende del límite de brillo utilizado."
+        },
+        {
+          "nombre": "Velocidad radial",
+          "valor": "≈ 30 km/s",
+          "detalle": "Valor heliocéntrico aproximado recopilado por SIMBAD."
+        },
+        {
+          "nombre": "Otros identificadores",
+          "valor": "UGC 2847 · LEDA 13826",
+          "detalle": "Designaciones alternativas presentes en los catálogos astronómicos."
+        }
+      ],
+      "estructura": "IC 342 es una galaxia espiral de tipo tardío situada en la constelación de la Jirafa. Presenta un disco con brazos espirales y regiones de formación estelar. Su posición próxima al plano galáctico hace que su luz llegue a nosotros atravesando una cantidad importante de polvo y estrellas de la Vía Láctea.",
+      "fisica": "La absorción y el enrojecimiento producidos por el polvo de nuestra propia galaxia dificultan el estudio de IC 342 en luz visible. A pesar de ese oscurecimiento, la galaxia es un objeto importante para investigar la estructura de las galaxias espirales y los procesos de formación estelar.",
+      "entorno": "IC 342 es la galaxia más brillante del grupo de galaxias que lleva su nombre. Se encuentra en una región del cielo cercana al plano de la Vía Láctea, circunstancia que explica su denominación popular de Galaxia Oculta.",
+      "interes": "IC 342 constituye un ejemplo destacado de galaxia espiral cuyo estudio óptico está condicionado por la extinción interestelar de la Vía Láctea. Las observaciones en infrarrojo y otras longitudes de onda permiten estudiar regiones que quedan parcialmente ocultas en luz visible.",
+      "observacion": "Se localiza en la constelación de la Jirafa, cerca del límite con Casiopea y Perseo. Aunque su tamaño angular es considerable, el oscurecimiento causado por el polvo galáctico reduce su contraste visual y fotográfico.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "100 min",
+        "sesiones": "1 noche",
+        "fechas": "25 de diciembre de 2024",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía de AstRoo realizada durante una sesión."
+      },
+      "referencias": [
+        {
+          "autores": "CDS / SIMBAD",
+          "titulo": "SIMBAD Astronomical Database: IC 342",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC342",
+          "nota": "Coordenadas ICRS J2000, coordenadas galácticas, clasificación morfológica, tamaño angular e identificadores."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC342"
       }
     },
     {
-      "objeto": "NGC 5033",
-      "nombre": "Galaxia espiral de Canes Venatici",
-      "titulo": "NGC 5033 — Galaxia espiral",
+      "id": "NGC 5033",
+      "aliases": [
+        "NGC5033",
+        "UGC 8307",
+        "PGC 45948"
+      ],
+      "nombre": "NGC 5033 — Galaxia espiral",
       "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC5033_S50_31-03-2025_80m_final_web.jpg",
-      "alt": "Fotografía de la galaxia NGC 5033 realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "80 min",
-      "sesiones": "1 noche",
-      "fechas": "31 de marzo de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 198.36472916666668,
-        "dec": 36.593650000000004,
-        "raTexto": "13h 13m 27.535s",
-        "decTexto": "+36° 35′ 37.14″",
-        "constelacion": "Canes Venatici",
-        "constelacionEs": "Perros de Caza"
+      "tipo": "Galaxia espiral (SA(s)c), clasificada como galaxia Seyfert 2 por su núcleo activo.",
+      "constelacion": "Canes Venatici (Perros de Caza)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "13h 13m 27.535s",
+        "declinacion": "+36° 35′ 37.14″",
+        "longitud_galactica": "l = 98.0585°",
+        "latitud_galactica": "b = +79.4480°",
+        "ascension_recta_grados": 198.36472916666668,
+        "declinacion_grados": 36.593650000000004
+      },
+      "parametros": [
+        {
+          "nombre": "Tipo de galaxia",
+          "valor": "SA(s)c / Seyfert 2",
+          "detalle": "Clasificación morfológica de galaxia espiral y clasificación nuclear Seyfert 2 según los registros de SIMBAD."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 6.29′ × 2.80′",
+          "detalle": "Dimensiones ópticas catalogadas; dependen de la banda y del límite isofotal."
+        },
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 19.5 Mpc",
+          "detalle": "Valor recopilado en SIMBAD a partir de una estimación Tully–Fisher, con incertidumbre publicada de −4.4/+4.4 Mpc."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 64 millones de años luz",
+          "detalle": "Conversión aproximada de 19.5 Mpc; la incertidumbre de la distancia es considerable."
+        },
+        {
+          "nombre": "Corrimiento al rojo",
+          "valor": "z ≈ 0.002763",
+          "detalle": "Valor espectroscópico recopilado por SIMBAD; para una galaxia relativamente cercana, la velocidad peculiar puede ser relevante."
+        }
+      ],
+      "estructura": "NGC 5033 es una galaxia espiral vista con una inclinación apreciable, cuyo disco muestra brazos espirales y una región central relativamente brillante. Su clasificación como Seyfert 2 indica la presencia de un núcleo galáctico activo cuyo espectro presenta las características de esta clase.",
+      "fisica": "La actividad Seyfert se asocia a la acreción de materia sobre un agujero negro supermasivo en el núcleo. La radiación emitida por el entorno de acreción ioniza el gas circundante y produce líneas de emisión características. La clasificación Seyfert 2 describe las propiedades observadas del núcleo y no implica que toda la emisión de la galaxia esté dominada por el núcleo activo.",
+      "entorno": "NGC 5033 se encuentra en la constelación de Canes Venatici (Perros de Caza), en una región del cielo próxima a la Osa Mayor. Es una galaxia relativamente aislada en comparación con grandes sistemas de cúmulos, aunque su entorno y posibles interacciones se estudian mediante observaciones de su disco y del gas.",
+      "interes": "NGC 5033 resulta interesante por combinar una estructura espiral cercana y observable con un núcleo galáctico activo de tipo Seyfert 2. Su estudio permite investigar conjuntamente la dinámica del disco, el gas interestelar y los procesos de acreción que alimentan la actividad nuclear.",
+      "observacion": "Con una extensión angular de varios minutos de arco y una magnitud integrada cercana a la undécima, NGC 5033 es un objetivo adecuado para telescopios de aficionado. En fotografía conviene buscar un buen equilibrio entre la señal del núcleo y el bajo brillo superficial de las regiones externas del disco.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "80 min",
+        "sesiones": "1 noche",
+        "fechas": "31 de marzo de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada durante una sesión. Los datos de captura proceden del catálogo fotográfico de la web."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NGC 5033",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=NGC+5033",
+          "nota": "Coordenadas ICRS/J2000, clasificación Seyfert 2, tamaño angular y datos recopilados de distancia y corrimiento al rojo."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=NGC+5033"
       }
     },
     {
-      "objeto": "Auroras boreales",
-      "nombre": "Auroras boreales de Tromsø",
-      "titulo": "Auroras boreales — Tromsø, Noruega",
-      "catalogo": "Otros",
-      "imagen": "./assets/fotos/Otras/Roo_aurora_firma_web.jpg",
-      "alt": "Fotografía de auroras boreales en Tromsø, Noruega, del 21 al 26 de enero de 2026",
-      "fechas": "Del 21 al 26 de enero de 2026",
-      "lugar": "Tromsø, Noruega",
-      "notas": "",
-      "publicada": true
+      "id": "M2",
+      "aliases": [
+        "M 2",
+        "Messier 2",
+        "NGC 7089",
+        "C 2130-010",
+        "GCl 121"
+      ],
+      "nombre": "Cúmulo globular M2",
+      "catalogo": "Messier",
+      "tipo": "Cúmulo globular (GlC); clase de concentración II",
+      "constelacion": "Aquarius (Acuario)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "21h 33m 27.02s",
+        "declinacion": "−00° 49′ 23.7″",
+        "longitud_galactica": "l = 53.37088°",
+        "latitud_galactica": "b = −35.76976°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 37.000 años luz",
+          "detalle": "Valor redondeado publicado por NASA; las determinaciones de distancia pueden variar según el método y los datos adoptados."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "V ≈ 6.25 mag",
+          "detalle": "Valor fotométrico recopilado por SIMBAD; NASA publica 6.3 mag."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "12.9′",
+          "detalle": "Diámetro angular catalogado en SIMBAD; otras fuentes usan límites aparentes algo mayores."
+        },
+        {
+          "nombre": "Diámetro físico",
+          "valor": "> 150 años luz",
+          "detalle": "NASA indica un diámetro superior a 150 años luz."
+        },
+        {
+          "nombre": "Velocidad radial",
+          "valor": "−3.6 ± 0.3 km s⁻¹",
+          "detalle": "Valor espectroscópico recopilado por SIMBAD; el signo negativo indica aproximación en la convención heliocéntrica."
+        },
+        {
+          "nombre": "Corrimiento al rojo",
+          "valor": "z = −0.000012 ± 0.000001",
+          "detalle": "Valor espectroscópico recopilado por SIMBAD."
+        }
+      ],
+      "estructura": "M2 (NGC 7089) es un cúmulo globular compacto y muy concentrado, formado por una población antigua de estrellas ligadas gravitatoriamente. Su estructura presenta una fuerte concentración central y una envoltura estelar extensa. Está clasificado como cúmulo globular de clase de concentración II, correspondiente a una concentración central muy elevada.",
+      "fisica": "Los cúmulos globulares son sistemas estelares antiguos que orbitan en el halo de la Vía Láctea. En M2 se han identificado más de 150.000 estrellas según la descripción de NASA/ESA/Hubble. Su población estelar permite estudiar la evolución de estrellas envejecidas y la dinámica de sistemas estelares densos. La abundancia de elementos pesados es inferior a la solar, característica habitual de los cúmulos globulares.",
+      "entorno": "M2 se encuentra en la constelación de Acuario, en el halo de la Vía Láctea. Su posición está aproximadamente cinco grados al norte de β Aquarii (Sadalsuud), una referencia útil para localizarlo visualmente.",
+      "interes": "M2 es uno de los cúmulos globulares más destacados del cielo boreal y uno de los más ricos y concentrados. Fue descubierto por Jean-Dominique Maraldi en 1746 mientras observaba un cometa; Charles Messier lo incorporó posteriormente a su catálogo. Las imágenes del telescopio espacial Hubble muestran la gran densidad estelar de su región central.",
+      "observacion": "Con una magnitud integrada cercana a 6.3, M2 está en el límite de visibilidad a simple vista bajo cielos excepcionalmente oscuros. Con prismáticos aparece como una pequeña condensación nebulosa; un telescopio permite apreciar mejor su concentración central, mientras que la resolución de estrellas individuales requiere mayor abertura y buenas condiciones atmosféricas. Es un objeto favorable para observar desde el hemisferio norte durante los meses de verano y otoño.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "30 min",
+        "sesiones": "1 sesión",
+        "fechas": "14 de septiembre de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo del cúmulo globular Messier 2."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 2 (NGC 7089)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=M+2",
+          "nota": "Tipo de objeto, identificadores, coordenadas ICRS, tamaño angular, fotometría y velocidad radial."
+        },
+        {
+          "autores": "NASA / ESA / STScI",
+          "titulo": "Messier 2",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-2/",
+          "nota": "Distancia aproximada, magnitud aparente, constelación, diámetro y población estelar."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-basic?Ident=M+2",
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-2/"
+      }
     },
     {
-      "objeto": "Auroras boreales",
-      "nombre": "Auroras boreales — Tromsø",
-      "titulo": "Auroras boreales — Tromsø, Noruega",
-      "catalogo": "Otros",
-      "imagen": "./assets/fotos/Otras/IMG_1197_web.jpg",
-      "alt": "Fotografía de auroras boreales en Tromsø, Noruega",
-      "fechas": "Del 21 al 26 de enero de 2026",
-      "lugar": "Tromsø, Noruega",
-      "notas": ""
-    },
-    {
-      "objeto": "Auroras boreales",
-      "nombre": "Auroras boreales — Tromsø",
-      "titulo": "Auroras boreales — Tromsø, Noruega",
-      "catalogo": "Otros",
-      "imagen": "./assets/fotos/Otras/IMG_1467_web.jpg",
-      "alt": "Fotografía de auroras boreales en Tromsø, Noruega, del 21 al 26 de enero de 2026",
-      "fechas": "Del 21 al 26 de enero de 2026",
-      "lugar": "Tromsø, Noruega",
-      "notas": ""
-    },
-    {
-      "objeto": "Auroras boreales",
-      "nombre": "Auroras boreales — Kilpisjärvi",
-      "titulo": "Auroras boreales — Kilpisjärvi, Finlandia",
-      "catalogo": "Otros",
-      "imagen": "./assets/fotos/Otras/Roo_Aurora_Carretera_firma.jpg",
-      "alt": "Fotografía de auroras boreales en Kilpisjärvi, Finlandia, del 21 al 26 de enero de 2026",
-      "fechas": "Del 21 al 26 de enero de 2026",
-      "lugar": "Kilpisjärvi, Finlandia",
-      "notas": ""
-    },
-    {
-      "objeto": "Auroras boreales",
-      "nombre": "Auroras Boreales a 25 grados bajo cero",
-      "titulo": "Auroras Boreales a 25 grados bajo cero",
-      "catalogo": "Otros",
-      "imagen": "./assets/fotos/Otras/Roo_Aurora_1_firma_web.jpg",
-      "alt": "Fotografía de auroras boreales cerca de Tromso del 21 al 26 de enero de 2026",
-      "fechas": "Del 21 al 26 de enero de 2026",
-      "lugar": "Tromso",
-      "notas": ""
-    },
-    {
-      "objeto": "NGC 6960",
-      "nombre": "Nebulosa del Velo (Escoba de la Bruja)",
-      "titulo": "NGC 6960 — Nebulosa del Velo",
+      "id": "NGC 6960",
+      "aliases": [
+        "NGC6960",
+        "Nebulosa del Velo",
+        "Veil Nebula",
+        "Escoba de la Bruja",
+        "Western Veil Nebula",
+        "Caldwell 34",
+        "C 34",
+        "Cygnus Loop"
+      ],
+      "nombre": "Nebulosa del Velo (NGC 6960)",
       "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC6960_S50_27-06-2025_220m_MOS_final_web.jpg",
-      "alt": "Fotografía de NGC 6960, la Nebulosa del Velo, realizada con Seestar S50 mediante mosaico",
-      "telescopio": "Seestar S50",
-      "exposicion": "220 min",
-      "sesiones": "1 sesión",
-      "fechas": "27 de junio de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 311.408333,
-        "dec": 30.708333,
-        "raTexto": "20h 45m 38s",
-        "decTexto": "+30° 42′ 30″",
-        "constelacion": "Cygnus",
-        "constelacionEs": "Cisne"
+      "tipo": "Remanente de supernova; nebulosa filamentaria de emisión",
+      "constelacion": "Cygnus (Cisne)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "20h 45m 38.0s",
+        "declinacion": "+30° 42′ 30″",
+        "longitud_galactica": "l = 73.2920°",
+        "latitud_galactica": "b = −7.6335°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 2.100 años luz (≈ 640 pc)",
+          "detalle": "Distancia publicada por NASA para el complejo de la Nebulosa del Velo; las estimaciones pueden variar según el método."
+        },
+        {
+          "nombre": "Tamaño del complejo",
+          "valor": "≈ 110 años luz",
+          "detalle": "Extensión aproximada del conjunto del Velo/Cygnus Loop, no solo del filamento NGC 6960."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Remanente de supernova",
+          "detalle": "Gas interestelar calentado y excitado por las ondas de choque de la explosión estelar."
+        },
+        {
+          "nombre": "Edad aproximada de la explosión",
+          "valor": "≈ 8.000 años",
+          "detalle": "Estimación divulgada por NASA para la supernova que originó el complejo."
+        }
+      ],
+      "estructura": "NGC 6960 es la parte occidental del gran remanente de supernova conocido como Nebulosa del Velo o Cygnus Loop. Su aspecto característico está formado por filamentos finos y curvados de gas, producidos cuando la onda expansiva de la supernova avanza e interactúa con el medio interestelar. El conjunto incluye otras regiones brillantes, como NGC 6992 y NGC 6995.",
+      "fisica": "La emisión procede del gas interestelar que ha sido calentado y excitado por el frente de choque. Diferentes especies químicas y estados de ionización producen líneas de emisión características: hidrógeno en H-alfa, oxígeno doblemente ionizado ([O III]) y azufre ionizado ([S II]). La apariencia filamentaria se debe a la geometría de la onda de choque y a su interacción con zonas de distinta densidad.",
+      "entorno": "El remanente se encuentra en la constelación del Cisne, dentro del plano de la Vía Láctea. NGC 6960 constituye el tramo occidental del Cygnus Loop; la estrella 52 Cygni aparece proyectada sobre esta zona y sirve como referencia visual para localizar la nebulosa, aunque no forma parte física del remanente.",
+      "interes": "La Nebulosa del Velo permite estudiar la evolución de los remanentes de supernova y cómo las explosiones estelares enriquecen y modifican el medio interestelar. Sus filamentos muestran con gran detalle la interacción entre ondas de choque, gas y campos magnéticos. La comparación de imágenes tomadas en distintas épocas también permite investigar la expansión del remanente.",
+      "observacion": "NGC 6960 tiene un brillo superficial bajo y una extensión considerable, por lo que se beneficia de cielos oscuros y de filtros de banda estrecha o de rechazo de contaminación lumínica. Es una nebulosa especialmente adecuada para encuadres amplios y mosaicos. En visual, un filtro O III suele mejorar notablemente el contraste de sus filamentos.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "220 min",
+        "sesiones": "1 sesión",
+        "fechas": "27 de junio de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada mediante mosaico."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NGC 6960",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=NGC+6960",
+          "nota": "Tipo de objeto, identificadores y coordenadas ICRS J2000."
+        },
+        {
+          "autores": "NASA / ESA / Hubble Heritage Team",
+          "titulo": "The Veil Nebula, NGC 6960",
+          "publicacion": "NASA Science",
+          "url": "https://science.nasa.gov/asset/hubble/the-veil-nebula-ngc-6960/",
+          "nota": "Distancia aproximada, tamaño del complejo, edad estimada y explicación de los filamentos y emisiones."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=NGC+6960",
+        "nasa": "https://science.nasa.gov/asset/hubble/the-veil-nebula-ngc-6960/"
       }
     },
     {
-      "objeto": "M3",
+      "id": "M3",
+      "aliases": [
+        "M 3",
+        "Messier 3",
+        "NGC 5272",
+        "GCl 25",
+        "Cúmulo globular M3"
+      ],
       "nombre": "Cúmulo globular M3",
-      "titulo": "M3 — Cúmulo globular",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M003_S50_28-05-2025_30m_final_web.jpg",
-      "alt": "Fotografía de M3, cúmulo globular en la constelación de Canes Venatici, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "30 min",
-      "sesiones": "1 sesión",
-      "fechas": "28 de mayo de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 205.548417,
-        "dec": 28.377278,
-        "raTexto": "13h 42m 11.62s",
-        "decTexto": "+28° 22′ 38.2″",
-        "constelacion": "Canes Venatici",
-        "constelacionEs": "Perros de Caza"
+      "tipo": "Cúmulo globular (clase de concentración VI)",
+      "constelacion": "Canes Venatici (Perros de Caza)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "13h 42m 11.62s",
+        "declinacion": "+28° 22′ 38.2″",
+        "ascension_recta_grados": 205.548417,
+        "declinacion_grados": 28.377278,
+        "longitud_galactica": "l = 42.21695°",
+        "latitud_galactica": "b = +78.70685°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 10.4 kpc",
+          "detalle": "Equivalente a unos 34 000 años luz; valor divulgativo de referencia."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 34 000 años luz",
+          "detalle": "Valor publicado por NASA para el cúmulo."
+        },
+        {
+          "nombre": "Magnitud aparente integrada V",
+          "valor": "6.39 mag",
+          "detalle": "Fotometría recopilada por SIMBAD; NASA ofrece el valor redondeado de 6.2 mag."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "16.2′",
+          "detalle": "Diámetro angular catalogado por SIMBAD; otras fuentes redondean la extensión a unos 18′."
+        },
+        {
+          "nombre": "Población estelar",
+          "valor": "Más de 500 000 estrellas",
+          "detalle": "Estimación divulgativa recogida por NASA."
+        },
+        {
+          "nombre": "Velocidad radial heliocéntrica",
+          "valor": "−147.2 ± 0.2 km s⁻¹",
+          "detalle": "Valor espectroscópico recopilado por SIMBAD; el signo negativo indica aproximación en esta convención."
+        }
+      ],
+      "estructura": "M3 (NGC 5272) es un cúmulo globular compacto y rico en estrellas, formado por una población estelar antigua ligada gravitacionalmente. Su concentración central es moderada —clase VI en la clasificación de Shapley–Sawyer— y su halo se extiende varios minutos de arco. Como en otros cúmulos globulares, las estrellas están distribuidas en una estructura aproximadamente esférica y la densidad aumenta hacia el centro.",
+      "fisica": "La población de M3 está dominada por estrellas viejas y pobres en metales, evolucionadas a partir de una población formada hace muchos miles de millones de años. Su diagrama color-magnitud muestra una rama horizontal bien poblada y una secuencia de gigantes rojas. El cúmulo contiene numerosas estrellas variables, especialmente variables RR Lyrae, que resultan útiles para estudiar la población estelar y calibrar escalas de distancia.",
+      "entorno": "M3 se encuentra en la constelación boreal de Canes Venatici, en una dirección de alta latitud galáctica. Su posición, lejos del plano de la Vía Láctea, reduce la confusión con los campos estelares y el polvo del disco galáctico. Está catalogado también como NGC 5272 y GCl 25.",
+      "interes": "M3 es uno de los cúmulos globulares clásicos para estudiar evolución estelar, poblaciones antiguas y estrellas variables. NASA destaca que alberga más de 500 000 estrellas y al menos 274 variables. Las variables RR Lyrae de M3 permiten investigar la estructura y evolución del cúmulo y sirven como trazadores de distancia.",
+      "observacion": "M3 tiene una magnitud integrada cercana a 6.4 y un diámetro angular de unos 16 minutos de arco. Puede localizarse con prismáticos bajo cielos oscuros, aunque para resolver estrellas individuales conviene utilizar telescopios de mayor abertura y aumentos moderados o altos. En fotografía de campo amplio aparece como una concentración compacta y luminosa; la resolución del núcleo depende de la escala de imagen, la calidad del cielo y el tratamiento de las estrellas.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "30 min",
+        "sesiones": "1 sesión",
+        "fechas": "28 de mayo de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Datos de captura facilitados por el autor."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 3",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Messier+3",
+          "nota": "Identificadores, coordenadas ICRS/J2000, coordenadas galácticas, tamaño angular, fotometría y velocidad radial."
+        },
+        {
+          "autores": "NASA / ESA",
+          "titulo": "Messier 3",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-3/",
+          "nota": "Distancia aproximada, magnitud, constelación, población estelar y variables del cúmulo."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Messier+3",
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-3/"
       }
     },
     {
-      "objeto": "M4",
+      "id": "M4",
+      "aliases": [
+        "M 4",
+        "Messier 4",
+        "NGC 6121",
+        "Cúmulo del Cangrejo",
+        "Globular Cluster M4"
+      ],
       "nombre": "Cúmulo globular M4",
-      "titulo": "M4 — Cúmulo globular",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M004_S50_17-06-2025_.90m_final_web.jpg",
-      "alt": "Fotografía de M4, cúmulo globular NGC 6121 en la constelación de Scorpius, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "90 min",
-      "sesiones": "1 sesión",
-      "fechas": "17 de junio de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 245.89675,
-        "dec": -26.52575,
-        "raTexto": "16h 23m 35.22s",
-        "decTexto": "−26° 31′ 32.7″",
-        "constelacion": "Scorpius",
-        "constelacionEs": "Escorpio"
+      "tipo": "Cúmulo globular (clase de concentración IX)",
+      "constelacion": "Scorpius (Escorpio)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "16h 23m 35.22s",
+        "declinacion": "−26° 31′ 32.7″",
+        "ascension_recta_grados": 245.89675,
+        "declinacion_grados": -26.52575,
+        "longitud_galactica": "l = 350.97293°",
+        "latitud_galactica": "b = +15.97218°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 2.2 kpc",
+          "detalle": "Distancia de referencia equivalente a unos 7 200 años luz; las determinaciones pueden variar según el método."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 7 200 años luz",
+          "detalle": "Valor de referencia publicado por ESO para el cúmulo globular M4."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "≈ 5.6–5.9 mag",
+          "detalle": "Los catálogos y fuentes divulgativas ofrecen valores ligeramente distintos según la banda y la compilación."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 26.3′",
+          "detalle": "Diámetro angular catalogado por SIMBAD; la extensión visible depende del límite superficial adoptado."
+        },
+        {
+          "nombre": "Velocidad radial",
+          "valor": "≈ +71 km/s",
+          "detalle": "Valor heliocéntrico recopilado por SIMBAD; el signo positivo indica alejamiento en la convención habitual."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 6121",
+          "detalle": "Designación alternativa del mismo cúmulo globular."
+        }
+      ],
+      "estructura": "M4 (NGC 6121) es un cúmulo globular de la Vía Láctea situado en la constelación de Escorpio, muy próximo en el cielo a Antares. Es un sistema aproximadamente esférico formado por una población muy antigua de estrellas ligadas gravitacionalmente. Su concentración central es relativamente poco pronunciada en comparación con la de cúmulos globulares más compactos, por lo que su estructura estelar puede resolverse en imágenes de campo adecuado.",
+      "fisica": "Las estrellas de M4 están ligadas por la gravedad mutua y orbitan alrededor del centro de masa del cúmulo. La evolución dinámica incluye relajación gravitatoria, segregación de masas e interacciones estelares, procesos que modifican gradualmente su distribución interna. M4 contiene numerosas estrellas evolucionadas y variables; su proximidad lo convierte en un laboratorio útil para estudiar poblaciones estelares antiguas y la evolución dinámica de cúmulos globulares.",
+      "entorno": "M4 se encuentra en el halo galáctico, en dirección a la constelación de Escorpio, a pocos grados de Antares en el cielo. Su posición relativamente cercana y su gran tamaño angular aparente hacen que sea uno de los cúmulos globulares más destacados visualmente. La línea de visión atraviesa regiones con absorción interestelar, por lo que la extinción debe tenerse en cuenta al comparar magnitudes observadas e intrínsecas.",
+      "interes": "M4 es especialmente importante por su cercanía y por la posibilidad de resolver numerosas estrellas individuales. Los estudios fotométricos y espectroscópicos permiten investigar la edad, composición química, poblaciones múltiples, estrellas variables y evolución dinámica de un cúmulo globular. Su relativa proximidad facilita además la construcción de diagramas color-magnitud profundos y el seguimiento de movimientos propios.",
+      "observacion": "M4 es un cúmulo globular extenso y relativamente brillante, situado cerca de Antares en Escorpio. En fotografía conviene utilizar un campo que incluya el conjunto del cúmulo y permita resolver sus estrellas periféricas. Su baja declinación desde latitudes medias del hemisferio norte hace que alcance poca altura sobre el horizonte; para obtener imágenes nítidas es importante observarlo cuando culmina y evitar la turbulencia y extinción atmosférica de las capas bajas.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "90 min",
+        "sesiones": "1 sesión",
+        "fechas": "17 de junio de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada durante una sesión."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 4 (NGC 6121)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M+4",
+          "nota": "Identificadores, coordenadas ICRS/J2000, coordenadas galácticas, velocidad radial y tamaño angular."
+        },
+        {
+          "autores": "European Southern Observatory (ESO)",
+          "titulo": "Messier 4 (M4) globular cluster",
+          "publicacion": "ESO — Image and object information",
+          "url": "https://www.eso.org/public/images/m4/",
+          "nota": "Naturaleza del objeto, constelación y distancia aproximada de 5 500 años luz; otras compilaciones ofrecen distancias mayores."
+        },
+        {
+          "autores": "NASA",
+          "titulo": "Astrophotography Guide — Table 4: Catalog of Messier Objects",
+          "publicacion": "NASA",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf",
+          "nota": "Datos de catálogo para M4: tipo, constelación, coordenadas aproximadas, magnitud y tamaño angular."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M+4",
+        "eso": "https://www.eso.org/public/images/m4/",
+        "nasa": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf"
       }
     },
     {
-      "objeto": "M74",
+      "id": "M74",
+      "aliases": [
+        "M 74",
+        "Messier 74",
+        "NGC 628",
+        "UGC 1149",
+        "Galaxia Fantasma",
+        "Galaxia del Abanico",
+        "Phantom Galaxy"
+      ],
       "nombre": "Galaxia Fantasma",
-      "titulo": "M74 — Galaxia Fantasma",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M074_25-12-2024_68m_final_web.JPG.jpg",
-      "alt": "Fotografía de M74, la Galaxia Fantasma (NGC 628), realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "68 min",
-      "sesiones": "1 sesión",
-      "fechas": "25 de diciembre de 2024",
-      "lugar": "Ribas",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 24.173938,
-        "dec": 15.783641,
-        "raTexto": "01h 36m 41.745s",
-        "decTexto": "+15° 47′ 01.1″",
-        "constelacion": "Pisces",
-        "constelacionEs": "Piscis"
+      "tipo": "Galaxia espiral de gran diseño, clasificación morfológica Sc (SIMBAD)",
+      "constelacion": "Pisces (Piscis)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "01h 36m 41.745s",
+        "declinacion": "+15° 47′ 01.1″",
+        "ascension_recta_grados": 24.173938,
+        "declinacion_grados": 15.783641,
+        "longitud_galactica": "l = 138.6168°",
+        "latitud_galactica": "b = −45.7053°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 32 millones de años luz",
+          "detalle": "Valor divulgativo de NASA; las estimaciones publicadas dependen del método y de los indicadores de distancia."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "≈ 10.0 mag",
+          "detalle": "Valor indicado por NASA. La baja luminosidad superficial hace que sea más difícil de observar de lo que su magnitud integrada podría sugerir."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 6.70′ × 6.65′",
+          "detalle": "Dimensiones ópticas recopiladas por SIMBAD; el tamaño depende del límite isofotal y de la banda."
+        },
+        {
+          "nombre": "Clasificación morfológica",
+          "valor": "Sc",
+          "detalle": "Clasificación espiral de tipo tardío recogida por SIMBAD (referencia morfológica 2019MNRAS.485.1477K)."
+        },
+        {
+          "nombre": "Velocidad radial heliocéntrica",
+          "valor": "≈ +658 km/s",
+          "detalle": "Valor recopilado por SIMBAD; el corrimiento al rojo espectroscópico asociado es z ≈ 0.002197."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 628",
+          "detalle": "Designación alternativa de la misma galaxia."
+        }
+      ],
+      "estructura": "M74 (NGC 628), conocida como Galaxia Fantasma o Galaxia del Abanico, es una galaxia espiral vista casi de frente en la constelación de Piscis. Su orientación permite observar el patrón de brazos espirales que parten de la región central y se extienden por el disco. En los brazos se distinguen regiones de formación estelar y nubes de gas y polvo.",
+      "fisica": "Las regiones rosadas visibles en imágenes de alta sensibilidad corresponden a regiones H II: nubes de hidrógeno ionizado por la radiación ultravioleta de estrellas jóvenes y masivas. El disco contiene estrellas, gas y polvo; el estudio de su distribución permite investigar la formación estelar y la estructura de una galaxia espiral cercana en términos cosmológicos.",
+      "entorno": "M74 se encuentra en la constelación de Piscis y es uno de los miembros destacados del grupo de galaxias de M74. Su orientación casi frontal ofrece una vista directa de la estructura del disco, aunque su bajo brillo superficial dificulta la observación visual y el registro de las regiones externas.",
+      "interes": "M74 es un objeto de interés para estudiar la estructura de los brazos espirales, las regiones H II y la formación estelar en discos galácticos. Su aspecto casi frontal permite comparar la distribución de las regiones de formación estelar con la estructura global de la galaxia. También ha sido objetivo de observaciones en múltiples longitudes de onda, incluidas imágenes del telescopio espacial Hubble.",
+      "observacion": "M74 es conocida por su bajo brillo superficial y por ser uno de los objetos Messier más exigentes para la observación visual. Aunque su magnitud aparente integrada ronda la 10, la luz se distribuye sobre una superficie relativamente amplia. Para fotografiarla conviene disponer de un cielo oscuro, buena transparencia y suficiente tiempo de integración para registrar los brazos espirales y las regiones externas.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "68 min",
+        "sesiones": "1 sesión",
+        "fechas": "25 de diciembre de 2024",
+        "lugar": "Ribas",
+        "nota": "Fotografía de AstRoo realizada durante una sesión."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: Messier 74 (NGC 628)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Messier+74",
+          "nota": "Identificadores, coordenadas ICRS/J2000, coordenadas galácticas, clasificación morfológica, tamaño angular y velocidad radial."
+        },
+        {
+          "autores": "NASA / ESA",
+          "titulo": "Messier 74",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-74/",
+          "nota": "Distancia aproximada, magnitud aparente, constelación, tipo de galaxia y descripción de las regiones de formación estelar."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Messier+74",
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-74/"
       }
     },
     {
-      "objeto": "M97",
-      "nombre": "Nebulosa del Búho y Galaxia de la Tabla de Surf",
-      "titulo": "M97 y M108 — Nebulosa del Búho y Galaxia de la Tabla de Surf",
+      "id": "M97",
+      "aliases": [
+        "M 97",
+        "Messier 97",
+        "NGC 3587",
+        "Nebulosa del Búho",
+        "Nebulosa de la Lechuza",
+        "Owl Nebula"
+      ],
+      "nombre": "Nebulosa del Búho",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M097.108_S50_12-03-2026_74m_final_web.jpg",
-      "alt": "Fotografía conjunta de M97, la Nebulosa del Búho, y M108, la Galaxia de la Tabla de Surf, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "74 min",
-      "sesiones": "1 sesión",
-      "fechas": "12 de marzo de 2026",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 168.289046,
-        "dec": 55.346614,
-        "raTexto": "11h 13m 09s",
-        "decTexto": "+55° 20′ 47″",
-        "constelacion": "Ursa Major",
-        "constelacionEs": "Osa Mayor"
+      "tipo": "Nebulosa planetaria",
+      "constelacion": "Ursa Major (Osa Mayor)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "11h 14m 47.734s",
+        "declinacion": "+55° 01′ 08.50″",
+        "longitud_galactica": "l ≈ 148.489°",
+        "latitud_galactica": "b ≈ +57.050°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 2 030 años luz (≈ 620 pc)",
+          "detalle": "Estimación aproximada recopilada en catálogos divulgativos; las distancias a nebulosas planetarias presentan incertidumbres apreciables."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "≈ 9.9 mag",
+          "detalle": "Magnitud integrada aproximada; la apariencia depende de la banda y de las condiciones de observación."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 3.4′ × 3.3′",
+          "detalle": "Dimensiones aparentes aproximadas de la nebulosa; pueden variar según la banda y el límite de emisión."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Nebulosa planetaria",
+          "detalle": "Envoltura de gas expulsada por una estrella evolucionada de masa baja o intermedia durante las fases finales de su evolución."
+        },
+        {
+          "nombre": "Identificación NGC",
+          "valor": "NGC 3587",
+          "detalle": "Designación correspondiente en el New General Catalogue."
+        }
+      ],
+      "estructura": "M97, también catalogada como NGC 3587, es una nebulosa planetaria situada en la constelación de la Osa Mayor. Su envoltura gaseosa presenta una morfología aproximadamente redondeada y estructuras internas de menor brillo que, visualmente, recuerdan a los ojos de un búho; de ahí su nombre popular. La apariencia depende de la longitud de onda y del contraste con el fondo.",
+      "fisica": "La nebulosa se formó cuando la estrella progenitora, al evolucionar fuera de la secuencia principal y atravesar las fases finales de su vida, expulsó sus capas externas. El núcleo estelar caliente que queda expuesto emite radiación ultravioleta capaz de ionizar el gas expulsado. La emisión observada procede principalmente de líneas de recombinación y de líneas prohibidas de distintos iones, cuya intensidad permite estudiar la temperatura, densidad y composición del gas.",
+      "entorno": "M97 se encuentra en la constelación de la Osa Mayor y aparece en el cielo a unos 50 minutos de arco de la galaxia espiral M108 (NGC 3556). La proximidad es únicamente angular: ambos objetos están a distancias físicas muy diferentes y no forman un sistema relacionado.",
+      "interes": "M97 permite estudiar la fase de nebulosa planetaria, la pérdida de masa de estrellas de baja y mediana masa y la interacción entre el viento estelar y el material expulsado previamente. Su morfología interna y su emisión en distintas líneas espectrales ofrecen información sobre la estructura y la evolución de la envoltura ionizada.",
+      "observacion": "M97 es relativamente compacta y presenta un brillo superficial moderado. En fotografía de campo amplio resulta especialmente atractiva junto a M108, una galaxia espiral vista casi de canto situada muy cerca en el cielo. El encuadre conjunto permite comparar dos objetos físicamente muy distintos: una nebulosa planetaria de la Vía Láctea y una galaxia externa.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "74 min",
+        "sesiones": "1 sesión",
+        "fechas": "12 de marzo de 2026",
+        "lugar": "Villarcayo",
+        "nota": "M97 y M108 fotografiados conjuntamente en un mismo encuadre. La integración indicada corresponde a la imagen conjunta."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 97",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M97",
+          "nota": "Identificación, coordenadas y clasificación del objeto."
+        },
+        {
+          "autores": "Messier Objects",
+          "titulo": "Messier 97: Owl Nebula",
+          "publicacion": "Messier Objects",
+          "url": "https://www.messier-objects.com/messier-97-owl-nebula/",
+          "nota": "Datos generales, tamaño angular, magnitud aproximada y proximidad aparente con M108."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M97",
+        "messier_objects": "https://www.messier-objects.com/messier-97-owl-nebula/"
       }
     },
     {
-      "objeto": "NGC 6914",
+      "id": "NGC 6914",
+      "aliases": [
+        "NGC6914",
+        "LBN 274",
+        "LBN 080.10+02.66",
+        "LBN 080.26+02.54",
+        "LBN 280",
+        "Complejo NGC 6914",
+        "NGC 6914 Complex"
+      ],
       "nombre": "Complejo de nebulosas NGC 6914",
-      "titulo": "NGC 6914 — Complejo de nebulosas de reflexión y emisión",
       "catalogo": "NGC",
-      "imagen": "./assets/fotos/NGC/NGC6914_S50_10-07-2026_265m_final_v1_web.jpg",
-      "alt": "Fotografía de NGC 6914, complejo de nebulosas de reflexión y emisión en la constelación del Cisne, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "240 min",
-      "sesiones": "1 sesión",
-      "fechas": "10 de julio de 2026",
-      "lugar": "Ribas",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 306.25,
-        "dec": 42.3,
-        "raTexto": "20h 25m 00.0s",
-        "decTexto": "+42° 18′ 00″",
-        "constelacion": "Cygnus",
-        "constelacionEs": "Cisne"
+      "tipo": "Complejo de nebulosidad de reflexión y emisión asociado a una región H II; incluye nubes de polvo interestelar.",
+      "constelacion": "Cygnus (Cisne)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "20h 25m 00.0s",
+        "declinacion": "+42° 18′ 00″",
+        "ascension_recta_grados": 306.25,
+        "declinacion_grados": 42.3,
+        "longitud_galactica": "l = 80.1231°",
+        "latitud_galactica": "b = +2.6110°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia aproximada",
+          "valor": "≈ 6 000 años luz (≈ 1.84 kpc)",
+          "detalle": "Distancia divulgativa aproximada indicada en la descripción del complejo NGC 6914 publicada por NASA/APOD. Se refiere al complejo de nebulosas y no a una medición de paralaje individual de cada condensación."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Nebulosidad de reflexión y emisión",
+          "detalle": "La región combina luz azul de estrellas jóvenes dispersada por polvo y emisión rojiza del hidrógeno ionizado."
+        },
+        {
+          "nombre": "Extensión del campo del complejo",
+          "valor": "Del orden de 1°",
+          "detalle": "El campo amplio que contiene el complejo abarca aproximadamente un grado; la extensión exacta depende de qué estructuras difusas se incluyan."
+        },
+        {
+          "nombre": "Coordenadas ecuatoriales",
+          "valor": "20h 25m 00.0s ; +42° 18′ 00″",
+          "detalle": "Posición ICRS/J2000 de referencia recogida por SIMBAD para NGC 6914."
+        },
+        {
+          "nombre": "Coordenadas galácticas",
+          "valor": "l = 80.1231° ; b = +2.6110°",
+          "detalle": "Coordenadas galácticas J2000 recopiladas por SIMBAD."
+        }
+      ],
+      "estructura": "NGC 6914 se encuentra en un complejo de nebulosidad del plano de la Vía Láctea, en la constelación del Cisne. La región presenta un marcado contraste entre nebulosas de reflexión azuladas, nebulosidad de emisión rojiza y nubes de polvo oscuro que aparecen en silueta. En el entorno se identifican estructuras de reflexión catalogadas también como vdB 131 y vdB 132.",
+      "fisica": "La componente azulada se produce cuando el polvo interestelar dispersa la luz de estrellas jóvenes y calientes. La emisión rojiza procede principalmente del hidrógeno ionizado: la radiación ultravioleta de estrellas masivas arranca electrones de los átomos de hidrógeno y la recombinación posterior genera líneas de emisión, entre ellas Hα. El polvo más denso absorbe y bloquea la luz de las regiones situadas detrás, formando nebulosas oscuras.",
+      "entorno": "El complejo está situado en la dirección de la asociación Cygnus OB2. Las estrellas masivas y calientes de esta asociación proporcionan radiación ultravioleta capaz de ionizar el gas de hidrógeno y, junto con estrellas jóvenes inmersas en la región, iluminan el polvo circundante. El conjunto se encuentra aproximadamente a 6 000 años luz, según la distancia divulgativa utilizada por NASA/APOD.",
+      "interes": "NGC 6914 ofrece en un mismo campo varios procesos del medio interestelar: reflexión de luz estelar, fotoionización del hidrógeno y absorción por polvo. La combinación de nebulosidad azul, emisión roja y regiones oscuras permite estudiar cómo interactúan las estrellas jóvenes con el gas y el polvo de su entorno.",
+      "observacion": "Es una región extensa y de bajo brillo superficial, por lo que resulta especialmente adecuada para fotografía de campo amplio y tiempos de integración prolongados. En imágenes de banda ancha destacan las nebulosas de reflexión azuladas y el polvo oscuro; la emisión Hα resalta las zonas de hidrógeno ionizado. Conviene conservar suficiente campo alrededor de NGC 6914 para mostrar el complejo nebuloso circundante.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "240 min",
+        "sesiones": "1 sesión",
+        "fechas": "10 de julio de 2026",
+        "lugar": "Ribas",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Tiempo de integración indicado por el autor: 240 minutos."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: NGC 6914",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.harvard.edu/simbad/sim-id?Ident=NGC+6914",
+          "nota": "Identificación, tipo de objeto, coordenadas ICRS/J2000, coordenadas galácticas e identificadores alternativos."
+        },
+        {
+          "autores": "NASA / Astronomy Picture of the Day",
+          "titulo": "The NGC 6914 Complex",
+          "publicacion": "NASA Science — APOD, 19 de septiembre de 2025",
+          "url": "https://science.nasa.gov/image-article/apod-2025-september-19-the-ngc-6914-complex/",
+          "nota": "Descripción de las componentes de reflexión y emisión, polvo interestelar, asociación Cygnus OB2 y distancia aproximada de 6 000 años luz."
+        },
+        {
+          "autores": "Perseus.gr",
+          "titulo": "NGC 6914 — Reflection Nebulae in Cygnus",
+          "publicacion": "Astrophotography by Anthony Ayiomamitis",
+          "url": "https://www.perseus.gr/Astro-DSO-NGC-6914.htm",
+          "nota": "Contexto observacional del complejo y de las nebulosas de reflexión vdB 131 y vdB 132."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.harvard.edu/simbad/sim-id?Ident=NGC+6914",
+        "nasa_apod": "https://science.nasa.gov/image-article/apod-2025-september-19-the-ngc-6914-complex/",
+        "vdB_context": "https://www.perseus.gr/Astro-DSO-NGC-6914.htm"
       }
     },
     {
-      "objeto": "M5",
+      "id": "M5",
+      "aliases": [
+        "M 5",
+        "Messier 5",
+        "NGC 5904",
+        "GCl 34",
+        "Cúmulo globular M5",
+        "Globular Cluster M5"
+      ],
       "nombre": "Cúmulo globular M5",
-      "titulo": "M5 — Cúmulo globular",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M005_S50_23-05-2025_75m_final_web.jpg",
-      "alt": "Fotografía de M5, cúmulo globular NGC 5904 en la constelación de Serpens, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "63 min",
-      "fechas": "23 de mayo de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 229.6384167,
-        "dec": 2.0810278,
-        "raTexto": "15h 18m 33.22s",
-        "decTexto": "+02° 04′ 51.7″",
-        "constelacion": "Serpens",
-        "constelacionEs": "Serpiente"
+      "tipo": "Cúmulo globular (clase de concentración V)",
+      "constelacion": "Serpens (Serpiente)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "15h 18m 33.22s",
+        "declinacion": "+02° 04′ 51.7″",
+        "ascension_recta_grados": 229.6384167,
+        "declinacion_grados": 2.0810278,
+        "longitud_galactica": "l = 3.85873°",
+        "latitud_galactica": "b = +46.79637°"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 7.79 kpc",
+          "detalle": "Estimación recopilada por SIMBAD a partir de la literatura: 7.79 kpc, con incertidumbres asimétricas de −0.61 y +0.47 kpc."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 25 400 años luz",
+          "detalle": "Conversión aproximada de 7.79 kpc. Otras fuentes divulgativas y compilaciones ofrecen valores cercanos a 24 500 años luz."
+        },
+        {
+          "nombre": "Magnitud aparente visual V",
+          "valor": "5.95 mag",
+          "detalle": "Valor fotométrico recopilado por SIMBAD; puede variar ligeramente entre catálogos y según la banda fotométrica."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "17.4′",
+          "detalle": "Diámetro angular recopilado por SIMBAD. La extensión aparente depende del límite superficial utilizado."
+        },
+        {
+          "nombre": "Velocidad radial heliocéntrica",
+          "valor": "+53.8 ± 0.2 km s⁻¹",
+          "detalle": "Valor espectroscópico recopilado por SIMBAD; el signo positivo indica alejamiento en la convención habitual."
+        },
+        {
+          "nombre": "Abundancia de hierro",
+          "valor": "[Fe/H] ≈ −1.26",
+          "detalle": "Medición publicada en la literatura reciente y recogida por SIMBAD; indica una metalicidad inferior a la solar."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 5904",
+          "detalle": "Designación alternativa del mismo cúmulo globular."
+        }
+      ],
+      "estructura": "M5 (NGC 5904) es un cúmulo globular de la Vía Láctea situado en la constelación de Serpens. Está formado por una población muy numerosa de estrellas antiguas que permanecen ligadas gravitacionalmente y se distribuyen en una estructura aproximadamente esférica. Su concentración central es intermedia —clase V en la clasificación de Shapley–Sawyer— y presenta un núcleo luminoso rodeado por una región externa más extendida.",
+      "fisica": "Las estrellas de M5 constituyen una población estelar antigua y pobre en metales, característica de los cúmulos globulares del halo galáctico. La gravedad colectiva mantiene ligado el sistema, mientras que las interacciones estelares y la relajación dinámica modifican lentamente su distribución interna. El cúmulo contiene estrellas evolucionadas y variables; su estudio fotométrico y espectroscópico permite investigar la evolución estelar, la composición química y la dinámica de poblaciones antiguas.",
+      "entorno": "M5 se proyecta sobre la constelación de Serpens, en una dirección de latitud galáctica relativamente alta. Se encuentra en el halo de la Vía Láctea, lejos del plano galáctico y de las regiones de mayor concentración de polvo interestelar. Está catalogado también como NGC 5904 y GCl 34.",
+      "interes": "M5 es uno de los cúmulos globulares brillantes y conocidos del cielo boreal. Su población estelar, su contenido de estrellas variables y su estructura interna lo convierten en un laboratorio para estudiar sistemas estelares antiguos. Las observaciones de sus estrellas permiten construir diagramas color-magnitud, analizar la evolución de estrellas de baja masa y estudiar la dinámica de cúmulos ligados gravitacionalmente.",
+      "observacion": "M5 tiene una magnitud visual integrada cercana a 6 y un diámetro angular de unos 17 minutos de arco. Bajo cielos oscuros puede localizarse con prismáticos como una pequeña concentración difusa; con telescopios se aprecia su núcleo brillante y, con suficiente abertura y resolución, se distinguen estrellas individuales en las regiones externas. Para fotografía conviene equilibrar la exposición del núcleo, que puede saturarse con facilidad, con la captura de las estrellas periféricas más débiles.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "63 min",
+        "fechas": "23 de mayo de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Tiempo de integración facilitado por el autor."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 5 (NGC 5904)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+5",
+          "nota": "Identificadores, coordenadas ICRS/J2000, coordenadas galácticas, tamaño angular, fotometría, velocidad radial y medidas recopiladas de distancia y metalicidad."
+        },
+        {
+          "autores": "NASA",
+          "titulo": "Astrophotography Guide — Table 4: Catalog of Messier Objects",
+          "publicacion": "NASA",
+          "url": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf",
+          "nota": "Datos de catálogo para M5: tipo de objeto, constelación, coordenadas aproximadas, magnitud, tamaño angular y distancia."
+        },
+        {
+          "autores": "Wang, W. et al. (2024)",
+          "titulo": "A&A, 691, A227",
+          "publicacion": "Astronomy & Astrophysics",
+          "url": "https://www.aanda.org/",
+          "nota": "Referencia bibliográfica de una determinación reciente de abundancia de hierro para estrellas de M5, recogida por SIMBAD."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+5",
+        "nasa": "https://science.nasa.gov/wp-content/uploads/2023/09/Astrophotography_Guide.pdf",
+        "aanda": "https://www.aanda.org/"
       }
     },
     {
-      "objeto": "M10",
+      "id": "M10",
+      "aliases": [
+        "M 10",
+        "Messier 10",
+        "NGC 6254",
+        "GCl 44",
+        "Cúmulo globular M10",
+        "Globular Cluster M10"
+      ],
       "nombre": "Cúmulo globular M10",
-      "titulo": "M10 — Cúmulo globular",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M010_S50_08-06-2026_100m_final_web.jpg",
-      "alt": "Fotografía de M10, cúmulo globular NGC 6254 en la constelación de Ofiuco, realizada con Seestar S50",
-      "telescopio": "Seestar S50",
-      "exposicion": "105 min",
-      "fechas": "8 de junio de 2026",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 254.28746,
-        "dec": -4.10031,
-        "raTexto": "16h 57m 08.99s",
-        "decTexto": "−04° 06′ 01.1″",
-        "constelacion": "Ophiuchus",
-        "constelacionEs": "Ofiuco"
+      "tipo": "Cúmulo globular (clase de concentración VII)",
+      "constelacion": "Ophiuchus (Ofiuco)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "16h 57m 08.99s",
+        "declinacion": "−04° 06′ 01.1″",
+        "ascension_recta_grados": 254.28746,
+        "declinacion_grados": -4.10031
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 4.4 kpc",
+          "detalle": "Valor aproximado, equivalente a unos 14 300 años luz; las estimaciones pueden variar según el método y los datos adoptados."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 14 300 años luz",
+          "detalle": "Conversión aproximada de 4.4 kpc."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "≈ 6.6 mag",
+          "detalle": "Magnitud integrada aproximada; los valores publicados presentan pequeñas diferencias entre catálogos."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 20′",
+          "detalle": "Extensión angular aproximada del cúmulo; el valor depende del límite superficial adoptado."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 6254",
+          "detalle": "Designación alternativa del mismo cúmulo globular."
+        }
+      ],
+      "estructura": "M10 (NGC 6254) es un cúmulo globular de la Vía Láctea situado en la constelación de Ofiuco. Está formado por una población numerosa de estrellas antiguas ligadas gravitacionalmente y distribuidas en una estructura aproximadamente esférica. Su concentración central es relativamente poco compacta, correspondiente a la clase VII de la clasificación de concentración de Shapley–Sawyer.",
+      "fisica": "Como en otros cúmulos globulares, la población estelar de M10 es antigua y presenta una metalicidad inferior a la solar. La gravedad colectiva mantiene el sistema ligado, mientras que las interacciones entre estrellas y la relajación dinámica contribuyen a modificar su distribución interna a lo largo del tiempo. Su población incluye estrellas evolucionadas, cuya fotometría permite estudiar las etapas avanzadas de la evolución estelar.",
+      "entorno": "M10 se encuentra proyectado sobre la constelación de Ofiuco, en una región próxima al plano de la Vía Láctea. Está situado en el halo galáctico y se observa en un campo rico en estrellas de la propia Galaxia. También aparece catalogado como NGC 6254 y GCl 44.",
+      "interes": "M10 permite estudiar la estructura y evolución dinámica de los cúmulos globulares, así como las propiedades de poblaciones estelares antiguas. La comparación de sus estrellas en diagramas color-magnitud ayuda a investigar la evolución de estrellas de baja masa y las fases de gigante roja y rama horizontal.",
+      "observacion": "M10 presenta una magnitud integrada cercana a 6.6 y una extensión angular de alrededor de 20 minutos de arco. Bajo cielos oscuros puede localizarse con prismáticos como una concentración difusa. Con telescopios se aprecia una región central brillante y, con suficiente abertura y resolución, pueden distinguirse estrellas individuales, especialmente hacia las zonas externas. En fotografía conviene controlar la intensidad del núcleo sin perder las estrellas periféricas más débiles.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "105 min",
+        "fechas": "8 de junio de 2026",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Datos de captura facilitados por el autor."
+      },
+      "referencias": [
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: M 10 (NGC 6254)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+10",
+          "nota": "Identificación, designaciones, coordenadas y datos astrométricos y fotométricos recopilados."
+        },
+        {
+          "autores": "Harris, W. E. (1996; actualización 2010)",
+          "titulo": "A Catalog of Parameters for Globular Clusters in the Milky Way",
+          "publicacion": "McMaster University",
+          "url": "https://www.physics.mcmaster.ca/~harris/mwgc.dat",
+          "nota": "Catálogo de parámetros de cúmulos globulares galácticos, incluidas distancia, magnitud y concentración."
+        }
+      ],
+      "fuentes_urls": {
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=M+10",
+        "harris": "https://www.physics.mcmaster.ca/~harris/mwgc.dat"
       }
     },
     {
-      "objeto": "M11",
+      "id": "M11",
+      "aliases": [
+        "M 11",
+        "Messier 11",
+        "NGC 6705",
+        "Cúmulo del Pato Salvaje",
+        "Wild Duck Cluster",
+        "Collinder 391",
+        "Melotte 213"
+      ],
       "nombre": "Cúmulo del Pato Salvaje",
-      "titulo": "M11 — Cúmulo del Pato Salvaje",
       "catalogo": "Messier",
-      "imagen": "./assets/fotos/Messier/M011_S50_16-07-2025_30m_final_web.jpg",
-      "alt": "Fotografía de M11, el Cúmulo del Pato Salvaje (NGC 6705), realizada con Seestar S50 en la constelación del Escudo",
-      "telescopio": "Seestar S50",
-      "exposicion": "30 min",
-      "fechas": "16 de julio de 2025",
-      "lugar": "Villarcayo",
-      "notas": "",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 282.765833,
-        "dec": -6.271944,
-        "raTexto": "18h 51m 03.8s",
-        "decTexto": "−06° 16′ 19″",
-        "constelacion": "Scutum",
-        "constelacionEs": "Escudo"
+      "tipo": "Cúmulo abierto rico y compacto",
+      "constelacion": "Scutum (Escudo)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0",
+        "ascension_recta": "18h 51m 03.8s",
+        "declinacion": "−06° 16′ 19″",
+        "ascension_recta_grados": 282.765833,
+        "declinacion_grados": -6.271944
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 1.9 kpc",
+          "detalle": "Distancia aproximada equivalente a unos 6 200 años luz, según la ficha de Messier 11 de NASA."
+        },
+        {
+          "nombre": "Distancia en años luz",
+          "valor": "≈ 6 200 años luz",
+          "detalle": "Valor aproximado divulgado por NASA para el cúmulo."
+        },
+        {
+          "nombre": "Edad",
+          "valor": "≈ 220 millones de años",
+          "detalle": "Estimación basada en las estrellas más brillantes de la secuencia principal; el valor depende de los modelos y datos empleados."
+        },
+        {
+          "nombre": "Magnitud aparente visual",
+          "valor": "≈ 5.8–6.3 mag",
+          "detalle": "Las fuentes consultadas ofrecen valores ligeramente distintos: SIMBAD recopila V ≈ 5.8, mientras que NASA indica 6.3."
+        },
+        {
+          "nombre": "Tamaño angular",
+          "valor": "≈ 9′–14′",
+          "detalle": "La extensión depende del catálogo y del criterio utilizado para delimitar las estrellas miembros y el contorno del cúmulo."
+        },
+        {
+          "nombre": "Número de estrellas",
+          "valor": "Más de 2 900",
+          "detalle": "NASA describe M11 como un cúmulo muy poblado que contiene más de 2 900 estrellas."
+        },
+        {
+          "nombre": "Identificador NGC",
+          "valor": "NGC 6705",
+          "detalle": "Designación alternativa del mismo cúmulo abierto."
+        }
+      ],
+      "estructura": "M11 (NGC 6705), conocido como el Cúmulo del Pato Salvaje, es uno de los cúmulos abiertos más ricos y compactos del cielo. Se encuentra en la constelación del Escudo y contiene una población numerosa de estrellas relativamente jóvenes, ligadas gravitacionalmente. La disposición aparente de sus estrellas más brillantes recuerda una formación de aves en vuelo; de ahí procede su nombre popular.",
+      "fisica": "Con una edad estimada de unos 220 millones de años, M11 permite estudiar una población estelar mucho más joven que la de los cúmulos globulares. Sus estrellas se formaron a partir de una misma nube molecular y comparten una historia evolutiva común, aunque las interacciones gravitatorias con otras estrellas y con el potencial galáctico pueden dispersar progresivamente el cúmulo. El análisis de su secuencia principal y de sus estrellas evolucionadas permite contrastar modelos de evolución estelar y de dinámica de cúmulos abiertos.",
+      "entorno": "M11 se proyecta en la constelación del Escudo, en una región rica en campos estelares de la Vía Láctea. Se encuentra a unos 6 200 años luz del Sistema Solar y está catalogado también como NGC 6705, Collinder 391 y Melotte 213.",
+      "interes": "M11 destaca por su elevada densidad estelar para un cúmulo abierto y por ser uno de los más ricos y compactos del catálogo Messier. Su población de estrellas ofrece un laboratorio para estudiar la evolución de cúmulos abiertos, la distribución de masas estelares y la transición entre las fases de secuencia principal y evolución posterior.",
+      "observacion": "M11 aparece como una concentración compacta y brillante en la constelación del Escudo. Con prismáticos puede distinguirse como una pequeña mancha nebulosa; con telescopios se resuelve en numerosas estrellas, cuyo conjunto recuerda una bandada de patos. En fotografía conviene equilibrar la exposición para conservar el color y la definición de las estrellas más brillantes sin saturar en exceso el núcleo del cúmulo.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "30 min",
+        "fechas": "16 de julio de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50. Datos de captura facilitados por el autor."
+      },
+      "referencias": [
+        {
+          "autores": "NASA / ESA",
+          "titulo": "Messier 11 (The Wild Duck Cluster)",
+          "publicacion": "NASA Science — Hubble Messier Catalog",
+          "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-11/",
+          "nota": "Descripción del cúmulo, distancia aproximada, magnitud aparente, constelación y estimación de edad."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: Messier 11 (NGC 6705)",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Messier+11",
+          "nota": "Identificación, designaciones, coordenadas ICRS/J2000 y datos fotométricos recopilados."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-11/",
+        "simbad": "https://simbad.u-strasbg.fr/simbad/sim-id?Ident=Messier+11"
       }
     },
     {
-      "objeto": "IC 410",
-      "nombre": "Nebulosa de los Renacuajos",
-      "titulo": "IC 410 — Nebulosa de los Renacuajos",
+      "id": "IC 410",
+      "aliases": [
+        "IC410",
+        "IC 410",
+        "Sh2-236",
+        "S 236",
+        "Nebulosa de los Renacuajos",
+        "Nebulosa del Renacuajo",
+        "Tadpole Nebula",
+        "NGC 1893"
+      ],
+      "nombre": "IC 410 — Nebulosa de los Renacuajos",
       "catalogo": "IC",
-      "imagen": "./assets/fotos/IC/IC0410_S50P_03-12-2026_245m_2n_final_web.jpg",
-      "alt": "Fotografía de IC 410, la Nebulosa de los Renacuajos, realizada con Seestar S50 Pro y filtro LP desde Villarcayo",
-      "telescopio": "Seestar S50 Pro",
-      "exposicion": "245 min",
-      "sesiones": "2 noches",
-      "fechas": "3 y 10 de diciembre de 2026",
-      "lugar": "Villarcayo",
-      "notas": "Filtro LP",
-      "publicada": true
+      "tipo": "Región H II y nebulosa de emisión asociada al cúmulo abierto joven NGC 1893. Contiene dos estructuras densas de gas y polvo conocidas como los Renacuajos (Sim 129 y Sim 130).",
+      "constelacion": "Auriga (Auriga / Cochero)",
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición aproximada de referencia de IC 410",
+        "ascension_recta": "05h 22m 44.1s",
+        "declinacion": "+33° 24′ 43″"
+      },
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 10 000–12 000 años luz (≈ 3.1–3.7 kpc)",
+          "detalle": "Las fuentes divulgativas consultadas ofrecen estimaciones próximas, pero no idénticas. NASA/APOD utiliza aproximadamente 10 000 años luz en publicaciones recientes y alrededor de 12 000 años luz en otras anteriores; se expresa como intervalo orientativo."
+        },
+        {
+          "nombre": "Naturaleza",
+          "valor": "Región H II / nebulosa de emisión",
+          "detalle": "Nube de gas interestelar ionizado por la radiación ultravioleta de estrellas jóvenes y masivas del cúmulo NGC 1893."
+        },
+        {
+          "nombre": "Cúmulo asociado",
+          "valor": "NGC 1893",
+          "detalle": "Cúmulo abierto joven inmerso en la nebulosa. Sus estrellas calientes son la principal fuente de energía que excita e ioniza el gas de IC 410."
+        },
+        {
+          "nombre": "Edad aproximada de NGC 1893",
+          "valor": "≈ 4 millones de años",
+          "detalle": "Edad joven indicada por NASA/APOD para el cúmulo; el valor debe entenderse como aproximado."
+        },
+        {
+          "nombre": "Extensión de la nebulosa",
+          "valor": "Del orden de 100 años luz",
+          "detalle": "Estimación aproximada de la extensión física del complejo nebular; el tamaño aparente depende de qué regiones débiles se incluyan."
+        },
+        {
+          "nombre": "Los Renacuajos",
+          "valor": "Sim 129 y Sim 130; ≈ 10 años luz de longitud cada uno",
+          "detalle": "Estructuras alargadas y densas de gas y polvo. Sus cabezas presentan bordes brillantes ionizados y sus colas se extienden alejándose de la región central del cúmulo."
+        },
+        {
+          "nombre": "Otros identificadores",
+          "valor": "Sh2-236 / S 236",
+          "detalle": "Designación incluida en los catálogos de regiones H II."
+        }
+      ],
+      "estructura": "IC 410 es una extensa nebulosa de emisión situada en Auriga y asociada al cúmulo abierto joven NGC 1893. El cúmulo aparece inmerso en una región de gas y polvo parcialmente oscurecida por material interestelar en primer plano. En una zona de la nebulosa destacan dos condensaciones alargadas, Sim 129 y Sim 130, conocidas popularmente como los Renacuajos por su silueta: una cabeza más compacta y brillante seguida de una cola tenue que se prolonga en dirección opuesta a las estrellas centrales.",
+      "fisica": "La radiación ultravioleta de las estrellas calientes de NGC 1893 ioniza el hidrógeno de la nebulosa. La recombinación de protones y electrones produce emisión, entre ella la línea H-alfa. Los vientos estelares y la radiación de las estrellas masivas también excavan y comprimen el gas circundante. Las estructuras Sim 129 y Sim 130 están formadas por material más denso y frío; la radiación erosiona sus superficies, genera bordes ionizados y contribuye a modelar sus colas. Se han estudiado como posibles entornos de formación estelar, aunque la evidencia no es igual para ambas estructuras y no debe afirmarse que las dos estén formando estrellas de manera confirmada.",
+      "entorno": "IC 410 se encuentra en la constelación de Auriga, en una región rica en gas, polvo y objetos de formación estelar. El cúmulo NGC 1893 constituye el núcleo estelar joven asociado a la nebulosa. La radiación y los vientos de sus estrellas masivas interactúan con el medio interestelar y producen una cavidad de gas caliente y estructuras de borde brillante. En el campo amplio de Auriga aparecen otras nebulosas y cúmulos que pertenecen a distintas regiones del cielo y que no deben confundirse con IC 410.",
+      "interes": "IC 410 permite estudiar la interacción entre cúmulos jóvenes de estrellas masivas y las nubes de gas y polvo de las que se formaron. Los Renacuajos son ejemplos llamativos de estructuras densas erosionadas por radiación, útiles para investigar la evolución de glóbulos y la posible formación estelar inducida. La región también ofrece un escenario para analizar cómo los vientos estelares y la fotoionización modifican el medio interestelar a escalas de varios años luz.",
+      "observacion": "IC 410 es una nebulosa extensa y de brillo superficial relativamente bajo en Auriga. La zona de emisión que rodea NGC 1893 y las dos estructuras de los Renacuajos se benefician de cielos transparentes y de una integración prolongada. Los filtros que aíslan la emisión nebular, especialmente H-alfa y [O III], pueden aumentar el contraste frente al fondo estelar; con un filtro LP el resultado depende de la banda de transmisión concreta y de las condiciones del cielo. Para mostrar la nebulosa completa conviene utilizar un encuadre amplio, sin recortar las regiones externas más débiles.",
+      "captura": {
+        "equipo": "Seestar S50 Pro",
+        "integracion": "245 min",
+        "sesiones": "2 noches",
+        "fechas": "3 y 10 de diciembre de 2026",
+        "lugar": "Villarcayo",
+        "filtro": "LP",
+        "nota": "Fotografía de AstRoo realizada con Seestar S50 Pro y filtro LP durante dos noches. Tiempo total de integración: 245 minutos."
+      },
+      "referencias": [
+        {
+          "autores": "NASA / Astronomy Picture of the Day",
+          "titulo": "NGC 1893 and the Tadpoles of IC 410",
+          "publicacion": "NASA Science — APOD, 2 de febrero de 2024",
+          "url": "https://science.nasa.gov/image-article/apod-2024-february-2-ngc-1893-and-the-tadpoles-of-ic-410/",
+          "nota": "Descripción de IC 410, el cúmulo NGC 1893, edad aproximada de 4 millones de años, distancia cercana a 10 000 años luz y morfología de los Renacuajos."
+        },
+        {
+          "autores": "NASA / Astronomy Picture of the Day",
+          "titulo": "The Tadpoles of IC 410",
+          "publicacion": "NASA Science — APOD, 24 de enero de 2018",
+          "url": "https://science.nasa.gov/image-article/apod-2018-january-24-the-tadpoles-of-ic-410/",
+          "nota": "Contexto de las condensaciones densas Sim 129 y Sim 130, su longitud aproximada y la interacción con la radiación y los vientos del cúmulo."
+        },
+        {
+          "autores": "Saurabh Sharma et al. (2018)",
+          "titulo": "Kinematic evidence for feedback-driven star formation in NGC 1893",
+          "publicacion": "Monthly Notices of the Royal Astronomical Society, 477, 1993",
+          "url": "https://academic.oup.com/mnras/article/477/2/1993/4942274",
+          "nota": "Estudio de la cinemática del gas ionizado y de las estructuras Sim 129 y Sim 130; analiza la retroalimentación del cúmulo y la evidencia de formación estelar."
+        },
+        {
+          "autores": "Wenger, M. et al. / CDS",
+          "titulo": "SIMBAD Astronomical Database: IC 410",
+          "publicacion": "Centre de Données astronomiques de Strasbourg",
+          "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC%20410",
+          "nota": "Identificación del objeto y datos astrométricos de catálogo."
+        }
+      ],
+      "fuentes_urls": {
+        "nasa_apod_2024": "https://science.nasa.gov/image-article/apod-2024-february-2-ngc-1893-and-the-tadpoles-of-ic-410/",
+        "nasa_apod_2018": "https://science.nasa.gov/image-article/apod-2018-january-24-the-tadpoles-of-ic-410/",
+        "estudio_ngc1893": "https://academic.oup.com/mnras/article/477/2/1993/4942274",
+        "simbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC%20410"
+      }
     },
     {
-      "objeto": "IC 434",
-      "nombre": "Nebulosa Cabeza de Caballo",
-      "titulo": "IC 434 — Nebulosa Cabeza de Caballo",
+      "id": "IC 434",
+      "aliases": [
+        "IC434",
+        "IC 434",
+        "Nebulosa Cabeza de Caballo",
+        "Horsehead Nebula",
+        "Barnard 33",
+        "B 33"
+      ],
+      "nombre": "IC 434 — Nebulosa Cabeza de Caballo",
       "catalogo": "IC",
-      "imagen": "./assets/fotos/IC/IC0434_S50_25_12_2025_240m_mos_final_web.jpg",
-      "alt": "Fotografía de IC 434 y la nebulosa oscura Cabeza de Caballo, realizada con Seestar S50 mediante mosaico desde Ribas de la Valduerna",
-      "telescopio": "Seestar S50",
-      "exposicion": "240 min",
-      "fechas": "25 de diciembre de 2025",
-      "lugar": "Ribas de la Valduerna",
-      "notas": "Mosaico",
-      "publicada": true,
-      "localizacionCielo": {
-        "ra": 85.25,
-        "dec": -2.5,
-        "raTexto": "05h 41m 00.0s",
-        "decTexto": "−02° 30′ 00″",
-        "constelacion": "Orion",
-        "constelacionEs": "Orión"
+      "tipo": "Nebulosa de emisión; su brillo rojizo procede principalmente de la emisión H-alfa del hidrógeno ionizado. La silueta oscura de la Cabeza de Caballo corresponde a Barnard 33, una nube de gas y polvo en primer plano.",
+      "constelacion": "Orion (Orión)",
+      "estructura": "IC 434 es una región de emisión situada en la constelación de Orión, cerca de Alnitak, la estrella oriental del cinturón. Frente al fondo brillante de IC 434 se proyecta Barnard 33, una nube oscura de gas y polvo cuya forma recuerda la cabeza de un caballo. En el mismo campo se encuentra también la región de nebulosidad de la Llama (NGC 2024).",
+      "fisica": "La radiación ultravioleta de estrellas calientes de la región ioniza el hidrógeno del gas circundante. La recombinación del hidrógeno produce, entre otras, la línea H-alfa, responsable de buena parte del brillo rojizo característico. Barnard 33 absorbe y dispersa la luz del fondo, por lo que aparece como una silueta oscura.",
+      "entorno": "El complejo se encuentra en la región de formación estelar de Orión, en el entorno de la nube molecular de Orión. IC 434 aparece próxima a Alnitak y a NGC 2024, aunque son estructuras diferenciadas dentro de un campo complejo de gas, polvo y estrellas jóvenes.",
+      "interes": "El conjunto permite observar en una misma imagen la emisión de una región H II y la absorción producida por una nube molecular oscura. Es un ejemplo visual de cómo el polvo interestelar puede ocultar la luz de una nebulosa brillante situada detrás.",
+      "observacion": "La Cabeza de Caballo se distingue como una silueta oscura sobre el fondo rojizo de IC 434. La nebulosa de emisión es extensa y de brillo superficial relativamente bajo; un campo amplio y una integración prolongada ayudan a registrar el fondo nebular y el contraste de la nube oscura.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "240 min",
+        "fechas": "25 de diciembre de 2025",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía de AstRoo realizada mediante mosaico. Tiempo total de integración: 240 minutos."
+      },
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición de referencia catalogada para IC 434",
+        "ascension_recta": "05h 41m 00.0s",
+        "declinacion": "−02° 30′ 00″",
+        "ascension_recta_grados": 85.25,
+        "declinacion_grados": -2.5,
+        "longitud_galactica": "l = 206.9967°",
+        "latitud_galactica": "b = −16.7909°"
       }
     }
   ]
