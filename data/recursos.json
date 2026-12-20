@@ -48,6 +48,15 @@
       "descargable": true
     },
     {
+      "titulo": "AstRoo · Mapa de contaminación lumínica",
+      "categoria": "Herramientas astronómicas",
+      "tipo": "html",
+      "descripcion": "Explora la contaminación lumínica y el brillo del cielo nocturno mediante un mapa interactivo. Consulta capas VIIRS, Sky Brightness, mediciones SQM y zonas de cielo oscuro.",
+      "archivo": "./mapa-contaminacion.html",
+      "publicado": true,
+      "descargable": false
+    },
+    {
       "titulo": "AstRoo · Climatología astronómica",
       "categoria": "Herramientas astronómicas",
       "tipo": "html",
