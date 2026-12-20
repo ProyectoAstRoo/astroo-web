@@ -589,7 +589,15 @@
       "fechas": "25 de diciembre de 2025",
       "lugar": "Ribas de la Valduerna",
       "notas": "Mosaico",
-      "publicada": true
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 85.25,
+        "dec": -2.5,
+        "raTexto": "05h 41m 00.0s",
+        "decTexto": "−02° 30′ 00″",
+        "constelacion": "Orion",
+        "constelacionEs": "Orión"
+      }
     }
   ]
 }
