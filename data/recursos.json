@@ -39,20 +39,56 @@
       "descargable": false
     },
     {
-      "titulo": "Guía práctica de procesos DSPX · AstRoo",
+      "titulo": "DSPX · Guía general de procesos",
       "categoria": "Guías",
       "tipo": "pdf",
-      "descripcion": "Guía de referencia para procesar astrofotografías con DSPX: qué hace cada proceso, cuándo utilizarlo y un flujo de trabajo recomendado para imágenes del Seestar S50 y S50 Pro.",
+      "descripcion": "Guía general de referencia de los procesos de DSPX: qué hace cada herramienta, cuándo utilizarla y cómo orientarse en el procesado de astrofotografía.",
       "archivo": "./assets/recursos/otros/dspx-procesos-resumen-astroo.pdf",
       "publicado": true,
       "descargable": true
     },
     {
-      "titulo": "Guía de procesado solar H-alfa con DSPX · AstRoo",
+      "titulo": "DSPX · Procesado solar H-alfa",
       "categoria": "Guías",
       "tipo": "pdf",
-      "descripcion": "Guía práctica para procesar imágenes solares en H-alfa con DSPX: contraste del disco, filamentos, fáculas, protuberancias, enfoque, reducción de ruido y color final.",
+      "descripcion": "Guía práctica para procesar imágenes solares en H-alfa: contraste del disco, filamentos, fáculas, protuberancias, enfoque, reducción de ruido y color final.",
       "archivo": "./assets/recursos/otros/dspx-solar-h-alfa-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Apilado paso a paso",
+      "categoria": "Guías",
+      "tipo": "pdf",
+      "descripcion": "Guía para preparar los archivos, configurar la sesión de preprocesado, analizar las tomas e integrarlas hasta obtener el master lineal.",
+      "archivo": "./assets/recursos/otros/dspx-apilado-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Fase lineal",
+      "categoria": "Guías",
+      "tipo": "pdf",
+      "descripcion": "Guía de trabajo sobre el master recién apilado antes del estirado: recorte, Plate Solve, extracción y neutralización de fondo, calibración, deconvolución, reducción de ruido y separación de estrellas.",
+      "archivo": "./assets/recursos/otros/dspx-fase-lineal-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Fase no lineal",
+      "categoria": "Guías",
+      "tipo": "pdf",
+      "descripcion": "Guía del estirado y el retoque final: contraste, detalle, color, tratamiento separado de estrellas, recombinación y acabado.",
+      "archivo": "./assets/recursos/otros/dspx-fase-no-lineal-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Máscaras paso a paso",
+      "categoria": "Guías",
+      "tipo": "pdf",
+      "descripcion": "Guía práctica para crear y utilizar máscaras en DSPX: proteger zonas, seleccionar por tonos, brillo o color y aplicar ajustes localizados.",
+      "archivo": "./assets/recursos/otros/dspx-mascaras-tutorial-astroo.pdf",
       "publicado": true,
       "descargable": true
     }
