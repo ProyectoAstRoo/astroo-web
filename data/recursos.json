@@ -46,6 +46,15 @@
       "archivo": "./assets/recursos/otros/dspx-procesos-resumen-astroo.pdf",
       "publicado": true,
       "descargable": true
+    },
+    {
+      "titulo": "Guía de procesado solar H-alfa con DSPX · AstRoo",
+      "categoria": "Guías",
+      "tipo": "pdf",
+      "descripcion": "Guía práctica para procesar imágenes solares en H-alfa con DSPX: contraste del disco, filamentos, fáculas, protuberancias, enfoque, reducción de ruido y color final.",
+      "archivo": "./assets/recursos/otros/dspx-solar-h-alfa-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
     }
   ]
 }
