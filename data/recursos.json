@@ -12,24 +12,6 @@
       "descargable": false
     },
     {
-      "titulo": "Calendario astronómico AstRoo 2027",
-      "categoria": "Calendario astronómico",
-      "tipo": "html",
-      "descripcion": "Consulta los doce meses, las láminas del calendario y los principales eventos astronómicos de 2027. Incluye la descarga del calendario completo en PDF.",
-      "archivo": "./calendario-2027.html",
-      "publicado": true,
-      "descargable": false
-    },
-    {
-      "titulo": "Calendario astronómico AstRoo 2027 · PDF",
-      "categoria": "Calendario astronómico",
-      "tipo": "pdf",
-      "descripcion": "Descarga el calendario completo de 2027 en formato PDF.",
-      "archivo": "./assets/recursos/otros/calendario-astroo-2027.pdf",
-      "publicado": true,
-      "descargable": true
-    },
-    {
       "titulo": "Plantilla Atlas Personal · Vertical V4",
       "categoria": "Plantillas y material descargable",
       "tipo": "pdf",
@@ -53,15 +35,6 @@
       "tipo": "html",
       "descripcion": "Explora la contaminación lumínica y el brillo del cielo nocturno mediante un mapa interactivo. Consulta capas VIIRS, Sky Brightness, mediciones SQM y zonas de cielo oscuro.",
       "archivo": "./mapa-contaminacion.html",
-      "publicado": true,
-      "descargable": false
-    },
-    {
-      "titulo": "AstRoo · Climatología astronómica",
-      "categoria": "Herramientas astronómicas",
-      "tipo": "html",
-      "descripcion": "Consulta la previsión para tus sesiones de observación y astrofotografía: nubosidad por capas, temperatura, humedad, rocío, viento, lluvia y fase lunar. Incluye búsqueda de localidades y acceso al seeing de Meteoblue.",
-      "archivo": "./climatologia.html",
       "publicado": true,
       "descargable": false
     },
