@@ -598,6 +598,28 @@
         "constelacion": "Orion",
         "constelacionEs": "Orión"
       }
+    },
+    {
+      "objeto": "M31",
+      "nombre": "Galaxia de Andrómeda",
+      "titulo": "M31 — Galaxia de Andrómeda",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M031_S50_30-08-2025_160m_Mos_final_web.jpg",
+      "alt": "Fotografía de M31, la Galaxia de Andrómeda, realizada con Seestar S50 mediante mosaico desde Ribas de la Valduerna",
+      "telescopio": "Seestar S50",
+      "exposicion": "163 min",
+      "fechas": "30 de agosto de 2025",
+      "lugar": "Ribas de la Valduerna",
+      "notas": "Mosaico",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 10.6847083,
+        "dec": 41.26875,
+        "raTexto": "00h 42m 44.33s",
+        "decTexto": "+41° 16′ 07.5″",
+        "constelacion": "Andromeda",
+        "constelacionEs": "Andrómeda"
+      }
     }
   ]
 }
