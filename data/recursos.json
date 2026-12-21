@@ -64,6 +64,15 @@
       "archivo": "./climatologia.html",
       "publicado": true,
       "descargable": false
+    },
+    {
+      "titulo": "Guía práctica de procesos DSPX · AstRoo",
+      "categoria": "Guías",
+      "tipo": "pdf",
+      "descripcion": "Guía de referencia para procesar astrofotografías con DSPX: qué hace cada proceso, cuándo utilizarlo y un flujo de trabajo recomendado para imágenes del Seestar S50 y S50 Pro.",
+      "archivo": "./assets/recursos/otros/dspx-procesos-resumen-astroo.pdf",
+      "publicado": true,
+      "descargable": true
     }
   ]
 }
