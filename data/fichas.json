@@ -2198,6 +2198,64 @@
         "longitud_galactica": "l = 206.9967°",
         "latitud_galactica": "b = −16.7909°"
       }
+    },
+    {
+      "id": "M31",
+      "aliases": [
+        "M 31",
+        "Messier 31",
+        "NGC 224",
+        "Galaxia de Andrómeda",
+        "Andromeda Galaxy"
+      ],
+      "nombre": "Galaxia de Andrómeda",
+      "catalogo": "Messier",
+      "tipo": "Galaxia espiral de gran diseño, clasificada habitualmente como SA(s)b, perteneciente al Grupo Local.",
+      "constelacion": "Andromeda (Andrómeda)",
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 2.5 millones de años luz (≈ 780 kpc)",
+          "detalle": "Valor aproximado; las determinaciones dependen del indicador de distancia y del método empleado."
+        },
+        {
+          "nombre": "Designación NGC",
+          "valor": "NGC 224",
+          "detalle": "Identificación de catálogo de la galaxia."
+        },
+        {
+          "nombre": "Tipo morfológico",
+          "valor": "SA(s)b",
+          "detalle": "Galaxia espiral con brazos bien desarrollados y sin barra central prominente en la clasificación habitual."
+        },
+        {
+          "nombre": "Tamaño angular aparente",
+          "valor": "≈ 3° × 1°",
+          "detalle": "Extensión aproximada de las regiones externas visibles; depende del límite de brillo superficial considerado."
+        }
+      ],
+      "estructura": "M31 es la galaxia espiral dominante más próxima a la Vía Láctea y uno de los principales miembros del Grupo Local. Presenta un bulbo central prominente, un disco con brazos espirales, regiones de formación estelar y bandas de polvo que absorben la luz del fondo. Está acompañada por galaxias satélite, entre ellas M32 y M110.",
+      "fisica": "Su estructura permite estudiar la dinámica de galaxias espirales, la formación estelar, la distribución de polvo y gas y las poblaciones estelares. Las interacciones gravitatorias con sus galaxias satélite han contribuido a modelar su halo y su historia de evolución.",
+      "entorno": "Se encuentra en la constelación de Andrómeda y forma parte del Grupo Local, junto con la Vía Láctea, M33 y numerosas galaxias enanas. M32 y M110 aparecen próximas angularmente y están asociadas gravitatoriamente al sistema de Andrómeda.",
+      "interes": "Por su proximidad, tamaño aparente y estructura, M31 es un laboratorio fundamental para estudiar una galaxia espiral externa con un nivel de detalle que no es posible en sistemas mucho más lejanos. También es clave para comprender la estructura y evolución del Grupo Local.",
+      "observacion": "M31 presenta una gran extensión angular y un brillo superficial relativamente bajo en sus regiones externas. Un mosaico permite registrar una porción mayor del disco que un único campo. En fotografía conviene equilibrar el núcleo brillante con las bandas de polvo y las regiones periféricas, evitando saturar la zona central.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "163 min",
+        "sesiones": "No especificado",
+        "fechas": "30 de agosto de 2025",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía de AstRoo realizada mediante mosaico. Tiempo total de integración: 163 minutos."
+      },
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición de referencia del centro de M31",
+        "ascension_recta": "00h 42m 44.33s",
+        "declinacion": "+41° 16′ 07.5″",
+        "ascension_recta_grados": 10.6847083,
+        "declinacion_grados": 41.26875
+      },
+      "referencias": [],
+      "fuentes_urls": {}
     }
   ]
 }
