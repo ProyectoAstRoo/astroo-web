@@ -2256,6 +2256,72 @@
       },
       "referencias": [],
       "fuentes_urls": {}
+    },
+    {
+      "id": "M27",
+      "aliases": [
+        "M 27",
+        "Messier 27",
+        "NGC 6853",
+        "Dumbbell Nebula",
+        "Nebulosa Dumbbell",
+        "Nebulosa de la Haltera",
+        "Nebulosa de la Mancuerna"
+      ],
+      "nombre": "Nebulosa Dumbbell",
+      "catalogo": "Messier",
+      "tipo": "Nebulosa planetaria; envoltura de gas ionizado expulsada por una estrella evolucionada de masa baja o intermedia.",
+      "constelacion": "Vulpecula (Zorra)",
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 1 200 años luz (valor aproximado)",
+          "detalle": "Las estimaciones publicadas presentan cierta dispersión; la distancia depende del método de medida."
+        },
+        {
+          "nombre": "Designación NGC",
+          "valor": "NGC 6853",
+          "detalle": "Identificación de catálogo de la nebulosa planetaria."
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Nebulosa planetaria",
+          "detalle": "Capa de gas expulsada durante las últimas fases de evolución de una estrella de masa baja o intermedia."
+        },
+        {
+          "nombre": "Tamaño angular aparente",
+          "valor": "≈ 8′ × 6′",
+          "detalle": "Dimensiones aproximadas de la región brillante principal; la extensión medida depende del filtro y del umbral de emisión."
+        },
+        {
+          "nombre": "Estrella central",
+          "valor": "Enana blanca caliente",
+          "detalle": "El remanente estelar emite radiación ultravioleta que ioniza el gas expulsado y hace que la nebulosa brille."
+        }
+      ],
+      "estructura": "M27 presenta una estructura bipolar característica, con una región central más estrecha y lóbulos de emisión que le dan su aspecto de mancuerna o haltera. La envoltura está formada por gas expulsado por la estrella progenitora durante las etapas finales de su evolución. Las zonas externas, más débiles, muestran material que se ha expandido y mezclado progresivamente con el medio interestelar.",
+      "fisica": "Al abandonar la rama asintótica de las gigantes, la estrella progenitora expulsó sus capas externas y dejó expuesto un núcleo caliente que evolucionó hacia una enana blanca. La radiación ultravioleta de ese núcleo ioniza el gas circundante. La recombinación del hidrógeno y las transiciones de otros iones, especialmente oxígeno y nitrógeno, producen las líneas de emisión que dominan el brillo de la nebulosa. La forma bipolar puede estar relacionada con la distribución del material expulsado y con la interacción con el entorno estelar.",
+      "entorno": "M27 se encuentra en la constelación de Vulpecula, en una región del cielo situada entre el Cisne y el Águila. Es una de las nebulosas planetarias más conocidas y brillantes del cielo boreal, por lo que constituye un objetivo habitual tanto para la observación visual como para la astrofotografía.",
+      "interes": "La Nebulosa Dumbbell permite estudiar las fases finales de la evolución de estrellas de masa baja e intermedia, la formación de enanas blancas y el enriquecimiento del medio interestelar con material procesado en el interior estelar. Su estructura y sus distintas capas de emisión ofrecen información sobre cómo se expulsa y evoluciona el gas alrededor de la estrella central.",
+      "observacion": "M27 es relativamente brillante y puede observarse con telescopios modestos desde cielos oscuros. En astrofotografía destacan su región central y los lóbulos, mientras que las envolturas exteriores requieren más tiempo de integración y un procesado cuidadoso. Los filtros de contaminación lumínica pueden mejorar el contraste frente al fondo del cielo, aunque modifican la respuesta cromática de la imagen.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "210 min",
+        "sesiones": "No especificado",
+        "fechas": "22 de agosto de 2025",
+        "lugar": "Ribas de la Valduerna",
+        "filtro": "LP",
+        "nota": "Fotografía de M27 realizada por AstRoo con Seestar S50 y filtro LP. Tiempo total de integración: 210 minutos."
+      },
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición de referencia del centro de M27",
+        "ascension_recta": "19h 59m 36.34s",
+        "declinacion": "+22° 43′ 16.1″",
+        "ascension_recta_grados": 299.9014167,
+        "declinacion_grados": 22.7211389
+      },
+      "referencias": [],
+      "fuentes_urls": {}
     }
   ]
 }
