@@ -620,6 +620,28 @@
         "constelacion": "Andromeda",
         "constelacionEs": "Andrómeda"
       }
+    },
+    {
+      "objeto": "M27",
+      "nombre": "Nebulosa Dumbbell",
+      "titulo": "M27 — Nebulosa Dumbbell",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M027_S50_22-08-2025_210m_final_web.jpg",
+      "alt": "Fotografía de M27, la Nebulosa Dumbbell, realizada con Seestar S50 y filtro LP desde Ribas de la Valduerna",
+      "telescopio": "Seestar S50",
+      "exposicion": "210 min",
+      "fechas": "22 de agosto de 2025",
+      "lugar": "Ribas de la Valduerna",
+      "notas": "Filtro LP",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 299.9014167,
+        "dec": 22.7211389,
+        "raTexto": "19h 59m 36.34s",
+        "decTexto": "+22° 43′ 16.1″",
+        "constelacion": "Vulpecula",
+        "constelacionEs": "Zorra"
+      }
     }
   ]
 }
