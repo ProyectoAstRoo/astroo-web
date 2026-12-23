@@ -40,7 +40,7 @@
     },
     {
       "titulo": "DSPX · Guía general de procesos",
-      "categoria": "Guías",
+      "categoria": "Técnicas de procesado con DSPX",
       "tipo": "pdf",
       "descripcion": "Guía general de referencia de los procesos de DSPX: qué hace cada herramienta, cuándo utilizarla y cómo orientarse en el procesado de astrofotografía.",
       "archivo": "./assets/recursos/otros/dspx-procesos-resumen-astroo.pdf",
@@ -49,7 +49,7 @@
     },
     {
       "titulo": "DSPX · Procesado solar H-alfa",
-      "categoria": "Guías",
+      "categoria": "Técnicas de procesado con DSPX",
       "tipo": "pdf",
       "descripcion": "Guía práctica para procesar imágenes solares en H-alfa: contraste del disco, filamentos, fáculas, protuberancias, enfoque, reducción de ruido y color final.",
       "archivo": "./assets/recursos/otros/dspx-solar-h-alfa-tutorial-astroo.pdf",
@@ -58,37 +58,82 @@
     },
     {
       "titulo": "DSPX · Apilado paso a paso",
-      "categoria": "Guías",
+      "categoria": "Técnicas de procesado con DSPX",
       "tipo": "pdf",
       "descripcion": "Guía para preparar los archivos, configurar la sesión de preprocesado, analizar las tomas e integrarlas hasta obtener el master lineal.",
-      "archivo": "./assets/recursos/otros/dspx-apilado-tutorial-astroo.pdf",
+      "archivo": "./assets/recursos/guias/dspx-apilado-tutorial-astroo.pdf",
       "publicado": true,
       "descargable": true
     },
     {
       "titulo": "DSPX · Fase lineal",
-      "categoria": "Guías",
+      "categoria": "Técnicas de procesado con DSPX",
       "tipo": "pdf",
       "descripcion": "Guía de trabajo sobre el master recién apilado antes del estirado: recorte, Plate Solve, extracción y neutralización de fondo, calibración, deconvolución, reducción de ruido y separación de estrellas.",
-      "archivo": "./assets/recursos/otros/dspx-fase-lineal-tutorial-astroo.pdf",
+      "archivo": "./assets/recursos/guias/dspx-fase-lineal-tutorial-astroo.pdf",
       "publicado": true,
       "descargable": true
     },
     {
       "titulo": "DSPX · Fase no lineal",
-      "categoria": "Guías",
+      "categoria": "Técnicas de procesado con DSPX",
       "tipo": "pdf",
       "descripcion": "Guía del estirado y el retoque final: contraste, detalle, color, tratamiento separado de estrellas, recombinación y acabado.",
-      "archivo": "./assets/recursos/otros/dspx-fase-no-lineal-tutorial-astroo.pdf",
+      "archivo": "./assets/recursos/guias/dspx-fase-no-lineal-tutorial-astroo.pdf",
       "publicado": true,
       "descargable": true
     },
     {
       "titulo": "DSPX · Máscaras paso a paso",
-      "categoria": "Guías",
+      "categoria": "Técnicas de procesado con DSPX",
       "tipo": "pdf",
       "descripcion": "Guía práctica para crear y utilizar máscaras en DSPX: proteger zonas, seleccionar por tonos, brillo o color y aplicar ajustes localizados.",
       "archivo": "./assets/recursos/otros/dspx-mascaras-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Máscara de luminancia",
+      "categoria": "Técnicas de procesado con DSPX",
+      "tipo": "pdf",
+      "descripcion": "Tutorial práctico de Tone Mask: selección por luminosidad, fondo, objeto, medios tonos y bordes, con pasos y valores de partida.",
+      "archivo": "./assets/recursos/otros/dspx-mascara-luminancia-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Máscara de color",
+      "categoria": "Técnicas de procesado con DSPX",
+      "tipo": "pdf",
+      "descripcion": "Tutorial de Color Mask para seleccionar tonos concretos, controlar saturación y luminosidad y trabajar colores como H-alfa, O III o el azul de las galaxias.",
+      "archivo": "./assets/recursos/otros/dspx-mascara-color-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Máscara de estrellas",
+      "categoria": "Técnicas de procesado con DSPX",
+      "tipo": "pdf",
+      "descripcion": "Guía de Deep Star Mask para seleccionar, reducir, desaturar o proteger estrellas, y distinguir cuándo conviene separar las estrellas del objeto.",
+      "archivo": "./assets/recursos/otros/dspx-mascara-estrellas-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Máscara de rango",
+      "categoria": "Técnicas de procesado con DSPX",
+      "tipo": "pdf",
+      "descripcion": "Tutorial de Range Mask para seleccionar intervalos de brillo y aplicar ajustes localizados a nebulosidad, brazos de galaxias, núcleos o estrellas brillantes.",
+      "archivo": "./assets/recursos/otros/dspx-mascara-rango-tutorial-astroo.pdf",
+      "publicado": true,
+      "descargable": true
+    },
+    {
+      "titulo": "DSPX · Selección a mano",
+      "categoria": "Técnicas de procesado con DSPX",
+      "tipo": "pdf",
+      "descripcion": "Guía de selección manual con elipse, herramienta libre, polígono y varita mágica; incluye el uso del calado para lograr transiciones suaves.",
+      "archivo": "./assets/recursos/otros/dspx-seleccion-mano-tutorial-astroo.pdf",
       "publicado": true,
       "descargable": true
     }
