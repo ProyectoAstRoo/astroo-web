@@ -2386,6 +2386,66 @@
       },
       "referencias": [],
       "fuentes_urls": {}
+    }    ,
+    {
+      "id": "M18",
+      "aliases": [
+        "Messier 18",
+        "NGC 6613"
+      ],
+      "nombre": "Cúmulo abierto M18",
+      "catalogo": "Messier",
+      "tipo": "Cúmulo abierto.",
+      "constelacion": "Sagittarius (Sagitario)",
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 4 200 años luz",
+          "detalle": "Valor aproximado; las estimaciones publicadas presentan cierta dispersión según el método empleado."
+        },
+        {
+          "nombre": "Designación NGC",
+          "valor": "NGC 6613",
+          "detalle": "Identificación de catálogo del cúmulo abierto."
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Cúmulo abierto",
+          "detalle": "Agrupación de estrellas jóvenes nacidas de una misma nube de gas."
+        },
+        {
+          "nombre": "Tamaño angular aparente",
+          "valor": "≈ 9′",
+          "detalle": "Dimensión aproximada del cúmulo."
+        },
+        {
+          "nombre": "Magnitud aparente",
+          "valor": "≈ 6,9",
+          "detalle": "Magnitud visual integrada aproximada del cúmulo."
+        }
+      ],
+      "estructura": "M18 es un cúmulo abierto compacto de estrellas jóvenes en Sagitario, con una veintena de estrellas brillantes sobre un fondo muy rico de la Vía Láctea.",
+      "fisica": "Las estrellas de un cúmulo abierto se formaron a partir de una misma nube molecular y se mantienen unidas por la gravedad mutua durante un tiempo limitado, hasta dispersarse gradualmente.",
+      "entorno": "M18 se encuentra en la constelación de Sagitario, en una zona rica de la Vía Láctea próxima a otros objetos conocidos como M17, la Nebulosa Omega, y M24, la Nube Estelar de Sagitario.",
+      "interes": "M18 permite observar un cúmulo abierto joven y compararlo con las nebulosas de emisión vecinas de la región de Sagitario.",
+      "observacion": "M18 puede observarse con prismáticos y telescopios modestos desde cielos oscuros, mejor en las noches de verano. En astrofotografía destaca sobre el denso fondo estelar de la Vía Láctea.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "33 min",
+        "sesiones": "1 noche",
+        "fechas": "7 de agosto de 2026",
+        "lugar": "Ribas de la Valduerna",
+        "nota": "Fotografía de M18 realizada por AstRoo con Seestar S50. Tiempo total de integración: 33 minutos."
+      },
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición de referencia del centro de M18",
+        "ascension_recta": "18h 19m 54.00s",
+        "declinacion": "−17° 08′ 00.0″",
+        "ascension_recta_grados": 274.975,
+        "declinacion_grados": -17.1333333
+      },
+      "referencias": [],
+      "fuentes_urls": {}
     }
   ]
 }
