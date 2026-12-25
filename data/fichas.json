@@ -2322,6 +2322,70 @@
       },
       "referencias": [],
       "fuentes_urls": {}
+    },
+    {
+      "id": "M17",
+      "aliases": [
+        "M 17",
+        "Messier 17",
+        "NGC 6618",
+        "Nebulosa Omega",
+        "Nebulosa del Cisne",
+        "Omega Nebula"
+      ],
+      "nombre": "Nebulosa Omega",
+      "catalogo": "Messier",
+      "tipo": "Región H II; nebulosa de emisión asociada a un cúmulo abierto joven.",
+      "constelacion": "Sagittarius (Sagitario)",
+      "parametros": [
+        {
+          "nombre": "Distancia",
+          "valor": "≈ 5 000–6 000 años luz",
+          "detalle": "Valor aproximado; las estimaciones publicadas presentan cierta dispersión según el método empleado."
+        },
+        {
+          "nombre": "Designación NGC",
+          "valor": "NGC 6618",
+          "detalle": "Identificación de catálogo de la nebulosa y del cúmulo abierto asociado."
+        },
+        {
+          "nombre": "Tipo",
+          "valor": "Región H II",
+          "detalle": "Nube de gas ionizado por la radiación ultravioleta de estrellas jóvenes y calientes."
+        },
+        {
+          "nombre": "Tamaño angular aparente",
+          "valor": "≈ 11′",
+          "detalle": "Dimensión aproximada de la región brillante principal; la extensión medida depende del filtro y del umbral de emisión."
+        },
+        {
+          "nombre": "Magnitud aparente",
+          "valor": "≈ 6,0",
+          "detalle": "Magnitud visual integrada aproximada de la nebulosa."
+        }
+      ],
+      "estructura": "M17 presenta una barra brillante de gas ionizado de la que parten estructuras más difusas, con un aspecto que recuerda a la letra griega omega o a un cisne. La nebulosa está asociada a una nube molecular extensa y a un cúmulo abierto joven, NGC 6618, cuyas estrellas más calientes excitan el gas circundante. Se observa prácticamente de canto, lo que concentra su brillo en la región central.",
+      "fisica": "La radiación ultravioleta de las estrellas jóvenes y masivas del cúmulo asociado ioniza el hidrógeno de la nube, que al recombinarse emite la luz característica de las regiones H II. Es una de las regiones de formación estelar más brillantes y masivas de la Vía Láctea, con miles de estrellas jóvenes en su interior.",
+      "entorno": "M17 se encuentra en la constelación de Sagitario, en una zona rica de la Vía Láctea próxima a otras nebulosas conocidas como M16, la Nebulosa del Águila, y M8, la Nebulosa de la Laguna.",
+      "interes": "La Nebulosa Omega permite estudiar la formación de estrellas masivas y la interacción entre un cúmulo abierto muy joven y la nube molecular de la que nació.",
+      "observacion": "M17 es una de las nebulosas de emisión más brillantes del cielo y puede observarse con telescopios modestos desde cielos oscuros, mejor en las noches de verano. En astrofotografía destacan su barra central brillante y las nubes de gas que la rodean; la contaminación lumínica reduce el contraste de las regiones más débiles.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "73 min",
+        "sesiones": "1 noche",
+        "fechas": "21 de julio de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Desde mi terraza con mucha contaminación de luz. Mal cielo. Fotografía de M17 realizada por AstRoo con Seestar S50. Tiempo total de integración: 73 minutos."
+      },
+      "coordenadas": {
+        "sistema": "ICRS / época J2000.0; posición de referencia del centro de M17",
+        "ascension_recta": "18h 20m 26.00s",
+        "declinacion": "−16° 10′ 36.0″",
+        "ascension_recta_grados": 275.1083333,
+        "declinacion_grados": -16.1766667
+      },
+      "referencias": [],
+      "fuentes_urls": {}
     }
   ]
 }
