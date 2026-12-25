@@ -642,6 +642,28 @@
         "constelacion": "Vulpecula",
         "constelacionEs": "Zorra"
       }
+    },
+    {
+      "objeto": "M17",
+      "nombre": "Nebulosa Omega",
+      "titulo": "M17 — Nebulosa Omega",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M017_S50_21-07-2025_73m_final_web.jpg",
+      "alt": "Fotografía de M17, la Nebulosa Omega, realizada con Seestar S50 desde Villarcayo",
+      "telescopio": "Seestar S50",
+      "exposicion": "73 min",
+      "fechas": "21 de julio de 2025",
+      "lugar": "Villarcayo",
+      "notas": "Desde mi terraza con mucha contaminación de luz. Mal cielo.",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 275.1083333,
+        "dec": -16.1766667,
+        "raTexto": "18h 20m 26.00s",
+        "decTexto": "−16° 10′ 36.0″",
+        "constelacion": "Sagittarius",
+        "constelacionEs": "Sagitario"
+      }
     }
   ]
 }
