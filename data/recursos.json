@@ -33,8 +33,8 @@
       "titulo": "Calendario lunar 2027",
       "categoria": "Herramientas astronómicas",
       "tipo": "pdf",
-      "descripcion": "Fases de la Luna de todo 2027, con Luna nueva y Luna llena marcadas y las noches buenas para cielo profundo. PDF con fondo blanco.",
-      "archivo": "./assets/recursos/otros/calendario-lunar-2027-astroo-v2-blanco.pdf",
+      "descripcion": "Fases de la Luna de todo 2027, con Luna nueva y Luna llena marcadas y las noches buenas para cielo profundo, con Luna por debajo del 20%. PDF con fondo blanco.",
+      "archivo": "./assets/recursos/otros/calendario-lunar-2027-astroo-v3-20-blanco.pdf",
       "publicado": true,
       "descargable": true
     },
