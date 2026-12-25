@@ -665,6 +665,29 @@
         "constelacion": "Sagittarius",
         "constelacionEs": "Sagitario"
       }
+    },
+    {
+      "objeto": "M18",
+      "nombre": "Cúmulo abierto M18",
+      "titulo": "M18 — Cúmulo abierto en Sagitario",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M018_S50_07-08-2026_33m_final_web.jpg",
+      "alt": "Fotografía de M18, cúmulo abierto en Sagitario, realizada con Seestar S50 desde Ribas de la Valduerna",
+      "telescopio": "Seestar S50",
+      "exposicion": "33 min",
+      "sesiones": "1 noche",
+      "fechas": "7 de agosto de 2026",
+      "lugar": "Ribas de la Valduerna",
+      "notas": "",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 274.975,
+        "dec": -17.1333333,
+        "raTexto": "18h 19m 54.00s",
+        "decTexto": "−17° 08′ 00.0″",
+        "constelacion": "Sagittarius",
+        "constelacionEs": "Sagitario"
+      }
     }
   ]
 }
