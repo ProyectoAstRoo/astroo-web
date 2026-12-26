@@ -34,6 +34,16 @@ header.top h1{margin:0;font-size:clamp(1.55rem,4.5vw,2.4rem);line-height:1.12}
 header.top h1 .o{color:var(--orange)}
 header.top p{margin:8px 0 0;color:var(--muted);max-width:72ch;line-height:1.5;font-size:.98rem}
 header.top p b{color:var(--ink)}
+.backbar{position:sticky;top:10px;z-index:50;display:flex;margin-bottom:14px}
+.backbtn{
+  display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:11px 18px;
+  border:1px solid var(--orange);border-radius:999px;background:rgba(8,16,44,.94);
+  color:var(--orange2);text-decoration:none;font-size:1rem;
+  font-family:"Nasalization",system-ui,sans-serif;letter-spacing:.02em;
+  box-shadow:0 6px 22px rgba(0,0,0,.45);
+}
+.backbtn:hover{background:rgba(255,138,42,.16);color:#ffd2a3}
+.backbtn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .keyline{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .keyline>span{
   border:1px solid var(--line);background:rgba(11,21,51,.75);border-radius:999px;
@@ -142,6 +152,9 @@ footer{color:var(--faint);font-size:.84rem;line-height:1.55;margin-top:18px;padd
 </head>
 <body>
 <div class="wrap">
+  <nav class="backbar" aria-label="Volver">
+    <a class="backbtn" href="https://www.astroo.es/#recursos"><span aria-hidden="true">←</span> Volver a AstRoo</a>
+  </nav>
   <header class="top">
     <h1>¿Qué cielo cabe en tu <span class="o">sensor</span>?</h1>
     <p>Elige equipo y objeto, y míralo <b>a escala real</b> dentro del rectángulo del sensor: Seestar y demás telescopios inteligentes, tus tubos con el SmartEye, cámaras dedicadas y réflex, o tu propio sensor. Ojo con las fichas: el <b>2,8°</b> del S50 Pro es la <b>diagonal</b>; sus lados son <b>1,38° × 2,45°</b>.</p>
