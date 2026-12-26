@@ -32,12 +32,13 @@
   ajustarTamano();
   window.addEventListener('resize', ajustarTamano);
 
-  // Mayoría blancas (~70 %), alguna naranja AstRoo (~20 %) y alguna verde (~10 %).
+  // Colores: 45 % blancas, 25 % naranjas AstRoo, 15 % verdes y 15 % moradas.
   function elegirColor() {
     var azar = Math.random();
-    if (azar < 0.7) return '255, 255, 255';
-    if (azar < 0.9) return '255, 140, 40';
-    return '130, 255, 175';
+    if (azar < 0.45) return '255, 255, 255';
+    if (azar < 0.70) return '255, 140, 40';
+    if (azar < 0.85) return '130, 255, 175';
+    return '190, 130, 255';
   }
 
   var temporizador = null;
@@ -46,10 +47,10 @@
 
   function programarSiguiente(demora) {
     if (temporizador !== null || document.hidden) return;
-    // Primera estrella al segundo de cargar; después, una cada 4-6 segundos.
+    // Primera estrella al segundo de cargar; después, una cada 8-12 segundos.
     temporizador = window.setTimeout(
       lanzar,
-      typeof demora === 'number' ? demora : 4000 + Math.random() * 2000
+      typeof demora === 'number' ? demora : 8000 + Math.random() * 4000
     );
   }
 
@@ -76,6 +77,8 @@
       longitud: 260 + Math.random() * 180,
       duracion: 1400 + Math.random() * 400,
       color: elegirColor(),
+      // Grosor variable aleatorio: unas más gruesas que otras (2-4,5 px).
+      grosor: 2 + Math.random() * 2.5,
       comienzo: null
     };
 
@@ -101,6 +104,9 @@
     var colaX = cabezaX - estrella.direccionX * estrella.longitud;
     var colaY = cabezaY - estrella.direccionY * estrella.longitud;
     var opacidad = Math.sin(Math.PI * progreso);
+    // Cabeza y brillo proporcionales al grosor (antes: 3,5 y 14 px con grosor 3).
+    var radioCabeza = estrella.grosor * 3.5 / 3;
+    var radioBrillo = estrella.grosor * 14 / 3;
 
     var degradado = ctx.createLinearGradient(colaX, colaY, cabezaX, cabezaY);
     degradado.addColorStop(0, 'rgba(' + estrella.color + ', 0)');
@@ -108,27 +114,27 @@
 
     ctx.save();
     ctx.lineCap = 'round';
-    ctx.lineWidth = 3;
+    ctx.lineWidth = estrella.grosor;
     ctx.strokeStyle = degradado;
     ctx.shadowColor = 'rgba(' + estrella.color + ', ' + (0.95 * opacidad).toFixed(3) + ')';
-    ctx.shadowBlur = 24;
+    ctx.shadowBlur = estrella.grosor * 8;
     ctx.beginPath();
     ctx.moveTo(colaX, colaY);
     ctx.lineTo(cabezaX, cabezaY);
     ctx.stroke();
 
-    var brillo = ctx.createRadialGradient(cabezaX, cabezaY, 0, cabezaX, cabezaY, 14);
+    var brillo = ctx.createRadialGradient(cabezaX, cabezaY, 0, cabezaX, cabezaY, radioBrillo);
     brillo.addColorStop(0, 'rgba(' + estrella.color + ', ' + opacidad.toFixed(3) + ')');
     brillo.addColorStop(0.35, 'rgba(' + estrella.color + ', ' + (0.55 * opacidad).toFixed(3) + ')');
     brillo.addColorStop(1, 'rgba(' + estrella.color + ', 0)');
     ctx.fillStyle = brillo;
     ctx.beginPath();
-    ctx.arc(cabezaX, cabezaY, 14, 0, Math.PI * 2);
+    ctx.arc(cabezaX, cabezaY, radioBrillo, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = 'rgba(' + estrella.color + ', ' + opacidad.toFixed(3) + ')';
     ctx.beginPath();
-    ctx.arc(cabezaX, cabezaY, 3.5, 0, Math.PI * 2);
+    ctx.arc(cabezaX, cabezaY, radioCabeza, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
