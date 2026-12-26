@@ -48,7 +48,7 @@
       "descargable": false
     },
     {
-      "titulo": "DSPX · Guía general de procesos",
+      "titulo": "Campo del sensor · Simulador de encuadre",       "categoria": "Herramientas astronómicas",       "tipo": "html",       "descripcion": "Comprueba qué campo abarca el sensor de tu telescopio o cámara sobre cada objeto, si cabe entero o hace falta mosaico. Incluye Seestar, SmartEye y cámaras dedicadas.",       "archivo": "./campo-s50-pro.html",       "publicado": true,       "descargable": false     },     {       "titulo": "DSPX · Guía general de procesos",
       "categoria": "Técnicas de procesado con DSPX",
       "tipo": "pdf",
       "descripcion": "Guía general de referencia de los procesos de DSPX: qué hace cada herramienta, cuándo utilizarla y cómo orientarse en el procesado de astrofotografía.",
