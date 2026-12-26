@@ -34,7 +34,7 @@ header.top h1{margin:0;font-size:clamp(1.55rem,4.5vw,2.4rem);line-height:1.12}
 header.top h1 .o{color:var(--orange)}
 header.top p{margin:8px 0 0;color:var(--muted);max-width:72ch;line-height:1.5;font-size:.98rem}
 header.top p b{color:var(--ink)}
-.backbar{position:sticky;top:10px;z-index:50;display:flex;margin-bottom:14px}
+.backbar{display:flex;justify-content:flex-end;margin-bottom:10px}
 .backbtn{
   display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:11px 18px;
   border:1px solid var(--orange);border-radius:999px;background:rgba(8,16,44,.94);
@@ -147,6 +147,15 @@ footer{color:var(--faint);font-size:.84rem;line-height:1.55;margin-top:18px;padd
 .custombox[hidden]{display:none}
 .custombox .row2{margin-top:10px}
 .custombox .row2:first-child{margin-top:0}
+.searchrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.searchrow .btn{padding-left:18px;padding-right:18px}
+.suggest{margin-top:8px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#0a1430}
+.suggest[hidden]{display:none}
+.suggest button{display:flex;justify-content:space-between;gap:12px;width:100%;appearance:none;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 13px;min-height:48px;cursor:pointer;font:inherit;font-size:.95rem;text-align:left}
+.suggest button:last-child{border-bottom:0}
+.suggest button:hover,.suggest button:focus-visible{background:rgba(255,138,42,.14);outline:none}
+.suggest button small{color:var(--muted);white-space:nowrap}
+.sublabel{font-size:.82rem;color:var(--muted);display:block;margin:14px 0 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -157,7 +166,7 @@ footer{color:var(--faint);font-size:.84rem;line-height:1.55;margin-top:18px;padd
   </nav>
   <header class="top">
     <h1>¿Qué cielo cabe en tu <span class="o">sensor</span>?</h1>
-    <p>Elige equipo y objeto, y míralo <b>a escala real</b> dentro del rectángulo del sensor: Seestar y demás telescopios inteligentes, tus tubos con el SmartEye, cámaras dedicadas y réflex, o tu propio sensor. Ojo con las fichas: el <b>2,8°</b> del S50 Pro es la <b>diagonal</b>; sus lados son <b>1,38° × 2,45°</b>.</p>
+    <p>Elige equipo, escribe o elige el objeto, y míralo <b>a escala real</b> dentro del rectángulo del sensor: Seestar y demás telescopios inteligentes, tus tubos con el SmartEye, cámaras dedicadas y réflex, o tu propio sensor. Ojo con las fichas: el <b>2,8°</b> del S50 Pro es la <b>diagonal</b>; sus lados son <b>1,38° × 2,45°</b>.</p>
     <div class="keyline" aria-label="Datos clave del equipo elegido">
       <span id="keyEquip">Seestar S50 Pro · tele</span>
       <span>Campo <b id="keyField">1,38° × 2,45°</b></span>
@@ -228,14 +237,24 @@ footer{color:var(--faint);font-size:.84rem;line-height:1.55;margin-top:18px;padd
       </div>
 
       <div class="group">
-        <label for="objSel">Objeto</label>
+        <label for="objSearch">Objeto · escríbelo tú</label>
+        <div class="searchrow">
+          <input type="text" id="objSearch" placeholder="p. ej. Roseta, M42, NGC 7000…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="searchHint">
+          <button type="button" class="btn primary" id="objSearchBtn">Buscar</button>
+        </div>
+        <div class="suggest" id="objSuggest" hidden></div>
+        <p class="hint" id="searchHint">Escribe el nombre como lo dices tú: Roseta, Andrómeda, Cabeza de Caballo, M 42, NGC7000, IC 1805… y pulsa Buscar o toca una sugerencia.</p>
+        <label class="sublabel" for="objSel">O elige de la lista</label>
         <select id="objSel"></select>
         <p class="hint" id="objNote"></p>
-        <div class="row2" style="margin-top:12px">
-          <label><span>Ancho propio (′)</span><input type="number" id="custW" min="0.1" step="any" inputmode="decimal" placeholder="p. ej. 95"></label>
-          <label><span>Alto propio (′)</span><input type="number" id="custH" min="0.1" step="any" inputmode="decimal" placeholder="p. ej. 60"></label>
+        <span class="sublabel">¿No está? Créalo tú con su tamaño</span>
+        <label style="font-size:.82rem;color:var(--muted);display:block"><span style="display:block;margin-bottom:6px">Nombre de tu objeto</span>
+          <input type="text" id="custName" placeholder="p. ej. Mi nebulosa" autocomplete="off"></label>
+        <div class="row2" style="margin-top:10px">
+          <label><span>Ancho (′ de arco)</span><input type="number" id="custW" min="0.1" step="any" inputmode="decimal" placeholder="p. ej. 80"></label>
+          <label><span>Alto (′ de arco)</span><input type="number" id="custH" min="0.1" step="any" inputmode="decimal" placeholder="p. ej. 60"></label>
         </div>
-        <p class="hint">Escribe un tamaño y se usa ese objeto en vez del elegido. Borra los dos números para volver.</p>
+        <p class="hint">Al escribir ancho y alto se usa tu objeto en vez del de la lista. Borra los dos números para volver a la lista.</p>
       </div>
 
       <div class="group">
@@ -397,6 +416,103 @@ var OBJECTS=[
  {g:"Gran campo (para el gran angular)",id:"osa",name:"Osa Mayor (el Carro y más)",w:1800,h:1200,type:"constel",ang:0,color:"#cfe4ff",pattern:"osa",note:"El Carro solo ya mide unos 25° de punta a punta. Terreno del gran angular."},
  {g:"Gran campo (para el gran angular)",id:"triangulo",name:"Triángulo de verano",w:2100,h:1500,type:"constel",ang:0,color:"#cfe4ff",pattern:"tri",note:"Vega, Deneb y Altair abarcan unos 35°. Ni el gran angular lo mete sin recortar algo."}
 ];
+
+/* nombres coloquiales de los de siempre, para poder escribirlos tal cual */
+var AKA={
+ m31:"andromeda",m33:"triangulo",m51:"remolino whirlpool",m101:"molinete pinwheel",
+ m104:"sombrero",ngc253:"escultor sculptor",m42:"orion gran nebulosa",m8:"laguna lagoon",
+ m17:"omega cisne herradura",m16:"aguila eagle pilares",m20:"trifida trifid",
+ ngc7000:"norteamerica north america",roseta:"roseta ngc2237 ngc2244 caldwell49",
+ california:"california ngc1499",velo:"velo bucle cisne veil cygnus loop ngc6960 ngc6992",
+ m45:"pleyades pleiades siete hermanas",doble:"doble cumulo perseo ngc869 ngc884",
+ m13:"hercules gran cumulo",m27:"dumbbell mancuerna",m57:"anillo ring",
+ luna:"luna moon",orion:"orion constelacion",osa:"osa mayor carro",triangulo:"triangulo verano"
+};
+OBJECTS.forEach(function(o){o.aka=AKA[o.id]||""});
+/* catalogo ampliado: w,h en minutos de arco, tamanos visuales habituales redondeados */
+OBJECTS.push.apply(OBJECTS,[
+ {g:"Galaxias",id:"triplete-leo",name:"Triplete de Leo · M65, M66 y NGC 3628",w:50,h:35,type:"galaxy",ang:0,color:"#ffd9a0",aka:"triplete leo trio",note:"Las tres juntas abarcan unos 50′ × 35′ de cielo. Cada una por separado también está en la lista."},
+ {g:"Galaxias",id:"markarian",name:"Cadena de Markarian · Virgo",w:90,h:35,type:"galaxy",ang:-20,color:"#d7e6ff",aka:"cadena markarian virgo",note:"La cadena completa de galaxias abarca algo más de 1° de punta a punta."},
+ {g:"Galaxias",id:"m65",name:"M65 · Galaxia en Leo",w:9.8,h:2.9,type:"galaxy",ang:20,color:"#ffd9a0",aka:""},
+ {g:"Galaxias",id:"m66",name:"M66 · Galaxia en Leo",w:9.1,h:4.2,type:"galaxy",ang:-15,color:"#ffd9a0",aka:""},
+ {g:"Galaxias",id:"ngc3628",name:"NGC 3628 · Galaxia Hamburguesa",w:15,h:3.6,type:"galaxy",ang:10,color:"#ffd9a0",aka:"hamburguesa hamburger"},
+ {g:"Galaxias",id:"m74",name:"M74 · Galaxia Fantasma",w:10.5,h:9.5,type:"galaxy",ang:0,color:"#cfe4ff",aka:"fantasma phantom"},
+ {g:"Galaxias",id:"m77",name:"M77 · Galaxia en la Ballena",w:7.1,h:6,type:"galaxy",ang:0,color:"#d7e6ff",aka:""},
+ {g:"Galaxias",id:"m81",name:"M81 · Galaxia de Bode",w:26.9,h:14.1,type:"galaxy",ang:30,color:"#ffd9a0",aka:"bode"},
+ {g:"Galaxias",id:"m82",name:"M82 · Galaxia del Cigarro",w:11.2,h:4.3,type:"galaxy",ang:25,color:"#ffb08a",aka:"cigarro cigar"},
+ {g:"Galaxias",id:"m83",name:"M83 · Molinillo Austral",w:12.9,h:11.5,type:"galaxy",ang:0,color:"#cfe4ff",aka:"molinillo austral southern pinwheel"},
+ {g:"Galaxias",id:"m87",name:"M87 · Galaxia en Virgo",w:7.2,h:6.8,type:"galaxy",ang:0,color:"#ffe3b3",aka:"virgo a"},
+ {g:"Galaxias",id:"m94",name:"M94 · Galaxia Ojo de Cocodrilo",w:11.2,h:9.1,type:"galaxy",ang:0,color:"#d7e6ff",aka:"ojo cocodrilo"},
+ {g:"Galaxias",id:"m100",name:"M100 · Galaxia en Coma",w:7.4,h:6.3,type:"galaxy",ang:0,color:"#cfe4ff",aka:""},
+ {g:"Galaxias",id:"m106",name:"M106 · Galaxia en Canes Venatici",w:18.6,h:7.2,type:"galaxy",ang:-25,color:"#d7e6ff",aka:""},
+ {g:"Galaxias",id:"ngc891",name:"NGC 891 · Galaxia de canto en Andrómeda",w:13.5,h:2.5,type:"galaxy",ang:65,color:"#ffd9a0",aka:"canto silver sliver"},
+ {g:"Galaxias",id:"ngc2403",name:"NGC 2403 · Galaxia en la Jirafa",w:21.9,h:12.3,type:"galaxy",ang:-30,color:"#cfe4ff",aka:""},
+ {g:"Galaxias",id:"ngc2903",name:"NGC 2903 · Galaxia en Leo",w:12.6,h:6,type:"galaxy",ang:-20,color:"#d7e6ff",aka:""},
+ {g:"Galaxias",id:"ngc4565",name:"NGC 4565 · Galaxia Aguja",w:15.8,h:2.1,type:"galaxy",ang:-35,color:"#ffd9a0",aka:"aguja needle"},
+ {g:"Galaxias",id:"ngc4631",name:"NGC 4631 · Galaxia Ballena",w:15.5,h:2.7,type:"galaxy",ang:10,color:"#ffd9a0",aka:"ballena whale"},
+ {g:"Galaxias",id:"ngc5907",name:"NGC 5907 · Galaxia Astilla",w:12.6,h:1.4,type:"galaxy",ang:-50,color:"#d7e6ff",aka:"astilla splinter"},
+ {g:"Galaxias",id:"ngc6946",name:"NGC 6946 · Galaxia Fuegos Artificiales",w:11,h:9.8,type:"galaxy",ang:0,color:"#cfe4ff",aka:"fuegos artificiales fireworks"},
+ {g:"Galaxias",id:"ngc7331",name:"NGC 7331 · Galaxia en Pegaso",w:10.5,h:3.7,type:"galaxy",ang:-40,color:"#ffd9a0",aka:""},
+ {g:"Nebulosas",id:"m1",name:"M1 · Nebulosa del Cangrejo",w:7,h:5,type:"nebula",ang:-30,color:"#ffb08a",aka:"cangrejo crab"},
+ {g:"Nebulosas",id:"m78",name:"M78 · Nebulosa de reflexión en Orión",w:8,h:6,type:"nebula",ang:0,color:"#9fd8ff",aka:"casper"},
+ {g:"Nebulosas",id:"ic434",name:"IC 434 · Cabeza de Caballo",w:60,h:10,type:"nebula",ang:70,color:"#ff8f8f",aka:"caballo horsehead barnard33 b33",note:"La franja de IC 434 mide unos 60′ de largo; la cabeza en sí es mucho más pequeña, unos 6′. El encuadre bueno suele incluir también la Llama."},
+ {g:"Nebulosas",id:"ngc2024",name:"NGC 2024 · Nebulosa de la Llama",w:30,h:30,type:"nebula",ang:0,color:"#ffb08a",aka:"llama flame"},
+ {g:"Nebulosas",id:"ngc2264",name:"NGC 2264 · Cono y Árbol de Navidad",w:40,h:20,type:"nebula",ang:30,color:"#ff9d9d",aka:"cono arbol navidad cone christmas tree"},
+ {g:"Nebulosas",id:"ic405",name:"IC 405 · Estrella Llameante",w:30,h:19,type:"nebula",ang:-20,color:"#ff9d9d",aka:"llameante flaming star"},
+ {g:"Nebulosas",id:"ic410",name:"IC 410 · Nebulosa de los Renacuajos",w:40,h:30,type:"nebula",ang:0,color:"#8fe3c8",aka:"renacuajos tadpoles"},
+ {g:"Nebulosas",id:"ic417",name:"IC 417 · Nebulosa de la Araña",w:13,h:10,type:"nebula",ang:0,color:"#ff9d9d",aka:"arana spider"},
+ {g:"Nebulosas",id:"ngc2174",name:"NGC 2174 · Cabeza de Mono",w:40,h:30,type:"nebula",ang:0,color:"#ff9d9d",aka:"mono monkey head"},
+ {g:"Nebulosas",id:"ic1805",name:"IC 1805 · Nebulosa Corazón",w:60,h:60,type:"nebula",ang:0,color:"#ff8f8f",aka:"corazon heart"},
+ {g:"Nebulosas",id:"ic1848",name:"IC 1848 · Nebulosa Alma",w:60,h:30,type:"nebula",ang:-15,color:"#ff8f8f",aka:"alma soul"},
+ {g:"Nebulosas",id:"ngc281",name:"NGC 281 · Nebulosa Pacman",w:35,h:30,type:"nebula",ang:0,color:"#ff9d9d",aka:"pacman"},
+ {g:"Nebulosas",id:"ngc7635",name:"NGC 7635 · Nebulosa Burbuja",w:15,h:8,type:"nebula",ang:-20,color:"#f2a7c3",aka:"burbuja bubble"},
+ {g:"Nebulosas",id:"ngc7380",name:"NGC 7380 · Nebulosa del Mago",w:25,h:20,type:"nebula",ang:0,color:"#ff9d9d",aka:"mago wizard"},
+ {g:"Nebulosas",id:"ngc6888",name:"NGC 6888 · Nebulosa Creciente",w:25,h:18,type:"nebula",ang:-30,color:"#8fe3ff",aka:"creciente crescent cerebro"},
+ {g:"Nebulosas",id:"ic5070",name:"IC 5070 · Nebulosa Pelícano",w:80,h:70,type:"nebula",ang:0,color:"#ff8f8f",aka:"pelicano pelican"},
+ {g:"Nebulosas",id:"ic1396a",name:"IC 1396A · Trompa de Elefante",w:20,h:10,type:"nebula",ang:40,color:"#ffb08a",aka:"trompa elefante elephant trunk",note:"La trompa en sí, dentro de la enorme IC 1396. Si quieres la nebulosa entera, búscala como IC 1396."},
+ {g:"Nebulosas",id:"ic1396",name:"IC 1396 · Nebulosa en Cefeo (entera)",w:170,h:170,type:"nebula",ang:0,color:"#ff9d9d",aka:"cefeo"},
+ {g:"Nebulosas",id:"ngc7023",name:"NGC 7023 · Nebulosa Iris",w:18,h:18,type:"nebula",ang:0,color:"#9fd8ff",aka:"iris"},
+ {g:"Nebulosas",id:"ngc6960",name:"NGC 6960 · Velo oeste, Escoba de Bruja",w:70,h:6,type:"loop",ang:70,color:"#8fe3ff",aka:"velo oeste escoba bruja witches broom"},
+ {g:"Nebulosas",id:"ngc6992",name:"NGC 6992 · Velo este",w:60,h:8,type:"loop",ang:-60,color:"#8fe3ff",aka:"velo este"},
+ {g:"Nebulosas",id:"sh2101",name:"Sh2-101 · Nebulosa Tulipán",w:16,h:9,type:"nebula",ang:-20,color:"#ff9d9d",aka:"tulipan tulip"},
+ {g:"Nebulosas",id:"ngc7822",name:"NGC 7822 · Nebulosa en Cefeo",w:60,h:30,type:"nebula",ang:20,color:"#ff9d9d",aka:""},
+ {g:"Nebulosas",id:"ngc2359",name:"NGC 2359 · Casco de Thor",w:9,h:6,type:"nebula",ang:0,color:"#8fe3ff",aka:"casco thor helmet"},
+ {g:"Cúmulos y planetarias",id:"m44",name:"M44 · El Pesebre",w:95,h:95,type:"cluster",ang:0,color:"#dbe9ff",aka:"pesebre beehive colmena"},
+ {g:"Cúmulos y planetarias",id:"m35",name:"M35 · Cúmulo en Géminis",w:28,h:28,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m36",name:"M36 · Cúmulo en Auriga",w:12,h:12,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m37",name:"M37 · Cúmulo en Auriga",w:24,h:24,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m38",name:"M38 · Cúmulo en Auriga",w:21,h:21,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m34",name:"M34 · Cúmulo en Perseo",w:35,h:35,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m39",name:"M39 · Cúmulo en el Cisne",w:32,h:32,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m41",name:"M41 · Cúmulo en Can Mayor",w:38,h:38,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m46",name:"M46 · Cúmulo en Puppis",w:27,h:27,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m47",name:"M47 · Cúmulo en Puppis",w:30,h:30,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m48",name:"M48 · Cúmulo en la Hidra",w:54,h:54,type:"cluster",ang:0,color:"#dbe9ff",aka:""},
+ {g:"Cúmulos y planetarias",id:"m52",name:"M52 · Cúmulo en Casiopea",w:13,h:13,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m67",name:"M67 · Cúmulo en Cáncer",w:30,h:30,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m11",name:"M11 · Cúmulo del Pato Salvaje",w:14,h:14,type:"cluster",ang:0,color:"#dbe9ff",aka:"pato salvaje wild duck"},
+ {g:"Cúmulos y planetarias",id:"m24",name:"M24 · Nube Estelar de Sagitario",w:90,h:35,type:"cluster",ang:-20,color:"#dbe9ff",aka:"nube sagitario"},
+ {g:"Cúmulos y planetarias",id:"ngc457",name:"NGC 457 · Cúmulo Búho (ET)",w:13,h:13,type:"cluster",ang:0,color:"#dbe9ff",aka:"buho et libelula"},
+ {g:"Cúmulos y planetarias",id:"ngc7789",name:"NGC 7789 · Rosa de Carolina",w:16,h:16,type:"cluster",ang:0,color:"#ffe9c4",aka:"rosa carolina"},
+ {g:"Cúmulos y planetarias",id:"mel15",name:"Melotte 15 · Cúmulo del Corazón",w:21,h:21,type:"cluster",ang:0,color:"#dbe9ff",aka:"melotte15 corazon"},
+ {g:"Cúmulos y planetarias",id:"m2",name:"M2 · Globular en Acuario",w:12.9,h:12.9,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m3",name:"M3 · Globular en Canes Venatici",w:18,h:18,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m4",name:"M4 · Globular en Escorpio",w:26.3,h:26.3,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m5",name:"M5 · Globular en la Serpiente",w:17.4,h:17.4,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m15",name:"M15 · Globular en Pegaso",w:12.3,h:12.3,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m22",name:"M22 · Globular en Sagitario",w:24,h:24,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"m92",name:"M92 · Globular en Hércules",w:14,h:14,type:"cluster",ang:0,color:"#ffe9c4",aka:""},
+ {g:"Cúmulos y planetarias",id:"ngc5139",name:"NGC 5139 · Omega Centauri",w:36.3,h:36.3,type:"cluster",ang:0,color:"#ffe9c4",aka:"omega centauri"},
+ {g:"Cúmulos y planetarias",id:"m76",name:"M76 · Pequeña Dumbbell",w:2.7,h:1.8,type:"planetary",ang:30,color:"#8fe3c8",aka:"pequena dumbbell little"},
+ {g:"Cúmulos y planetarias",id:"m97",name:"M97 · Nebulosa Búho",w:3.4,h:3.3,type:"planetary",ang:0,color:"#8fe3c8",aka:"buho owl"},
+ {g:"Cúmulos y planetarias",id:"ngc7293",name:"NGC 7293 · Nebulosa Hélice",w:25,h:25,type:"planetary",ang:0,color:"#8fe3c8",aka:"helice helix ojo dios"},
+ {g:"Cúmulos y planetarias",id:"ngc2392",name:"NGC 2392 · Nebulosa Esquimal",w:0.8,h:0.8,type:"planetary",ang:0,color:"#8fe3c8",aka:"esquimal eskimo cara payaso"},
+ {g:"Cúmulos y planetarias",id:"ngc6543",name:"NGC 6543 · Ojo de Gato",w:0.4,h:0.4,type:"planetary",ang:0,color:"#8fe3c8",aka:"ojo gato cats eye"},
+ {g:"Cúmulos y planetarias",id:"ngc7662",name:"NGC 7662 · Bola de Nieve Azul",w:0.6,h:0.6,type:"planetary",ang:0,color:"#9fd8ff",aka:"bola nieve azul blue snowball"},
+ {g:"Cúmulos y planetarias",id:"ngc3242",name:"NGC 3242 · Fantasma de Júpiter",w:0.7,h:0.6,type:"planetary",ang:0,color:"#8fe3c8",aka:"fantasma jupiter ghost"},
+ {g:"Cúmulos y planetarias",id:"ngc7009",name:"NGC 7009 · Nebulosa Saturno",w:0.7,h:0.4,type:"planetary",ang:0,color:"#8fe3c8",aka:"saturno saturn"}
+]);
+
 var PATTERNS={
  orion:[[-.28,-.42],[.30,-.40],[-.05,-.02],[0,0],[.05,.02],[-.22,.40],[.26,.44]],
  osa:[[-.46,.18],[-.30,.26],[-.14,.20],[.02,.10],[.16,-.02],[.34,-.10],[.46,-.02]],
@@ -413,10 +529,10 @@ var canvas=$("sky"),ctx=canvas.getContext("2d");
 
 /* selector de objetos */
 (function(){
-  var sel=$("objSel"),group=null,og=null;
+  var sel=$("objSel"),groups={};
   OBJECTS.forEach(function(o,i){
-    if(o.g!==group){group=o.g;og=document.createElement("optgroup");og.label=group;sel.appendChild(og);}
-    var op=document.createElement("option");op.value=i;op.textContent=o.name;og.appendChild(op);
+    if(!groups[o.g]){groups[o.g]=document.createElement("optgroup");groups[o.g].label=o.g;sel.appendChild(groups[o.g]);}
+    var op=document.createElement("option");op.value=i;op.textContent=o.name;groups[o.g].appendChild(op);
   });
   sel.value="0";
 })();
@@ -446,7 +562,7 @@ function fmtSize(arcmin){
   return fmt(arcmin*60,0)+"″";
 }
 function currentObj(){
-  if(state.custom) return {name:"Objeto propio",w:state.custom.w,h:state.custom.h,type:"nebula",ang:0,color:"#ffb08a",
+  if(state.custom) return {name:state.custom.name||"Objeto propio",w:state.custom.w,h:state.custom.h,type:"nebula",ang:0,color:"#ffb08a",
     note:"Tamaño introducido a mano: "+fmtSize(state.custom.w)+" × "+fmtSize(state.custom.h)+"."};
   return state.obj;
 }
@@ -775,7 +891,7 @@ function updateReadouts(obj,equip,field,total,need,step,cmp){
   var mos=state.mosX>1||state.mosY>1;
   $("objTitle").textContent=obj.name;
   $("objSub").textContent=fmtSize(obj.w)+" × "+fmtSize(obj.h)+" · tamaño visual de catálogo, aproximado";
-  $("objNote").textContent=obj.note||"";
+  $("objNote").textContent=obj.note||"Tamaño visual habitual de catálogo, redondeado; la extensión débil puede ir más allá del rectángulo dibujado.";
   $("legSensor").textContent=equip.name+(mos?" · mosaico "+state.mosX+" × "+state.mosY:"");
   $("legCompare").style.display=cmp?"":"none";
   if(cmp){
@@ -867,18 +983,99 @@ $("factorSel").addEventListener("change",function(){
   $(id).addEventListener("input",render);
 });
 
+function clearCustom(){
+  $("custW").value="";$("custH").value="";$("custName").value="";state.custom=null;
+}
 $("objSel").addEventListener("change",function(){
   state.obj=OBJECTS[+this.value];
-  $("custW").value="";$("custH").value="";state.custom=null;
+  clearCustom();
+  $("objSearch").value="";
   render();
+});
+/* --- escribir el objeto a mano: Roseta, M42, NGC7000, Cabeza de Caballo... --- */
+function normTxt(t){
+  return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim();
+}
+function findObjects(q){
+  var nq=normTxt(q); if(!nq) return [];
+  var compact=nq.replace(/ /g,""), tokens=nq.split(" ");
+  var out=[];
+  OBJECTS.forEach(function(o,i){
+    var hay=normTxt(o.name+" "+o.id+" "+(o.aka||""));
+    var hayC=hay.replace(/ /g,""), hayT=hay.split(" ");
+    var score=0;
+    if(hayC===compact) score=100;
+    else if(hayT.indexOf(compact)>=0) score=90;
+    else if(hayC.indexOf(compact)===0) score=80;
+    else if(tokens.every(function(t){return hay.indexOf(t)>=0})) score=70;
+    else if(hayC.indexOf(compact)>=0) score=60;
+    else{
+      var hits=tokens.filter(function(t){return t.length>2&&hay.indexOf(t)>=0}).length;
+      if(hits) score=20+hits*10;
+    }
+    if(score) out.push({i:i,score:score});
+  });
+  out.sort(function(a,b){return b.score-a.score||OBJECTS[a.i].name.localeCompare(OBJECTS[b.i].name)});
+  return out;
+}
+var SEARCH_HINT="Escribe el nombre como lo dices tú: Roseta, Andrómeda, Cabeza de Caballo, M 42, NGC7000, IC 1805… y pulsa Buscar o toca una sugerencia.";
+function chooseObject(i){
+  state.obj=OBJECTS[i];
+  $("objSel").value=String(i);
+  clearCustom();
+  $("objSearch").value=OBJECTS[i].name;
+  $("objSuggest").hidden=true;
+  $("searchHint").textContent="Encontrado: "+OBJECTS[i].name+" ("+fmtSize(OBJECTS[i].w)+" × "+fmtSize(OBJECTS[i].h)+").";
+  render();
+}
+function showSuggestions(){
+  var q=$("objSearch").value, box=$("objSuggest");
+  if(normTxt(q).length<2){box.hidden=true;box.innerHTML="";return;}
+  var found=findObjects(q).slice(0,8);
+  if(!found.length){box.hidden=true;box.innerHTML="";return;}
+  box.innerHTML="";
+  found.forEach(function(f){
+    var o=OBJECTS[f.i],b=document.createElement("button");
+    b.type="button";
+    var left=document.createElement("span");left.textContent=o.name;
+    var right=document.createElement("small");right.textContent=fmtSize(o.w)+" × "+fmtSize(o.h);
+    b.appendChild(left);b.appendChild(right);
+    b.addEventListener("click",function(){chooseObject(f.i)});
+    box.appendChild(b);
+  });
+  box.hidden=false;
+}
+function searchObject(){
+  var q=$("objSearch").value.trim();
+  if(!q){$("searchHint").textContent=SEARCH_HINT;return;}
+  var found=findObjects(q);
+  if(found.length&&found[0].score>=60){chooseObject(found[0].i);return;}
+  $("objSuggest").hidden=true;
+  $("custName").value=q;
+  $("searchHint").textContent="«"+q+"» no lo tengo en el catálogo. Te he dejado el nombre abajo, en «Créalo tú»: escribe su ancho y alto en minutos de arco y se dibuja a escala igual.";
+  $("custW").focus();
+}
+$("objSearch").addEventListener("input",function(){
+  $("searchHint").textContent=SEARCH_HINT;
+  showSuggestions();
+});
+$("objSearch").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();searchObject();}
+  if(e.key==="Escape"){$("objSuggest").hidden=true;}
+});
+$("objSearchBtn").addEventListener("click",searchObject);
+document.addEventListener("click",function(e){
+  if(!$("objSuggest").contains(e.target)&&e.target!==$("objSearch")) $("objSuggest").hidden=true;
 });
 function customChanged(){
   var w=parseFloat($("custW").value.replace(",",".")),h=parseFloat($("custH").value.replace(",","."));
-  state.custom=(w>0&&h>0)?{w:w,h:h}:null;
+  state.custom=(w>0&&h>0)?{w:w,h:h,name:$("custName").value.trim()}:null;
   render();
 }
 $("custW").addEventListener("input",customChanged);
 $("custH").addEventListener("input",customChanged);
+$("custName").addEventListener("input",customChanged);
 
 function setRot(deg){
   deg=Math.max(-90,Math.min(90,Math.round(deg)));
