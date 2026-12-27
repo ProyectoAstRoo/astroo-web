@@ -47,10 +47,10 @@
 
   function programarSiguiente(demora) {
     if (temporizador !== null || document.hidden) return;
-    // Primera estrella al segundo de cargar; después, una cada 8-12 segundos.
+    // Primera estrella al segundo de cargar; después, una cada 16-24 segundos.
     temporizador = window.setTimeout(
       lanzar,
-      typeof demora === 'number' ? demora : 8000 + Math.random() * 4000
+      typeof demora === 'number' ? demora : 16000 + Math.random() * 8000
     );
   }
 
