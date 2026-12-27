@@ -138,18 +138,18 @@
     var estilo = document.createElement('style');
     estilo.id = 'oscuridad-astronomica-estilos';
     estilo.textContent =
-      '#oscuridad-astronomica{box-sizing:border-box;width:min(1220px,calc(100% - 48px));margin:28px auto 0}' +
+      '#oscuridad-astronomica{box-sizing:border-box;width:min(1220px,calc(100% - 48px));margin:28px auto 0;color:#eef4ff;font-family:Arial,Helvetica,sans-serif}' +
       '#oscuridad-astronomica *{box-sizing:border-box}' +
-      '.oa-tarjeta{padding:22px 24px;background:linear-gradient(145deg,rgba(7,22,48,.96),rgba(13,42,82,.94));border:1px solid rgba(242,101,34,.55);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.28)}' +
-      '.oa-cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:18px}' +
-      '.oa-titulo{margin:0;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.05rem,2.4vw,1.45rem);letter-spacing:.06em;text-transform:uppercase}" +
+      '.oa-tarjeta{padding:22px 24px;background:linear-gradient(145deg,rgba(7,22,48,.96),rgba(13,42,82,.94));border:1px solid rgba(242,101,34,.55);border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.28)}' +
+      '.oa-cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:16px}' +
+      '.oa-titulo{margin:0;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.15rem,3vw,1.6rem);font-weight:400;letter-spacing:.02em;text-transform:uppercase}" +
       '.oa-fecha{color:#b9cbe4;font-size:.95rem}' +
       '.oa-calculando{margin:0;color:#b9cbe4;font-size:1rem}' +
       '.oa-fila{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}' +
       '.oa-rotulo{color:#b9cbe4;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-align:right}' +
       '.oa-barra{height:34px;border:2px solid ' + NARANJA + ';border-radius:999px}' +
       '.oa-barra-luna{height:26px}' +
-      '.oa-marcas{display:grid;grid-template-columns:repeat(5,1fr);margin:7px 0 0 62px;color:#b9cbe4;font-size:.82rem}' +
+      '.oa-marcas{display:grid;grid-template-columns:repeat(5,1fr);margin:7px 0 0 62px;color:#b9cbe4;font-size:.85rem}' +
       '.oa-marcas span{text-align:center}.oa-marcas span:first-child{text-align:left}.oa-marcas span:last-child{text-align:right}' +
       '.oa-ventana{margin-top:16px;padding:12px 14px;border:1px solid rgba(242,101,34,.65);border-radius:14px;background:rgba(242,101,34,.08);color:' + NARANJA + ';text-align:center}' +
       '.oa-ventana-etiqueta{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}' +
@@ -160,9 +160,9 @@
       '.oa-etiqueta{display:block;color:#b9cbe4;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}' +
       '.oa-hora{display:block;margin-top:5px;color:#eef4ff;font-size:1.3rem}' +
       '.oa-destacado .oa-etiqueta{color:' + NARANJA + '}' +
-      '.oa-destacado .oa-hora{color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif}" +
-      '.oa-total{margin:18px 0 0;text-align:center;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:1.05rem;letter-spacing:.04em}" +
-      '@media (max-width:700px){#oscuridad-astronomica{width:calc(100% - 32px)}.oa-tarjeta{padding:18px 16px}.oa-datos{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+      '.oa-destacado .oa-hora{color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:1.75rem}" +
+      '.oa-total{margin:18px 0 0;text-align:center;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.05rem,2.6vw,1.4rem)}" +
+      '@media (max-width:700px){#oscuridad-astronomica{width:calc(100% - 32px)}.oa-tarjeta{padding:18px 16px}.oa-datos{grid-template-columns:repeat(2,minmax(0,1fr))}.oa-marcas{font-size:.78rem}}' +
       '@media (max-width:680px){.oa-fila{grid-template-columns:42px minmax(0,1fr)}.oa-rotulo{font-size:.7rem}.oa-marcas{margin-left:52px;font-size:.72rem}.oa-datos-luna{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.oa-datos-luna .oa-etiqueta{font-size:.66rem}.oa-datos-luna .oa-hora{font-size:1rem}}';
     document.head.appendChild(estilo);
   }
@@ -420,7 +420,7 @@
         .catch(function () { /* Se queda «tu ubicación». */ });
     }, function () {
       pintar(contenedor, DEFECTO.lat, DEFECTO.lon, DEFECTO.ciudad);
-    }, { timeout: 6000, maximumAge: 3600000 });
+    }, { timeout: 6000, maximumAge: 600000 });
   }
 
   if (document.readyState === 'loading') {
