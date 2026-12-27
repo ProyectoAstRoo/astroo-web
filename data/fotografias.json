@@ -688,6 +688,28 @@
         "constelacion": "Sagittarius",
         "constelacionEs": "Sagitario"
       }
+    },
+    {
+      "objeto": "M106",
+      "nombre": "Galaxia espiral M106",
+      "titulo": "M106 — Galaxia espiral",
+      "catalogo": "Messier",
+      "imagen": "./assets/fotos/Messier/M106_S50_22-03-2026_194m_final_web_v1.jpg",
+      "alt": "Fotografía de M106, galaxia espiral en Canes Venatici, realizada con Seestar S50 desde Villarcayo",
+      "telescopio": "Seestar S50",
+      "exposicion": "194 min",
+      "fechas": "22 de marzo de 2026",
+      "lugar": "Villarcayo",
+      "notas": "",
+      "publicada": true,
+      "localizacionCielo": {
+        "ra": 184.7375,
+        "dec": 47.3,
+        "raTexto": "12h 18m 57s",
+        "decTexto": "+47° 18′",
+        "constelacion": "Canes Venatici",
+        "constelacionEs": "Lebreles"
+      }
     }
   ]
 }
