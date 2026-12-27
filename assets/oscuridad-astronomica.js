@@ -34,6 +34,7 @@
     var horaAngulo = esSalida ? 360 - grados(Math.acos(cosHora)) : grados(Math.acos(cosHora));
     horaAngulo /= 15;
     var horaUtc = horaAngulo + ascensionRecta - (0.06571 * t) - 6.622 - lngHora;
+    horaUtc = ((horaUtc % 24) + 24) % 24;
     return new Date(Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()) + horaUtc * 3600000);
   }
 
@@ -109,6 +110,9 @@
     // Degradado sobre el eje 12:00 de hoy a 12:00 de mañana (hora local).
     var inicioEje = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate(), 12).getTime();
     var finEje = new Date(manana.getFullYear(), manana.getMonth(), manana.getDate(), 12).getTime();
+    function ajustarAlEje(instante) { var ms = instante.getTime(); while (ms < inicioEje) ms += 86400000; while (ms > finEje) ms -= 86400000; return new Date(ms); }
+    puesta = ajustarAlEje(puesta); oscuridad = ajustarAlEje(oscuridad);
+    finOscuridad = ajustarAlEje(finOscuridad); salida = ajustarAlEje(salida);
     function porcentaje(instante) {
       var valor = ((instante.getTime() - inicioEje) / (finEje - inicioEje)) * 100;
       return Math.max(0, Math.min(100, valor)).toFixed(2) + '%';
