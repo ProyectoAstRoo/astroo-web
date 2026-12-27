@@ -2446,6 +2446,56 @@
       },
       "referencias": [],
       "fuentes_urls": {}
+    },
+    {
+      "id": "M106",
+      "aliases": [
+        "Messier 106"
+      ],
+      "nombre": "Galaxia espiral M106",
+      "catalogo": "Messier",
+      "tipo": "Galaxia espiral.",
+      "constelacion": "Canes Venatici (Perros de Caza)",
+      "parametros": [
+        {
+          "nombre": "Tipo",
+          "valor": "Galaxia espiral",
+          "detalle": "Galaxia espiral en la constelación de Canes Venatici."
+        },
+        {
+          "nombre": "Constelación",
+          "valor": "Canes Venatici",
+          "detalle": "Perros de Caza."
+        },
+        {
+          "nombre": "Ascensión recta",
+          "valor": "12h 18m 57s",
+          "detalle": "Posición de referencia de M106."
+        },
+        {
+          "nombre": "Declinación",
+          "valor": "+47° 18′",
+          "detalle": "Posición de referencia de M106."
+        }
+      ],
+      "estructura": "M106 es una galaxia espiral en la constelación de Canes Venatici.",
+      "entorno": "M106 se encuentra en la constelación de Canes Venatici, en ascensión recta 12h 18m 57s y declinación +47° 18′.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "194 min",
+        "fechas": "22 de marzo de 2026",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía de M106 realizada por AstRoo con Seestar S50. Tiempo total de integración: 194 minutos."
+      },
+      "coordenadas": {
+        "sistema": "Posición de referencia del centro de M106",
+        "ascension_recta": "12h 18m 57s",
+        "declinacion": "+47° 18′",
+        "ascension_recta_grados": 184.7375,
+        "declinacion_grados": 47.3
+      },
+      "referencias": [],
+      "fuentes_urls": {}
     }
   ]
 }
