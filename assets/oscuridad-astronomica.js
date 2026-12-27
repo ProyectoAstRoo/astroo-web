@@ -1,10 +1,14 @@
 /* AstRoo — Barra de oscuridad astronómica para la página de inicio.
-   Cálculo solar NOAA en el navegador, sin librerías. */
+   Cálculo solar NOAA y cálculo lunar astronómico estándar en el navegador,
+   sin librerías. */
 (function () {
   'use strict';
 
   var NARANJA = '#f26522';
   var DEFECTO = { lat: 42.937, lon: -3.578, ciudad: 'Villarcayo' };
+  // Altura (grados) que marca la salida/puesta de la Luna, teniendo en cuenta
+  // su semidiámetro y la refracción atmosférica media.
+  var UMBRAL_LUNA = 0.133;
 
   function rad(grados) { return grados * Math.PI / 180; }
   function grados(radianes) { return radianes * 180 / Math.PI; }
@@ -43,30 +47,137 @@
     return new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false }).format(fecha);
   }
 
+  // Luna: posición, iluminación y altura con el algoritmo astronómico
+  // estándar de baja precisión habitual en efemérides web.
+  var OBLICUIDAD = rad(23.4397);
+
+  function diasDesdeJ2000(fecha) {
+    return fecha.getTime() / 86400000 - 0.5 + 2440588 - 2451545;
+  }
+  function ascensionRectaEcliptica(longitud, latitud) {
+    return Math.atan2(Math.sin(longitud) * Math.cos(OBLICUIDAD) - Math.tan(latitud) * Math.sin(OBLICUIDAD), Math.cos(longitud));
+  }
+  function declinacionEcliptica(longitud, latitud) {
+    return Math.asin(Math.sin(latitud) * Math.cos(OBLICUIDAD) + Math.cos(latitud) * Math.sin(OBLICUIDAD) * Math.sin(longitud));
+  }
+  function coordenadasSol(dias) {
+    var anomaliaMedia = rad(357.5291 + 0.98560028 * dias);
+    var longitud = anomaliaMedia + rad(1.9148 * Math.sin(anomaliaMedia) + 0.02 * Math.sin(2 * anomaliaMedia) + 0.0003 * Math.sin(3 * anomaliaMedia)) + rad(102.9372) + Math.PI;
+    return { ascensionRecta: ascensionRectaEcliptica(longitud, 0), declinacion: declinacionEcliptica(longitud, 0) };
+  }
+  function coordenadasLuna(dias) {
+    var longitudMedia = rad(218.316 + 13.176396 * dias);
+    var anomaliaMedia = rad(134.963 + 13.064993 * dias);
+    var argumentoLatitud = rad(93.272 + 13.22935 * dias);
+    var longitud = longitudMedia + rad(6.289 * Math.sin(anomaliaMedia));
+    var latitud = rad(5.128 * Math.sin(argumentoLatitud));
+    return {
+      ascensionRecta: ascensionRectaEcliptica(longitud, latitud),
+      declinacion: declinacionEcliptica(longitud, latitud),
+      distancia: 385001 - 20905 * Math.cos(anomaliaMedia)
+    };
+  }
+  // Fracción iluminada del disco lunar (0 = luna nueva, 1 = luna llena).
+  function iluminacionLuna(fecha) {
+    var dias = diasDesdeJ2000(fecha);
+    var sol = coordenadasSol(dias);
+    var luna = coordenadasLuna(dias);
+    var cosSeparacion = Math.sin(sol.declinacion) * Math.sin(luna.declinacion)
+      + Math.cos(sol.declinacion) * Math.cos(luna.declinacion) * Math.cos(sol.ascensionRecta - luna.ascensionRecta);
+    var separacion = Math.acos(Math.max(-1, Math.min(1, cosSeparacion)));
+    var anguloFase = Math.atan2(149598000 * Math.sin(separacion), luna.distancia - 149598000 * Math.cos(separacion));
+    return (1 + Math.cos(anguloFase)) / 2;
+  }
+  // Altura de la Luna sobre el horizonte, en grados.
+  function alturaLuna(fecha, lat, lon) {
+    var dias = diasDesdeJ2000(fecha);
+    var luna = coordenadasLuna(dias);
+    var tiempoSidereo = rad(280.16 + 360.9856235 * dias + lon);
+    var anguloHorario = tiempoSidereo - luna.ascensionRecta;
+    return grados(Math.asin(Math.sin(rad(lat)) * Math.sin(luna.declinacion)
+      + Math.cos(rad(lat)) * Math.cos(luna.declinacion) * Math.cos(anguloHorario)));
+  }
+  // Salidas y puestas de la Luna entre dos instantes: se muestrea la altura
+  // cada 2 minutos y el cruce del horizonte se afina por interpolación lineal.
+  function crucesLuna(inicioMs, finMs, lat, lon) {
+    var cruces = [];
+    var pasoMs = 2 * 60000;
+    var instanteAnterior = inicioMs;
+    var alturaAnterior = alturaLuna(new Date(inicioMs), lat, lon) - UMBRAL_LUNA;
+    for (var instante = inicioMs + pasoMs; instante <= finMs; instante += pasoMs) {
+      var altura = alturaLuna(new Date(instante), lat, lon) - UMBRAL_LUNA;
+      if ((alturaAnterior < 0 && altura >= 0) || (alturaAnterior >= 0 && altura < 0)) {
+        var fraccion = alturaAnterior / (alturaAnterior - altura);
+        cruces.push({
+          instante: new Date(instanteAnterior + fraccion * (instante - instanteAnterior)),
+          sale: altura > alturaAnterior
+        });
+      }
+      instanteAnterior = instante;
+      alturaAnterior = altura;
+    }
+    return cruces;
+  }
+  // Color del tramo con la Luna sobre el horizonte: apenas aclara con luna
+  // nueva, blanquecino a media iluminación y amarillo fuerte con luna llena.
+  function colorLuna(iluminacion) {
+    var oscuro = [34, 49, 77];
+    var blanquecino = [232, 238, 247];
+    var amarillo = [255, 210, 31];
+    var desde = iluminacion < 0.5 ? oscuro : blanquecino;
+    var hasta = iluminacion < 0.5 ? blanquecino : amarillo;
+    var mezcla = iluminacion < 0.5 ? iluminacion * 2 : (iluminacion - 0.5) * 2;
+    var canales = desde.map(function (valor, indice) {
+      return Math.round(valor + (hasta[indice] - valor) * mezcla);
+    });
+    return 'rgb(' + canales.join(',') + ')';
+  }
+
   function asegurarEstilos() {
     if (document.getElementById('oscuridad-astronomica-estilos')) return;
     var estilo = document.createElement('style');
     estilo.id = 'oscuridad-astronomica-estilos';
     estilo.textContent =
-      '#oscuridad-astronomica{box-sizing:border-box;width:min(1220px,calc(100% - 48px));margin:28px auto 0;color:#eef4ff;font-family:Arial,Helvetica,sans-serif}' +
+      '#oscuridad-astronomica{box-sizing:border-box;width:min(1220px,calc(100% - 48px));margin:28px auto 0}' +
       '#oscuridad-astronomica *{box-sizing:border-box}' +
-      '.oa-tarjeta{padding:22px 24px;background:linear-gradient(145deg,rgba(7,22,48,.96),rgba(13,42,82,.94));border:1px solid rgba(242,101,34,.55);border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.28)}' +
-      '.oa-cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin-bottom:16px}' +
-      '.oa-titulo{margin:0;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.15rem,3vw,1.6rem);font-weight:400;letter-spacing:.02em;text-transform:uppercase}" +
+      '.oa-tarjeta{padding:22px 24px;background:linear-gradient(145deg,rgba(7,22,48,.96),rgba(13,42,82,.94));border:1px solid rgba(242,101,34,.55);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,.28)}' +
+      '.oa-cabecera{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 18px;margin-bottom:18px}' +
+      '.oa-titulo{margin:0;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.05rem,2.4vw,1.45rem);letter-spacing:.06em;text-transform:uppercase}" +
       '.oa-fecha{color:#b9cbe4;font-size:.95rem}' +
       '.oa-calculando{margin:0;color:#b9cbe4;font-size:1rem}' +
+      '.oa-fila{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}' +
+      '.oa-rotulo{color:#b9cbe4;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-align:right}' +
       '.oa-barra{height:34px;border:2px solid ' + NARANJA + ';border-radius:999px}' +
-      '.oa-marcas{display:grid;grid-template-columns:repeat(5,1fr);margin-top:7px;color:#b9cbe4;font-size:.85rem}' +
+      '.oa-barra-luna{height:26px}' +
+      '.oa-marcas{display:grid;grid-template-columns:repeat(5,1fr);margin:7px 0 0 62px;color:#b9cbe4;font-size:.82rem}' +
       '.oa-marcas span{text-align:center}.oa-marcas span:first-child{text-align:left}.oa-marcas span:last-child{text-align:right}' +
+      '.oa-ventana{margin-top:16px;padding:12px 14px;border:1px solid rgba(242,101,34,.65);border-radius:14px;background:rgba(242,101,34,.08);color:' + NARANJA + ';text-align:center}' +
+      '.oa-ventana-etiqueta{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}' +
+      ".oa-ventana-horas{display:block;margin-top:5px;font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.02rem,2.6vw,1.35rem);line-height:1.35;overflow-wrap:break-word}" +
       '.oa-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}' +
+      '.oa-datos-luna{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}' +
       '.oa-dato{text-align:center;padding:12px 6px;background:rgba(255,255,255,.04);border-radius:14px}' +
       '.oa-etiqueta{display:block;color:#b9cbe4;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}' +
       '.oa-hora{display:block;margin-top:5px;color:#eef4ff;font-size:1.3rem}' +
       '.oa-destacado .oa-etiqueta{color:' + NARANJA + '}' +
-      '.oa-destacado .oa-hora{color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:1.75rem}" +
-      '.oa-total{margin:18px 0 0;text-align:center;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.05rem,2.6vw,1.4rem)" +
-      '@media (max-width:700px){#oscuridad-astronomica{width:calc(100% - 32px)}.oa-tarjeta{padding:18px 16px}.oa-datos{grid-template-columns:repeat(2,minmax(0,1fr))}.oa-marcas{font-size:.78rem}}';
+      '.oa-destacado .oa-hora{color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif}" +
+      '.oa-total{margin:18px 0 0;text-align:center;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:1.05rem;letter-spacing:.04em}" +
+      '@media (max-width:700px){#oscuridad-astronomica{width:calc(100% - 32px)}.oa-tarjeta{padding:18px 16px}.oa-datos{grid-template-columns:repeat(2,minmax(0,1fr))}}' +
+      '@media (max-width:680px){.oa-fila{grid-template-columns:42px minmax(0,1fr)}.oa-rotulo{font-size:.7rem}.oa-marcas{margin-left:52px;font-size:.72rem}.oa-datos-luna{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.oa-datos-luna .oa-etiqueta{font-size:.66rem}.oa-datos-luna .oa-hora{font-size:1rem}}';
     document.head.appendChild(estilo);
+  }
+
+  function elemento(tag, clase, texto) {
+    var nodo = document.createElement(tag);
+    if (clase) nodo.className = clase;
+    if (texto !== undefined) nodo.textContent = texto;
+    return nodo;
+  }
+  function filaBarra(rotulo, barra) {
+    var fila = elemento('div', 'oa-fila');
+    fila.appendChild(elemento('span', 'oa-rotulo', rotulo));
+    fila.appendChild(barra);
+    return fila;
   }
 
   function pintar(contenedor, lat, lon, ciudad) {
@@ -77,15 +188,9 @@
     var finOscuridad = eventoSolar(manana, lat, lon, 108, true);
     var salida = eventoSolar(manana, lat, lon, 90.833, true);
 
-    var fechaTexto = new Intl.DateTimeFormat('es-ES', {
-      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-    }).format(hoy);
-    fechaTexto = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
-
     contenedor.innerHTML = '';
     var tarjeta = document.createElement('div');
     tarjeta.className = 'oa-tarjeta';
-
     var cabecera = document.createElement('div');
     cabecera.className = 'oa-cabecera';
     var titulo = document.createElement('h2');
@@ -93,7 +198,8 @@
     titulo.textContent = 'OSCURIDAD ASTRONÓMICA · ' + ciudad;
     var fecha = document.createElement('span');
     fecha.className = 'oa-fecha';
-    fecha.textContent = fechaTexto;
+    var fechaTexto = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(hoy);
+    fecha.textContent = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
     cabecera.appendChild(titulo);
     cabecera.appendChild(fecha);
     tarjeta.appendChild(cabecera);
@@ -107,31 +213,57 @@
       return;
     }
 
-    // Degradado sobre el eje 12:00 de hoy a 12:00 de mañana (hora local).
-    var inicioEje = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate(), 12).getTime();
-    var finEje = new Date(manana.getFullYear(), manana.getMonth(), manana.getDate(), 12).getTime();
-    function ajustarAlEje(instante) { var ms = instante.getTime(); while (ms < inicioEje) ms += 86400000; while (ms > finEje) ms -= 86400000; return new Date(ms); }
-    puesta = ajustarAlEje(puesta); oscuridad = ajustarAlEje(oscuridad);
-    finOscuridad = ajustarAlEje(finOscuridad); salida = ajustarAlEje(salida);
+    var inicioEje = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate(), 12, 0, 0).getTime();
+    var finEje = new Date(manana.getFullYear(), manana.getMonth(), manana.getDate(), 12, 0, 0).getTime();
+    function ajustarAlEje(instante) {
+      var ms = instante.getTime();
+      while (ms < inicioEje) ms += 86400000;
+      while (ms > finEje) ms -= 86400000;
+      return new Date(ms);
+    }
+    puesta = ajustarAlEje(puesta);
+    oscuridad = ajustarAlEje(oscuridad);
+    finOscuridad = ajustarAlEje(finOscuridad);
+    salida = ajustarAlEje(salida);
     function porcentaje(instante) {
       var valor = ((instante.getTime() - inicioEje) / (finEje - inicioEje)) * 100;
       return Math.max(0, Math.min(100, valor)).toFixed(2) + '%';
     }
     function puntoMedio(a, b) { return new Date((a.getTime() + b.getTime()) / 2); }
+
     var barra = document.createElement('div');
     barra.className = 'oa-barra';
     barra.setAttribute('role', 'img');
     barra.setAttribute('aria-label', 'Barra de oscuridad astronómica de 12:00 a 12:00');
     barra.style.background = 'linear-gradient(90deg,'
-      + '#ffe9a8 0%,'
-      + '#f7c65c ' + porcentaje(puesta) + ','
+      + '#ffe9a8 0%, #f7c65c ' + porcentaje(puesta) + ','
       + '#35507a ' + porcentaje(puntoMedio(puesta, oscuridad)) + ','
-      + '#06142b ' + porcentaje(oscuridad) + ','
-      + '#06142b ' + porcentaje(finOscuridad) + ','
+      + '#06142b ' + porcentaje(oscuridad) + ', #06142b ' + porcentaje(finOscuridad) + ','
       + '#35507a ' + porcentaje(puntoMedio(finOscuridad, salida)) + ','
-      + '#f7c65c ' + porcentaje(salida) + ','
-      + '#ffe9a8 100%)';
-    tarjeta.appendChild(barra);
+      + '#f7c65c ' + porcentaje(salida) + ', #ffe9a8 100%)';
+    tarjeta.appendChild(filaBarra('SOL', barra));
+
+    // Barra de la Luna, en el mismo eje 12:00–12:00: oscura bajo el
+    // horizonte; sobre él, clara y tanto más amarilla cuanto más iluminada
+    // esté (iluminación del centro de la noche).
+    var iluminacion = iluminacionLuna(puntoMedio(oscuridad, finOscuridad));
+    var crucesEje = crucesLuna(inicioEje, finEje, lat, lon);
+    var lunaSobreInicio = alturaLuna(new Date(inicioEje), lat, lon) > UMBRAL_LUNA;
+    var colorSobre = colorLuna(iluminacion);
+    var colorBajo = '#06142b';
+    var sobre = lunaSobreInicio;
+    var paradas = [(sobre ? colorSobre : colorBajo) + ' 0%'];
+    crucesEje.forEach(function (cruce) {
+      paradas.push((cruce.sale ? colorBajo : colorSobre) + ' ' + porcentaje(cruce.instante));
+      paradas.push((cruce.sale ? colorSobre : colorBajo) + ' ' + porcentaje(cruce.instante));
+      sobre = cruce.sale;
+    });
+    paradas.push((sobre ? colorSobre : colorBajo) + ' 100%');
+    var barraLuna = elemento('div', 'oa-barra oa-barra-luna');
+    barraLuna.setAttribute('role', 'img');
+    barraLuna.setAttribute('aria-label', 'Barra de la Luna de 12:00 a 12:00: iluminación del ' + Math.round(iluminacion * 100) + ' %');
+    barraLuna.style.background = 'linear-gradient(90deg,' + paradas.join(',') + ')';
+    tarjeta.appendChild(filaBarra('LUNA', barraLuna));
 
     var marcas = document.createElement('div');
     marcas.className = 'oa-marcas';
@@ -142,34 +274,127 @@
     });
     tarjeta.appendChild(marcas);
 
+    // Ventana buena sin Luna: oscuridad total y Luna bajo el horizonte o
+    // con iluminación menor del 20 %. Muestreo cada minuto, con el borde
+    // afinado por bisección para que coincida con la salida/puesta.
+    function esBuena(instanteMs) {
+      var fechaBuena = new Date(instanteMs);
+      return alturaLuna(fechaBuena, lat, lon) <= UMBRAL_LUNA || iluminacionLuna(fechaBuena) < 0.20;
+    }
+    var ventanas = [];
+    var inicioVentana = esBuena(oscuridad.getTime()) ? oscuridad.getTime() : null;
+    var instantePrevio = oscuridad.getTime();
+    var buenaPrevia = inicioVentana !== null;
+    for (var instante = oscuridad.getTime() + 60000; instante <= finOscuridad.getTime(); instante += 60000) {
+      var buena = esBuena(instante);
+      if (buena !== buenaPrevia) {
+        var bajo = instantePrevio;
+        var alto = instante;
+        for (var i = 0; i < 20; i++) {
+          var medio = (bajo + alto) / 2;
+          if (esBuena(medio) === buenaPrevia) bajo = medio; else alto = medio;
+        }
+        var borde = (bajo + alto) / 2;
+        if (buena) inicioVentana = borde;
+        else if (inicioVentana !== null) { ventanas.push([inicioVentana, borde]); inicioVentana = null; }
+      }
+      instantePrevio = instante;
+      buenaPrevia = buena;
+    }
+    if (inicioVentana !== null) ventanas.push([inicioVentana, finOscuridad.getTime()]);
+    ventanas = ventanas.filter(function (ventana) { return ventana[1] - ventana[0] >= 60000; });
+
+    var ventanaBuena = elemento('div', 'oa-ventana');
+    ventanaBuena.appendChild(elemento('span', 'oa-ventana-etiqueta', 'Ventana buena sin Luna'));
+    if (ventanas.length) {
+      var totalBuenoMs = ventanas.reduce(function (suma, ventana) { return suma + (ventana[1] - ventana[0]); }, 0);
+      var horasBuenas = Math.floor(totalBuenoMs / 3600000);
+      var minutosBuenos = Math.round((totalBuenoMs % 3600000) / 60000);
+      if (minutosBuenos === 60) { horasBuenas++; minutosBuenos = 0; }
+      var rangos = ventanas.map(function (ventana) {
+        return horaLocal(new Date(ventana[0])) + '–' + horaLocal(new Date(ventana[1]));
+      }).join('  ·  ');
+      ventanaBuena.appendChild(elemento('span', 'oa-ventana-horas', rangos + '  ·  Total: ' + horasBuenas + ' h ' + String(minutosBuenos).padStart(2, '0') + ' min'));
+    } else {
+      ventanaBuena.appendChild(elemento('span', 'oa-ventana-horas', 'Sin ventana buena sin Luna esta noche'));
+    }
+    tarjeta.appendChild(ventanaBuena);
+
     var datos = document.createElement('div');
     datos.className = 'oa-datos';
     [
-      { etiqueta: 'Puesta de Sol', instante: puesta, destacado: false },
-      { etiqueta: 'Oscuridad total', instante: oscuridad, destacado: true },
-      { etiqueta: 'Fin de oscuridad', instante: finOscuridad, destacado: true },
-      { etiqueta: 'Salida del Sol', instante: salida, destacado: false }
+      ['Puesta de Sol', puesta, false],
+      ['Oscuridad Total', oscuridad, true],
+      ['Fin de Oscuridad', finOscuridad, true],
+      ['Salida del Sol', salida, false]
     ].forEach(function (dato) {
-      var bloque = document.createElement('div');
-      bloque.className = 'oa-dato' + (dato.destacado ? ' oa-destacado' : '');
+      var caja = document.createElement('div');
+      caja.className = 'oa-dato' + (dato[2] ? ' oa-destacado' : '');
       var etiqueta = document.createElement('span');
       etiqueta.className = 'oa-etiqueta';
-      etiqueta.textContent = dato.etiqueta;
+      etiqueta.textContent = dato[0];
       var hora = document.createElement('span');
       hora.className = 'oa-hora';
-      hora.textContent = horaLocal(dato.instante);
-      bloque.appendChild(etiqueta);
-      bloque.appendChild(hora);
-      datos.appendChild(bloque);
+      hora.textContent = horaLocal(dato[1]);
+      caja.appendChild(etiqueta);
+      caja.appendChild(hora);
+      datos.appendChild(caja);
     });
     tarjeta.appendChild(datos);
 
-    var minutos = Math.round((finOscuridad - oscuridad) / 60000);
+    // Salida y puesta de la Luna de la noche: la salida dentro del eje
+    // 12:00–12:00 (o la anterior si ya está arriba, o la siguiente si aún
+    // no ha salido) y la puesta que la sigue.
+    var crucesAmplio = crucesLuna(inicioEje - 24 * 3600000, finEje + 24 * 3600000, lat, lon);
+    var salidaLuna = null;
+    var puestaLuna = null;
+    crucesAmplio.forEach(function (cruce) {
+      var ms = cruce.instante.getTime();
+      if (!cruce.sale) return;
+      if (!salidaLuna && ms >= inicioEje && ms <= finEje) salidaLuna = cruce.instante;
+    });
+    if (!salidaLuna && lunaSobreInicio) {
+      crucesAmplio.forEach(function (cruce) {
+        if (cruce.sale && cruce.instante.getTime() < inicioEje) salidaLuna = cruce.instante;
+      });
+    }
+    if (!salidaLuna) {
+      crucesAmplio.forEach(function (cruce) {
+        if (!salidaLuna && cruce.sale && cruce.instante.getTime() > finEje) salidaLuna = cruce.instante;
+      });
+    }
+    crucesAmplio.forEach(function (cruce) {
+      if (puestaLuna || cruce.sale) return;
+      if (salidaLuna && cruce.instante.getTime() > salidaLuna.getTime()) puestaLuna = cruce.instante;
+      else if (!salidaLuna && cruce.instante.getTime() >= inicioEje && cruce.instante.getTime() <= finEje) puestaLuna = cruce.instante;
+    });
+    function sufijoDia(instanteDia) {
+      if (!instanteDia) return '';
+      var dia = new Date(instanteDia.getFullYear(), instanteDia.getMonth(), instanteDia.getDate()).getTime();
+      var diaHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()).getTime();
+      if (dia > diaHoy) return ' · mañana';
+      if (dia < diaHoy) return ' · ayer';
+      return '';
+    }
+
+    var datosLuna = elemento('div', 'oa-datos oa-datos-luna');
+    [
+      ['Salida de Luna' + sufijoDia(salidaLuna), salidaLuna ? horaLocal(salidaLuna) : 'No sale'],
+      ['Puesta de Luna' + sufijoDia(puestaLuna), puestaLuna ? horaLocal(puestaLuna) : 'No se pone'],
+      ['Iluminación', Math.round(iluminacion * 100) + ' %']
+    ].forEach(function (dato) {
+      var caja = elemento('div', 'oa-dato');
+      caja.appendChild(elemento('span', 'oa-etiqueta', dato[0]));
+      caja.appendChild(elemento('span', 'oa-hora', dato[1]));
+      datosLuna.appendChild(caja);
+    });
+    tarjeta.appendChild(datosLuna);
+
+    var totalMinutos = Math.round((finOscuridad - oscuridad) / 60000);
     var total = document.createElement('p');
     total.className = 'oa-total';
-    total.textContent = 'Total: ' + Math.floor(minutos / 60) + ' h ' + (minutos % 60) + ' min de noche astronómica';
+    total.textContent = 'Total: ' + Math.floor(totalMinutos / 60) + ' h ' + (totalMinutos % 60) + ' min de noche astronómica';
     tarjeta.appendChild(total);
-
     contenedor.appendChild(tarjeta);
   }
 
@@ -177,22 +402,25 @@
     var contenedor = document.getElementById('oscuridad-astronomica');
     if (!contenedor) return;
     asegurarEstilos();
-    contenedor.innerHTML = '<div class="oa-tarjeta"><p class="oa-calculando">Calculando oscuridad…</p></div>';
-
-    function usarDefecto() { pintar(contenedor, DEFECTO.lat, DEFECTO.lon, DEFECTO.ciudad); }
-    if (!navigator.geolocation) { usarDefecto(); return; }
+    contenedor.innerHTML = '<div class="oa-tarjeta"><p class="oa-calculando">Calculando la oscuridad astronómica…</p></div>';
+    if (!navigator.geolocation) {
+      pintar(contenedor, DEFECTO.lat, DEFECTO.lon, DEFECTO.ciudad);
+      return;
+    }
     navigator.geolocation.getCurrentPosition(function (posicion) {
       var lat = posicion.coords.latitude;
       var lon = posicion.coords.longitude;
-      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + encodeURIComponent(lat)
-        + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=es')
+      pintar(contenedor, lat, lon, 'tu ubicación');
+      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=es')
         .then(function (respuesta) { return respuesta.ok ? respuesta.json() : null; })
-        .then(function (datos) {
-          var ciudad = (datos && (datos.city || datos.locality || datos.principalSubdivision)) || 'tu ubicación';
-          pintar(contenedor, lat, lon, ciudad);
+        .then(function (datosCiudad) {
+          var ciudad = datosCiudad && (datosCiudad.city || datosCiudad.locality);
+          if (ciudad) pintar(contenedor, lat, lon, ciudad);
         })
-        .catch(function () { pintar(contenedor, lat, lon, 'tu ubicación'); });
-    }, usarDefecto, { timeout: 6000, maximumAge: 600000 });
+        .catch(function () { /* Se queda «tu ubicación». */ });
+    }, function () {
+      pintar(contenedor, DEFECTO.lat, DEFECTO.lon, DEFECTO.ciudad);
+    }, { timeout: 6000, maximumAge: 3600000 });
   }
 
   if (document.readyState === 'loading') {
