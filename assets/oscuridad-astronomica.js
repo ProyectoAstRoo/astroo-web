@@ -9,6 +9,7 @@
   // Altura (grados) que marca la salida/puesta de la Luna, teniendo en cuenta
   // su semidiámetro y la refracción atmosférica media.
   var UMBRAL_LUNA = 0.133;
+  var desplazamientoElegido = 0;
 
   function rad(grados) { return grados * Math.PI / 180; }
   function grados(radianes) { return radianes * 180 / Math.PI; }
@@ -154,14 +155,20 @@
       '.oa-ventana{margin-top:16px;padding:12px 14px;border:1px solid rgba(147,183,224,.85);border-radius:14px;background:#eef4fb;color:#102a43;text-align:center}' +
       '.oa-ventana-etiqueta{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}' +
       ".oa-ventana-horas{display:block;margin-top:5px;font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.02rem,2.6vw,1.35rem);line-height:1.35;overflow-wrap:break-word}" +
-      '.oa-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}' +
-      '.oa-datos-luna{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}' +
-      '.oa-dato{text-align:center;padding:12px 6px;background:rgba(255,255,255,.04);border-radius:14px}' +
-      '.oa-etiqueta{display:block;color:#b9cbe4;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}' +
-      '.oa-hora{display:block;margin-top:5px;color:#eef4ff;font-size:1.3rem}' +
+      '.oa-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}' +
+      '.oa-datos-luna{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}' +
+      '.oa-dato{text-align:center;padding:8px 5px;background:rgba(255,255,255,.04);border-radius:14px}' +
+      '.oa-etiqueta{display:block;color:#b9cbe4;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}' +
+      '.oa-hora{display:block;margin-top:3px;color:#eef4ff;font-size:1.12rem}' +
       '.oa-destacado .oa-etiqueta{color:' + NARANJA + '}' +
-      '.oa-destacado .oa-hora{color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:1.75rem}" +
-      '.oa-total{margin:18px 0 0;text-align:center;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.05rem,2.6vw,1.4rem)}" +
+      '.oa-destacado .oa-hora{color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:1.45rem}" +
+      '.oa-total{margin:14px 0 0;text-align:center;color:' + NARANJA + ";font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(.95rem,2.2vw,1.2rem)}" +
+      '.oa-dia{display:flex;align-items:center;gap:12px;margin-bottom:14px}' +
+      '.oa-dia input{flex:1 1 auto;min-width:0;accent-color:' + NARANJA + '}' +
+      '.oa-dia-fecha{color:#eef4ff;font-size:.95rem;white-space:nowrap}' +
+      '.oa-hoy{padding:6px 14px;background:transparent;border:1px solid ' + NARANJA + ';border-radius:999px;color:#eef4ff;font:inherit;cursor:pointer}' +
+      '.oa-hoy:disabled{opacity:.45;cursor:default}' +
+      '@media (max-width:700px){.oa-dia{flex-wrap:wrap}.oa-dia-fecha{flex:1 1 100%}}' +
       '@media (max-width:700px){#oscuridad-astronomica{width:calc(100% - 32px)}.oa-tarjeta{padding:18px 16px}.oa-datos{grid-template-columns:repeat(2,minmax(0,1fr))}.oa-marcas{font-size:.78rem}}' +
       '@media (max-width:680px){.oa-fila{grid-template-columns:42px minmax(0,1fr)}.oa-rotulo{font-size:.7rem}.oa-marcas{margin-left:52px;font-size:.72rem}.oa-datos-luna{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.oa-datos-luna .oa-etiqueta{font-size:.66rem}.oa-datos-luna .oa-hora{font-size:1rem}}';
     document.head.appendChild(estilo);
@@ -181,35 +188,56 @@
   }
 
   function pintar(contenedor, lat, lon, ciudad) {
-    var hoy = new Date();
+    contenedor.innerHTML = '';
+    var tarjeta = elemento('div', 'oa-tarjeta');
+    var cabecera = elemento('div', 'oa-cabecera');
+    var titulo = elemento('h2', 'oa-titulo', 'OSCURIDAD ASTRONÓMICA · ' + ciudad);
+    var fecha = elemento('span', 'oa-fecha');
+    cabecera.appendChild(titulo);
+    cabecera.appendChild(fecha);
+    tarjeta.appendChild(cabecera);
+    // Deslizador de día: hoy (0) hasta 30 días adelante. Se crea una
+    // sola vez para poder arrastrarlo mientras se recalcula el contenido.
+    var controlDia = elemento('div', 'oa-dia');
+    var botonHoy = elemento('button', 'oa-hoy', 'Hoy');
+    botonHoy.type = 'button';
+    var deslizador = document.createElement('input');
+    deslizador.type = 'range';
+    deslizador.min = '0';
+    deslizador.max = '30';
+    deslizador.step = '1';
+    deslizador.value = String(desplazamientoElegido);
+    deslizador.setAttribute('aria-label', 'Elegir día, desde hoy hasta 30 días adelante');
+    var fechaElegida = elemento('span', 'oa-dia-fecha');
+    controlDia.appendChild(botonHoy);
+    controlDia.appendChild(deslizador);
+    controlDia.appendChild(fechaElegida);
+    tarjeta.appendChild(controlDia);
+    var contenido = document.createElement('div');
+    tarjeta.appendChild(contenido);
+    contenedor.appendChild(tarjeta);
+
+    function mostrar(desplazamiento) {
+      var ahora = new Date();
+      var hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + desplazamiento);
     var manana = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 1);
     var puesta = eventoSolar(hoy, lat, lon, 90.833, false);
     var oscuridad = eventoSolar(hoy, lat, lon, 108, false);
     var finOscuridad = eventoSolar(manana, lat, lon, 108, true);
     var salida = eventoSolar(manana, lat, lon, 90.833, true);
-
-    contenedor.innerHTML = '';
-    var tarjeta = document.createElement('div');
-    tarjeta.className = 'oa-tarjeta';
-    var cabecera = document.createElement('div');
-    cabecera.className = 'oa-cabecera';
-    var titulo = document.createElement('h2');
-    titulo.className = 'oa-titulo';
-    titulo.textContent = 'OSCURIDAD ASTRONÓMICA · ' + ciudad;
-    var fecha = document.createElement('span');
-    fecha.className = 'oa-fecha';
-    var fechaTexto = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(hoy);
-    fecha.textContent = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
-    cabecera.appendChild(titulo);
-    cabecera.appendChild(fecha);
-    tarjeta.appendChild(cabecera);
+      contenido.innerHTML = '';
+      desplazamientoElegido = desplazamiento;
+      deslizador.value = String(desplazamiento);
+      botonHoy.disabled = desplazamiento === 0;
+      var fechaTexto = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(hoy);
+      fecha.textContent = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+      fechaElegida.textContent = (desplazamiento === 0 ? 'Hoy · ' : '') + new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).format(hoy);
 
     if (!puesta || !oscuridad || !finOscuridad || !salida) {
       var aviso = document.createElement('p');
       aviso.className = 'oa-calculando';
-      aviso.textContent = 'Hoy no hay oscuridad astronómica completa en esta ubicación.';
-      tarjeta.appendChild(aviso);
-      contenedor.appendChild(tarjeta);
+      aviso.textContent = 'Ese día no hay oscuridad astronómica completa en esta ubicación.';
+      contenido.appendChild(aviso);
       return;
     }
 
@@ -241,7 +269,7 @@
       + '#06142b ' + porcentaje(oscuridad) + ', #06142b ' + porcentaje(finOscuridad) + ','
       + '#35507a ' + porcentaje(puntoMedio(finOscuridad, salida)) + ','
       + '#f7c65c ' + porcentaje(salida) + ', #ffe9a8 100%)';
-    tarjeta.appendChild(filaBarra('SOL', barra));
+    contenido.appendChild(filaBarra('SOL', barra));
 
     // Barra de la Luna, en el mismo eje 12:00–12:00: oscura bajo el
     // horizonte; sobre él, clara y tanto más amarilla cuanto más iluminada
@@ -263,7 +291,7 @@
     barraLuna.setAttribute('role', 'img');
     barraLuna.setAttribute('aria-label', 'Barra de la Luna de 12:00 a 12:00: iluminación del ' + Math.round(iluminacion * 100) + ' %');
     barraLuna.style.background = 'linear-gradient(90deg,' + paradas.join(',') + ')';
-    tarjeta.appendChild(filaBarra('LUNA', barraLuna));
+    contenido.appendChild(filaBarra('LUNA', barraLuna));
 
     var marcas = document.createElement('div');
     marcas.className = 'oa-marcas';
@@ -272,7 +300,7 @@
       span.textContent = marca;
       marcas.appendChild(span);
     });
-    tarjeta.appendChild(marcas);
+    contenido.appendChild(marcas);
 
     // Ventana buena sin Luna: oscuridad total y Luna bajo el horizonte o
     // con iluminación menor del 20 %. Muestreo cada minuto, con el borde
@@ -318,7 +346,7 @@
     } else {
       ventanaBuena.appendChild(elemento('span', 'oa-ventana-horas', 'Sin ventana buena sin Luna esta noche'));
     }
-    tarjeta.appendChild(ventanaBuena);
+    contenido.appendChild(ventanaBuena);
 
     var datos = document.createElement('div');
     datos.className = 'oa-datos';
@@ -340,7 +368,7 @@
       caja.appendChild(hora);
       datos.appendChild(caja);
     });
-    tarjeta.appendChild(datos);
+    contenido.appendChild(datos);
 
     // Salida y puesta de la Luna de la noche: la salida dentro del eje
     // 12:00–12:00 (o la anterior si ya está arriba, o la siguiente si aún
@@ -388,14 +416,19 @@
       caja.appendChild(elemento('span', 'oa-hora', dato[1]));
       datosLuna.appendChild(caja);
     });
-    tarjeta.appendChild(datosLuna);
+    contenido.appendChild(datosLuna);
 
     var totalMinutos = Math.round((finOscuridad - oscuridad) / 60000);
     var total = document.createElement('p');
     total.className = 'oa-total';
     total.textContent = 'Total: ' + Math.floor(totalMinutos / 60) + ' h ' + (totalMinutos % 60) + ' min de noche astronómica';
-    tarjeta.appendChild(total);
-    contenedor.appendChild(tarjeta);
+    contenido.appendChild(total);
+    }
+    deslizador.addEventListener('input', function () {
+      mostrar(parseInt(deslizador.value, 10) || 0);
+    });
+    botonHoy.addEventListener('click', function () { mostrar(0); });
+    mostrar(desplazamientoElegido);
   }
 
   function iniciar() {
