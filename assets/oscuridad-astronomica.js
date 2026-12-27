@@ -201,6 +201,12 @@
     var controlDia = elemento('div', 'oa-dia');
     var botonHoy = elemento('button', 'oa-hoy', 'Hoy');
     botonHoy.type = 'button';
+    var botonMenos = elemento('button', 'oa-hoy', '−');
+    botonMenos.type = 'button';
+    botonMenos.setAttribute('aria-label', 'Día anterior');
+    var botonMas = elemento('button', 'oa-hoy', '+');
+    botonMas.type = 'button';
+    botonMas.setAttribute('aria-label', 'Día siguiente');
     var deslizador = document.createElement('input');
     deslizador.type = 'range';
     deslizador.min = '0';
@@ -210,7 +216,9 @@
     deslizador.setAttribute('aria-label', 'Elegir día, desde hoy hasta 30 días adelante');
     var fechaElegida = elemento('span', 'oa-dia-fecha');
     controlDia.appendChild(botonHoy);
+    controlDia.appendChild(botonMenos);
     controlDia.appendChild(deslizador);
+    controlDia.appendChild(botonMas);
     controlDia.appendChild(fechaElegida);
     tarjeta.appendChild(controlDia);
     var contenido = document.createElement('div');
@@ -229,6 +237,8 @@
       desplazamientoElegido = desplazamiento;
       deslizador.value = String(desplazamiento);
       botonHoy.disabled = desplazamiento === 0;
+      botonMenos.disabled = desplazamiento <= 0;
+      botonMas.disabled = desplazamiento >= 30;
       var fechaTexto = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(hoy);
       fecha.textContent = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
       fechaElegida.textContent = (desplazamiento === 0 ? 'Hoy · ' : '') + new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }).format(hoy);
@@ -428,6 +438,8 @@
       mostrar(parseInt(deslizador.value, 10) || 0);
     });
     botonHoy.addEventListener('click', function () { mostrar(0); });
+    botonMenos.addEventListener('click', function () { mostrar(Math.max(0, desplazamientoElegido - 1)); });
+    botonMas.addEventListener('click', function () { mostrar(Math.min(30, desplazamientoElegido + 1)); });
     mostrar(desplazamientoElegido);
   }
 
