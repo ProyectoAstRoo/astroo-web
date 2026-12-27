@@ -2496,6 +2496,64 @@
       },
       "referencias": [],
       "fuentes_urls": {}
+    },
+    {
+      "id": "NGC 147 y NGC 185",
+      "aliases": [
+        "NGC147",
+        "NGC 147",
+        "C17",
+        "Caldwell 17",
+        "NGC185",
+        "NGC 185",
+        "C18",
+        "Caldwell 18",
+        "NGC 147/185"
+      ],
+      "nombre": "Galaxias enanas NGC 147 y NGC 185",
+      "catalogo": "NGC / Caldwell",
+      "tipo": "Galaxias enanas esferoidales",
+      "constelacion": "Cassiopeia (Casiopea)",
+      "parametros": [
+        {
+          "nombre": "Tipo",
+          "valor": "Galaxias enanas esferoidales",
+          "detalle": "NGC 147 (C17) y NGC 185 (C18), satélites de la galaxia de Andrómeda (M31)."
+        },
+        {
+          "nombre": "Constelación",
+          "valor": "Cassiopeia",
+          "detalle": "Casiopea."
+        },
+        {
+          "nombre": "NGC 147 (C17)",
+          "valor": "00h 33m 12s, +48° 30′",
+          "detalle": "Galaxia enana esferoidal, magnitud aparente 9,5, a unos 2,53 millones de años luz."
+        },
+        {
+          "nombre": "NGC 185 (C18)",
+          "valor": "00h 38m 58s, +48° 20′",
+          "detalle": "Galaxia enana esferoidal, magnitud aparente 10,1, a unos 2,05 millones de años luz."
+        }
+      ],
+      "estructura": "NGC 147 (C17) y NGC 185 (C18) son dos galaxias enanas esferoidales en la constelación de Casiopea, satélites de la galaxia de Andrómeda (M31) y miembros del Grupo Local.",
+      "entorno": "Ambas galaxias se encuentran en Casiopea, en el entorno de M31: NGC 147 en ascensión recta 00h 33m 12s y declinación +48° 30′, y NGC 185 en ascensión recta 00h 38m 58s y declinación +48° 20′.",
+      "captura": {
+        "equipo": "Seestar S50",
+        "integracion": "105 min",
+        "fechas": "25 de septiembre de 2025",
+        "lugar": "Villarcayo",
+        "nota": "Fotografía en mosaico de NGC 147 y NGC 185 realizada por AstRoo con Seestar S50. Tiempo total de integración: 105 minutos."
+      },
+      "coordenadas": {
+        "sistema": "Posición de referencia entre NGC 147 y NGC 185",
+        "ascension_recta": "00h 36m 05s",
+        "declinacion": "+48° 25′",
+        "ascension_recta_grados": 9.0208,
+        "declinacion_grados": 48.42
+      },
+      "referencias": [],
+      "fuentes_urls": {}
     }
   ]
 }
