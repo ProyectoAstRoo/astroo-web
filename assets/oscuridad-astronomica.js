@@ -151,7 +151,7 @@
       '.oa-barra-luna{height:26px}' +
       '.oa-marcas{display:grid;grid-template-columns:repeat(5,1fr);margin:7px 0 0 62px;color:#b9cbe4;font-size:.85rem}' +
       '.oa-marcas span{text-align:center}.oa-marcas span:first-child{text-align:left}.oa-marcas span:last-child{text-align:right}' +
-      '.oa-ventana{margin-top:16px;padding:12px 14px;border:1px solid rgba(242,101,34,.65);border-radius:14px;background:rgba(242,101,34,.08);color:' + NARANJA + ';text-align:center}' +
+      '.oa-ventana{margin-top:16px;padding:12px 14px;border:1px solid rgba(147,183,224,.85);border-radius:14px;background:#eef4fb;color:#102a43;text-align:center}' +
       '.oa-ventana-etiqueta{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}' +
       ".oa-ventana-horas{display:block;margin-top:5px;font-family:'NasalizationOTF','Nasalization',Arial,sans-serif;font-size:clamp(1.02rem,2.6vw,1.35rem);line-height:1.35;overflow-wrap:break-word}" +
       '.oa-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}' +
